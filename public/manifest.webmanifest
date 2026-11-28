@@ -1,0 +1,31 @@
+{
+  "id": "/",
+  "name": "PikaCart: Nairobi Meal Planner & Zucchini Cart",
+  "short_name": "PikaCart",
+  "description": "Tell us your food goals, budget, and kitchen pantry. PikaCart plans your meals and builds your Zucchini Nairobi grocery cart.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "theme_color": "#12100E",
+  "background_color": "#12100E",
+  "icons": [
+    {
+      "src": "/pwa-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-maskable-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

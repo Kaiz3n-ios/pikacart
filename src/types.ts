@@ -13,6 +13,8 @@ export interface CatalogItem {
   unit: string;
   price: number;
   img: string;
+  in_stock?: boolean;
+  synced_at?: string;
 }
 
 export type GoalId =
@@ -22,7 +24,7 @@ export type GoalId =
   | 'plant_forward'
   | 'budget_saver';
 
-export type HouseholdSize = '1 Person' | '2 People' | '4+ Family';
+export type HouseholdSize = '1 Person' | '2 People' | '3 People' | '4+ Family';
 
 export type DaysCount = 3 | 5 | 7;
 
@@ -39,6 +41,23 @@ export type ApplianceId =
   | 'blender'
   | 'microwave'
   | 'pressure_cooker';
+
+export type BudgetTier =
+  | '1500_2500'
+  | '2500_4000'
+  | '4000_6000'
+  | '6000_10000'
+  | 'custom';
+
+export type MealType = 'breakfast' | 'lunch' | 'dinner' | 'snacks';
+
+export type DeliveryZoneId =
+  | 'westlands'
+  | 'kilimani'
+  | 'cbd'
+  | 'karen'
+  | 'runda'
+  | 'other_nairobi';
 
 export interface RecipeIngredient {
   catalog_id: number;
@@ -67,6 +86,7 @@ export interface VaultRecipe {
 
 export interface Meal {
   day: number;
+  mealType?: MealType;
   id: string;
   title: string;
   tagline: string;
@@ -87,6 +107,9 @@ export interface GeneratedMenuResponse {
   model_used?: string;
   usedFallback?: boolean;
   hasDynamicFallback?: boolean;
+  estimatedBasketKes?: number;
+  budgetTargetKes?: number;
+  overBudgetKes?: number;
 }
 
 export interface SwapMealResponse {
@@ -105,10 +128,15 @@ export interface CartItem extends CatalogItem {
 
 export interface UserConfig {
   goal: GoalId;
+  secondaryGoal?: GoalId;
   householdSize: HouseholdSize;
   days: DaysCount;
   dietaryFilters: DietaryFilter[];
   appliances: ApplianceId[];
+  budgetTier: BudgetTier;
+  customBudgetKes?: number;
+  mealTypes: MealType[];
+  pantryInventory: number[]; // catalog IDs of owned pantry items
 }
 
 export interface SessionAnalytics {
@@ -126,4 +154,36 @@ export interface SavedWeeklyFavorite {
   savingsSummary: string;
   cartItems: CartItem[];
   manualQtyIds: number[];
+}
+
+export interface AuthUser {
+  id: string;
+  email: string;
+  name: string;
+  role: 'customer' | 'admin';
+}
+
+export interface AdminOverviewData {
+  menusGenerated: number;
+  checkoutClicks: number;
+  totalKesRouted: number;
+  confirmedOrders: number;
+  totalCommissionKes: number;
+  conversionRate: number;
+  avgOrderValueKes: number;
+  catalogStats: {
+    total: number;
+    inStock: number;
+    lastSyncedAt: string | null;
+  };
+  recentReferrals: Array<{
+    id: string;
+    referralCode: string;
+    basketTotalKes: number;
+    itemsCount: number;
+    deliveryZone: string;
+    orderConfirmed: boolean;
+    commissionKes: number;
+    createdAt: string;
+  }>;
 }

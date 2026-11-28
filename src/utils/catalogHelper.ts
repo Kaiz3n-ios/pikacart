@@ -76,6 +76,7 @@ export function formatKes(amount: number): string {
 
 export function getServingsCount(householdSize: HouseholdSize): number {
   if (householdSize === '1 Person') return 1;
+  if (householdSize === '3 People') return 3;
   if (householdSize === '4+ Family') return 4;
   return 2;
 }
@@ -163,6 +164,11 @@ export function computeMealCostPerServing(
   householdSize: HouseholdSize
 ): number {
   const servings = getServingsCount(householdSize);
+  const baseServings =
+    Number.isFinite(meal.base_servings) && meal.base_servings > 0
+      ? meal.base_servings
+      : 2;
+  const scale = servings / baseServings;
   const cartMap = new Map(cartItems.map((c) => [c.id, c]));
 
   let mealCost = 0;
@@ -172,10 +178,12 @@ export function computeMealCostPerServing(
     if (!catalogItem) continue;
     const cartItem = cartMap.get(id);
     if (cartItem && !cartItem.included) continue;
-    const totalPackCost = cartItem ? cartItem.price * cartItem.qty : catalogItem.price;
-    const sharedAcrossDays =
-      cartItem && cartItem.usedInDays.length > 0 ? cartItem.usedInDays.length : 1;
-    mealCost += totalPackCost / sharedAcrossDays;
+
+    const unitPackPrice = cartItem ? cartItem.price : catalogItem.price;
+    const qtyBase =
+      Number.isFinite(ing.qty_base) && ing.qty_base > 0 ? ing.qty_base : 0.5;
+    const usedPackUnits = Math.max(0.01, qtyBase * scale);
+    mealCost += unitPackPrice * usedPackUnits;
   }
 
   return Math.round(mealCost / servings);
@@ -277,9 +285,11 @@ export function buildCartFromMenu(
     }
 
     const isPantry =
-      isPantryStapleItem(catalogItem) || Boolean(pantryHintByCatalogId.get(id));
+      isPantryStapleItem(catalogItem) ||
+      Boolean(pantryHintByCatalogId.get(id)) ||
+      Boolean(ownedPantryIds && ownedPantryIds.has(id));
     const defaultIncluded =
-      isPantry && ownedPantryIds && ownedPantryIds.has(id) ? false : true;
+      ownedPantryIds && ownedPantryIds.has(id) ? false : true;
 
     items.push({
       ...catalogItem,
@@ -300,11 +310,15 @@ export function buildCartFromMenu(
   return items;
 }
 
-export function buildShopifyCartUrl(items: CartItem[]): string {
+export function buildShopifyCartUrl(
+  items: CartItem[],
+  referralCode?: string
+): string {
   const lineItems = items
     .filter(
       (i) =>
         i.included &&
+        i.in_stock !== false &&
         Number.isSafeInteger(i.id) &&
         i.id > 0 &&
         CATALOG_MAP.has(i.id) &&
@@ -318,38 +332,51 @@ export function buildShopifyCartUrl(items: CartItem[]): string {
     return '';
   }
 
-  return `https://zucchini.co.ke/cart/${lineItems}`;
+  const params = new URLSearchParams({
+    utm_source: 'pikacart',
+    utm_medium: 'meal_planner',
+    utm_campaign: 'weekly_basket',
+  });
+  if (referralCode) {
+    params.set('ref', referralCode);
+  }
+
+  return `https://zucchini.co.ke/cart/${lineItems}?${params.toString()}`;
 }
 
-export function buildWhatsAppShoppingList(items: CartItem[], meals: Meal[]): string {
+export function buildWhatsAppShoppingList(
+  items: CartItem[],
+  meals: Meal[],
+  referralCode?: string
+): string {
   const activeItems = items.filter((i) => i.included && i.qty > 0);
   const totalKes = activeItems.reduce((sum, i) => sum + i.price * i.qty, 0);
 
   const lines: string[] = [
-    '🛒 *PikaCart x Zucchini Nairobi Shopping List*',
+    'PikaCart x Zucchini Nairobi Shopping List',
     '',
-    '🍽️ *This Week’s Menu:*',
-    ...meals.map((m) => `• Day ${m.day}: ${m.title}`),
+    "This Week's Menu:",
+    ...meals.map((m) => `• Day ${m.day}${m.mealType ? ` (${m.mealType})` : ''}: ${m.title}`),
     '',
-    '🥬 *Groceries to Buy:*',
+    'Groceries to Buy:',
   ];
 
   for (const cat of CATEGORY_ORDER) {
     const catItems = activeItems.filter((i) => i.cat === cat);
     if (catItems.length === 0) continue;
-    lines.push(`\n*${CATEGORY_LABELS[cat]}*`);
+    lines.push(`\n${CATEGORY_LABELS[cat]}`);
     for (const item of catItems) {
       lines.push(
-        `☐ ${item.qty}x ${item.name} (${item.unit}) - ${formatKes(item.price * item.qty)}`
+        `[ ] ${item.qty}x ${item.name} (${item.unit}) - ${formatKes(item.price * item.qty)}`
       );
     }
   }
 
-  const cartUrl = buildShopifyCartUrl(items);
+  const cartUrl = buildShopifyCartUrl(items, referralCode);
   lines.push('');
-  lines.push(`💰 *Estimated Total:* ${formatKes(totalKes)}`);
+  lines.push(`Estimated Total: ${formatKes(totalKes)}`);
   if (cartUrl) {
-    lines.push(`🔗 *1-Click Cart:* ${cartUrl}`);
+    lines.push(`1-Click Zucchini Cart: ${cartUrl}`);
   }
 
   return lines.join('\n');

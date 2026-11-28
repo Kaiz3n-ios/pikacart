@@ -9,16 +9,26 @@ import {
   Clock,
   Eye,
   Flame,
+  Minus,
   Package,
   Pause,
   Play,
+  Plus,
   RefreshCw,
   RotateCcw,
+  Sparkles,
   Timer,
   Utensils,
   X,
 } from 'lucide-react';
-import type { CartItem, CatalogItem, HouseholdSize, Meal } from '../types';
+import type {
+  CartItem,
+  CatalogItem,
+  DaysCount,
+  HouseholdSize,
+  Meal,
+  MealType,
+} from '../types';
 import {
   APPLIANCE_LABELS,
   CATALOG_MAP,
@@ -27,27 +37,45 @@ import {
   getServingsCount,
   scaleIngredientDisplay,
 } from '../utils/catalogHelper';
+import { MEAL_TYPE_LABELS } from '../utils/plannerShared';
+import { captureEvent } from '../utils/posthogHelper';
 
 interface MenuViewProps {
   meals: Meal[];
+  days: DaysCount;
   householdSize: HouseholdSize;
+  budgetTargetKes: number;
   savingsSummary: string;
   usedFallback: boolean;
   cartItems: CartItem[];
-  swappingDay: number | null;
+  swappingSlot: { day: number; mealType?: MealType } | null;
+  isOptimizingBudget: boolean;
   swapError: string | null;
   isSavedFavorite: boolean;
   onToggleSaveFavorite: () => void;
   onDismissSwapError: () => void;
-  onSwapMeal: (day: number) => void;
+  onSwapMeal: (day: number, mealType?: MealType) => void;
+  onOptimizeBudget: () => void;
   onReviewCart: () => void;
   onBackToConfig: () => void;
   onRetryAi?: () => void;
 }
 
+const WEEKDAY_NAMES = [
+  'Monday',
+  'Tuesday',
+  'Wednesday',
+  'Thursday',
+  'Friday',
+  'Saturday',
+  'Sunday',
+];
+
 function detectTimerMinutes(steps: string[]): number {
   const joined = steps.join(' ');
-  const match = joined.match(/(\d{1,2})\s*(?:-\s*\d{1,2}\s*)?(?:mins?|minutes?)/i);
+  const match = joined.match(
+    /(\d{1,2})\s*(?:-\s*\d{1,2}\s*)?(?:mins?|minutes?)/i
+  );
   if (match) {
     const mins = parseInt(match[1], 10);
     if (mins >= 1 && mins <= 60) return mins;
@@ -109,7 +137,9 @@ function RecipeCookingTimer({ steps }: { steps: string[] }) {
           }`}
           aria-hidden="true"
         />
-        <span className="text-xs font-medium text-[var(--text-muted)]">Timer</span>
+        <span className="text-xs font-medium text-[var(--text-muted)]">
+          Timer
+        </span>
         <span
           role={finished ? 'status' : undefined}
           className={`font-display text-sm font-semibold tabular-nums ${
@@ -171,79 +201,7 @@ function RecipeCookingTimer({ steps }: { steps: string[] }) {
   );
 }
 
-function PrepBoardCollage({
-  ingredients,
-  meal,
-}: {
-  ingredients: CatalogItem[];
-  meal: Meal;
-}) {
-  const boardItems = ingredients.slice(0, 4);
-
-  return (
-    <div className="relative aspect-video w-full overflow-hidden bg-[var(--surface-elevated)] border-b border-[var(--border)]">
-      {boardItems.length > 0 ? (
-        <div
-          className={`grid h-full w-full gap-0.5 bg-[var(--border)] ${
-            boardItems.length === 1
-              ? 'grid-cols-1'
-              : boardItems.length === 2
-                ? 'grid-cols-2'
-                : 'grid-cols-2 grid-rows-2'
-          }`}
-        >
-          {boardItems.map((item) => (
-            <div key={item.id} className="relative h-full w-full overflow-hidden bg-white">
-              <img
-                src={item.img}
-                alt={item.name}
-                loading="lazy"
-                referrerPolicy="no-referrer"
-                className="h-full w-full object-cover"
-              />
-            </div>
-          ))}
-        </div>
-      ) : (
-        <div className="flex h-full w-full items-center justify-center text-[var(--text-muted)]">
-          <Utensils className="h-8 w-8" aria-hidden="true" />
-        </div>
-      )}
-
-      <div className="absolute inset-0 bg-gradient-to-t from-[#12100E]/90 via-[#12100E]/35 to-[#12100E]/20" />
-
-      <div className="absolute top-3 left-3 inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-[#12100E]/85 px-2.5 py-1 text-xs font-medium text-[#FAF5EE]">
-        <Utensils className="h-3 w-3 text-[#22C55E]" aria-hidden="true" />
-        <span>Fresh Zucchini prep board</span>
-      </div>
-
-      <FloatingMealBadges meal={meal} />
-    </div>
-  );
-}
-
-function FloatingMealBadges({ meal }: { meal: Meal }) {
-  return (
-    <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between gap-2">
-      <span className="inline-flex items-center rounded-full bg-[var(--accent-ember-solid)] px-2.5 py-0.5 text-xs font-semibold text-white tabular-nums">
-        Day {meal.day}
-      </span>
-
-      <div className="flex items-center gap-1.5">
-        <span className="inline-flex items-center gap-1 rounded-full border border-white/15 bg-[#12100E]/85 px-2.5 py-1 text-xs font-medium text-[#FAF5EE] tabular-nums">
-          <Clock className="h-3 w-3 text-[#F97316]" aria-hidden="true" />
-          <span>{meal.prep_mins}m</span>
-        </span>
-        <span className="inline-flex items-center gap-1 rounded-full border border-white/15 bg-[#12100E]/85 px-2.5 py-1 text-xs font-medium text-[#FAF5EE] tabular-nums">
-          <Flame className="h-3 w-3 text-[#22C55E]" aria-hidden="true" />
-          <span>{meal.protein_g}g protein</span>
-        </span>
-      </div>
-    </div>
-  );
-}
-
-function MealHeroMedia({
+function CompactMealImage({
   meal,
   ingredients,
 }: {
@@ -251,13 +209,45 @@ function MealHeroMedia({
   ingredients: CatalogItem[];
 }) {
   const [imgFailed, setImgFailed] = useState(false);
+  const boardItems = ingredients.slice(0, 4);
 
   if (meal.is_dynamic_fallback || !meal.photo || imgFailed) {
-    return <PrepBoardCollage ingredients={ingredients} meal={meal} />;
+    return (
+      <div className="relative h-36 sm:h-40 w-full overflow-hidden bg-[var(--surface-elevated)] border-b border-[var(--border)]">
+        {boardItems.length > 0 ? (
+          <div
+            className={`grid h-full w-full gap-0.5 bg-[var(--border)] ${
+              boardItems.length <= 2 ? 'grid-cols-2' : 'grid-cols-4'
+            }`}
+          >
+            {boardItems.map((item) => (
+              <div
+                key={item.id}
+                className="relative h-full w-full overflow-hidden bg-white"
+              >
+                <img
+                  src={item.img}
+                  alt={item.name}
+                  loading="lazy"
+                  referrerPolicy="no-referrer"
+                  className="h-full w-full object-cover"
+                />
+              </div>
+            ))}
+          </div>
+        ) : (
+          <div className="flex h-full w-full items-center justify-center text-[var(--text-muted)]">
+            <Utensils className="h-8 w-8" aria-hidden="true" />
+          </div>
+        )}
+        <div className="absolute inset-0 bg-gradient-to-t from-[#12100E]/90 via-[#12100E]/35 to-transparent" />
+        <ImageBottomOverlay meal={meal} />
+      </div>
+    );
   }
 
   return (
-    <div className="relative aspect-video w-full overflow-hidden bg-[var(--surface-elevated)] border-b border-[var(--border)]">
+    <div className="relative h-36 sm:h-40 w-full overflow-hidden bg-[var(--surface-elevated)] border-b border-[var(--border)]">
       <img
         src={meal.photo}
         alt={meal.title}
@@ -265,8 +255,31 @@ function MealHeroMedia({
         onError={() => setImgFailed(true)}
         className="h-full w-full object-cover"
       />
-      <div className="absolute inset-0 bg-gradient-to-t from-[#12100E]/90 via-[#12100E]/25 to-transparent" />
-      <FloatingMealBadges meal={meal} />
+      <div className="absolute inset-0 bg-gradient-to-t from-[#12100E]/90 via-[#12100E]/30 to-transparent" />
+      <ImageBottomOverlay meal={meal} />
+    </div>
+  );
+}
+
+function ImageBottomOverlay({ meal }: { meal: Meal }) {
+  const mealTypeLabel =
+    MEAL_TYPE_LABELS[meal.mealType || 'dinner'] || 'Dinner';
+  return (
+    <div className="absolute bottom-2.5 left-3 right-3 flex items-center justify-between gap-2 text-xs font-medium text-[#FAF5EE] tabular-nums">
+      <span className="font-semibold text-white">
+        {WEEKDAY_NAMES[(meal.day - 1) % 7]} · {mealTypeLabel}
+      </span>
+      <span className="inline-flex items-center gap-2 text-[#E7E5E4]">
+        <span className="inline-flex items-center gap-1">
+          <Clock className="h-3 w-3 text-[#F97316]" aria-hidden="true" />
+          {meal.prep_mins}m
+        </span>
+        <span>·</span>
+        <span className="inline-flex items-center gap-1">
+          <Flame className="h-3 w-3 text-[#22C55E]" aria-hidden="true" />
+          {meal.protein_g}g protein
+        </span>
+      </span>
     </div>
   );
 }
@@ -279,16 +292,16 @@ function OverlappingIngredientThumbs({ items }: { items: CatalogItem[] }) {
   if (visible.length === 0) return null;
 
   return (
-    <div className="mt-3 flex items-center gap-2.5">
+    <div className="mt-2.5 flex items-center gap-2.5">
       <div className="flex items-center -space-x-2">
         {visible.map((item) =>
           failedIds[item.id] || !item.img ? (
             <span
               key={item.id}
               title={item.name}
-              className="flex h-8 w-8 items-center justify-center rounded-full border-2 border-[var(--surface)] bg-[var(--surface-elevated)] text-[var(--text-muted)]"
+              className="flex h-7 w-7 items-center justify-center rounded-full border-2 border-[var(--surface)] bg-[var(--surface-elevated)] text-[var(--text-muted)]"
             >
-              <Package className="h-3.5 w-3.5" aria-hidden="true" />
+              <Package className="h-3 w-3" aria-hidden="true" />
             </span>
           ) : (
             <img
@@ -301,12 +314,12 @@ function OverlappingIngredientThumbs({ items }: { items: CatalogItem[] }) {
               onError={() =>
                 setFailedIds((prev) => ({ ...prev, [item.id]: true }))
               }
-              className="h-8 w-8 rounded-full border-2 border-[var(--surface)] bg-white object-cover"
+              className="h-7 w-7 rounded-full border-2 border-[var(--surface)] bg-white object-cover"
             />
           )
         )}
         {overflow > 0 && (
-          <span className="flex h-8 w-8 items-center justify-center rounded-full border-2 border-[var(--surface)] bg-[var(--surface-elevated)] text-xs font-semibold text-[var(--text-muted)] tabular-nums">
+          <span className="flex h-7 w-7 items-center justify-center rounded-full border-2 border-[var(--surface)] bg-[var(--surface-elevated)] text-[11px] font-semibold text-[var(--text-muted)] tabular-nums">
             +{overflow}
           </span>
         )}
@@ -320,21 +333,29 @@ function OverlappingIngredientThumbs({ items }: { items: CatalogItem[] }) {
 
 export function MenuView({
   meals,
+  days,
   householdSize,
+  budgetTargetKes,
   savingsSummary,
   usedFallback,
   cartItems,
-  swappingDay,
+  swappingSlot,
+  isOptimizingBudget,
   swapError,
   isSavedFavorite,
   onToggleSaveFavorite,
   onDismissSwapError,
   onSwapMeal,
+  onOptimizeBudget,
   onReviewCart,
   onBackToConfig,
   onRetryAi,
 }: MenuViewProps) {
-  const [expandedDays, setExpandedDays] = useState<Record<number, boolean>>({});
+  const [selectedDay, setSelectedDay] = useState<number | 'all'>('all');
+  const [expandedKeys, setExpandedKeys] = useState<Record<string, boolean>>({});
+  const [customServingsByKey, setCustomServingsByKey] = useState<
+    Record<string, number>
+  >({});
   const [checkedSteps, setCheckedSteps] = useState<Record<string, boolean>>({});
   const [cookingMode, setCookingMode] = useState(false);
   const wakeLockRef = useRef<{ release: () => Promise<void> } | null>(null);
@@ -342,7 +363,9 @@ export function MenuView({
   useEffect(() => {
     let cancelled = false;
     const nav = navigator as Navigator & {
-      wakeLock?: { request: (type: 'screen') => Promise<{ release: () => Promise<void> }> };
+      wakeLock?: {
+        request: (type: 'screen') => Promise<{ release: () => Promise<void> }>;
+      };
     };
 
     if (cookingMode && nav.wakeLock?.request) {
@@ -355,9 +378,7 @@ export function MenuView({
             wakeLockRef.current = sentinel;
           }
         })
-        .catch(() => {
-          // Wake lock is optional and may be blocked in background tabs or iframes
-        });
+        .catch(() => {});
     }
 
     return () => {
@@ -369,8 +390,38 @@ export function MenuView({
     };
   }, [cookingMode]);
 
-  const toggleExpand = (day: number) => {
-    setExpandedDays((prev) => ({ ...prev, [day]: !prev[day] }));
+  const defaultServingsCount = getServingsCount(householdSize);
+  const uniqueItemsCount = cartItems.filter((i) => i.included).length;
+  const estimatedTotal = cartItems
+    .filter((i) => i.included)
+    .reduce((sum, i) => sum + i.price * i.qty, 0);
+
+  const totalServings = Math.max(1, meals.length * defaultServingsCount);
+  const avgPerServing = Math.round(estimatedTotal / totalServings);
+  const overBudgetKes = Math.max(0, estimatedTotal - budgetTargetKes);
+
+  const dayNumbers = useMemo(() => {
+    const set = new Set<number>();
+    for (let d = 1; d <= days; d++) set.add(d);
+    for (const m of meals) set.add(m.day);
+    return Array.from(set).sort((a, b) => a - b);
+  }, [days, meals]);
+
+  const visibleMeals = useMemo(() => {
+    if (selectedDay === 'all') return meals;
+    return meals.filter((m) => m.day === selectedDay);
+  }, [meals, selectedDay]);
+
+  const toggleExpand = (mealKey: string, mealId: string, mealType: MealType, servings: number) => {
+    const willOpen = !expandedKeys[mealKey];
+    setExpandedKeys((prev) => ({ ...prev, [mealKey]: willOpen }));
+    if (willOpen) {
+      captureEvent('recipe_expanded', {
+        recipe_id: mealId,
+        meal_type: mealType,
+        servings,
+      });
+    }
   };
 
   const toggleStep = (mealKey: string, stepIdx: number) => {
@@ -378,18 +429,17 @@ export function MenuView({
     setCheckedSteps((prev) => ({ ...prev, [key]: !prev[key] }));
   };
 
-  const servingsCount = getServingsCount(householdSize);
-  const uniqueItemsCount = cartItems.length;
-  const estimatedTotal = cartItems
-    .filter((i) => i.included)
-    .reduce((sum, i) => sum + i.price * i.qty, 0);
-
-  const totalServings = Math.max(1, meals.length * servingsCount);
-  const avgPerServing = Math.round(estimatedTotal / totalServings);
+  const adjustMealServings = (mealKey: string, delta: number) => {
+    setCustomServingsByKey((prev) => {
+      const current = prev[mealKey] ?? defaultServingsCount;
+      const next = Math.min(10, Math.max(1, current + delta));
+      return { ...prev, [mealKey]: next };
+    });
+  };
 
   return (
-    <div className="space-y-6 pb-24">
-      {/* Top Bar Action & Heading */}
+    <div className="space-y-5 pb-24">
+      {/* Compact Header Summary */}
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <button
@@ -403,13 +453,19 @@ export function MenuView({
           <h1 className="font-display text-2xl sm:text-3xl font-semibold tracking-tight text-[var(--text)] text-balance">
             Your weekly menu
           </h1>
+          <p className="mt-1 text-xs sm:text-sm text-[var(--text-muted)] tabular-nums">
+            {days} days · {meals.length} planned meals · Est. grocery total{' '}
+            <span className="font-semibold text-[var(--text)]">
+              {formatKes(estimatedTotal)}
+            </span>
+          </p>
         </div>
 
         <button
           type="button"
           onClick={onToggleSaveFavorite}
           aria-pressed={isSavedFavorite}
-          className={`inline-flex items-center gap-2 h-11 px-4 rounded-xl border text-xs sm:text-sm font-medium transition-[border-color,background-color,color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.98] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-basil)] ${
+          className={`inline-flex items-center gap-2 h-11 px-4 rounded-xl border text-xs sm:text-sm font-medium transition-[border-color,background-color,color,transform] duration-150 active:scale-[0.98] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-basil)] ${
             isSavedFavorite
               ? 'bg-[var(--accent-basil-tint)] border-[var(--accent-basil-border)] text-[var(--accent-basil)]'
               : 'bg-[var(--surface)] border-[var(--border)] hover:border-[var(--accent-basil-border)] text-[var(--text)]'
@@ -417,20 +473,55 @@ export function MenuView({
         >
           {isSavedFavorite ? (
             <>
-              <Check className="h-4 w-4 text-[var(--accent-basil)]" aria-hidden="true" />
+              <Check
+                className="h-4 w-4 text-[var(--accent-basil)]"
+                aria-hidden="true"
+              />
               <span>Saved to favorites</span>
             </>
           ) : (
             <>
-              <Bookmark className="h-4 w-4 text-[var(--text-muted)]" aria-hidden="true" />
+              <Bookmark
+                className="h-4 w-4 text-[var(--text-muted)]"
+                aria-hidden="true"
+              />
               <span>Save week</span>
             </>
           )}
         </button>
       </div>
 
+      {/* Budget Optimization Banner when over target */}
+      {overBudgetKes > 0 && (
+        <div className="rounded-2xl border border-[var(--accent-ember-border)] bg-[var(--accent-ember-tint)] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="space-y-0.5">
+            <div className="text-sm font-semibold text-[var(--accent-ember)] tabular-nums">
+              {formatKes(overBudgetKes)} over your {formatKes(budgetTargetKes)}{' '}
+              weekly budget
+            </div>
+            <p className="text-xs text-[var(--text-muted)]">
+              Let PikaCart swap the priciest dishes for budget-friendly recipes
+              that reuse ingredients already in your basket.
+            </p>
+          </div>
+          <button
+            type="button"
+            disabled={isOptimizingBudget}
+            onClick={onOptimizeBudget}
+            className="h-11 px-4 rounded-xl bg-[var(--accent-ember-solid)] hover:opacity-90 disabled:opacity-60 text-white text-xs sm:text-sm font-semibold inline-flex items-center justify-center gap-2 whitespace-nowrap shrink-0 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-ember)]"
+          >
+            <Sparkles className="h-4 w-4" aria-hidden="true" />
+            <span>
+              {isOptimizingBudget
+                ? 'Optimizing basket...'
+                : 'Optimize to fit budget'}
+            </span>
+          </button>
+        </div>
+      )}
+
       {/* Smart Pantry Savings Banner */}
-      <div className="rounded-2xl border border-[var(--accent-basil-border)] bg-[var(--surface)] p-4 space-y-2">
+      <div className="rounded-2xl border border-[var(--accent-basil-border)] bg-[var(--surface)] p-4 space-y-1.5">
         <p className="text-sm font-medium text-[var(--text)] leading-relaxed">
           {savingsSummary}
         </p>
@@ -448,6 +539,47 @@ export function MenuView({
             )}
           </div>
         )}
+      </div>
+
+      {/* Horizontal Day Selector */}
+      <div
+        role="tablist"
+        aria-label="Filter menu by day"
+        className="flex items-center gap-1.5 overflow-x-auto pb-1"
+      >
+        <button
+          type="button"
+          role="tab"
+          aria-selected={selectedDay === 'all'}
+          onClick={() => setSelectedDay('all')}
+          className={`h-10 px-4 rounded-xl text-xs font-semibold whitespace-nowrap shrink-0 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-basil)] ${
+            selectedDay === 'all'
+              ? 'bg-[var(--accent-basil-solid)] text-white'
+              : 'bg-[var(--surface)] border border-[var(--border)] text-[var(--text-muted)] hover:text-[var(--text)]'
+          }`}
+        >
+          All days ({meals.length})
+        </button>
+        {dayNumbers.map((d) => {
+          const active = selectedDay === d;
+          const weekday = WEEKDAY_NAMES[(d - 1) % 7];
+          return (
+            <button
+              key={d}
+              type="button"
+              role="tab"
+              aria-selected={active}
+              onClick={() => setSelectedDay(d)}
+              className={`h-10 px-4 rounded-xl text-xs font-semibold whitespace-nowrap shrink-0 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-basil)] ${
+                active
+                  ? 'bg-[var(--accent-basil-solid)] text-white'
+                  : 'bg-[var(--surface)] border border-[var(--border)] text-[var(--text-muted)] hover:text-[var(--text)]'
+              }`}
+            >
+              {weekday}
+            </button>
+          );
+        })}
       </div>
 
       {/* Swap Error Banner */}
@@ -469,10 +601,16 @@ export function MenuView({
       )}
 
       {/* Meal Cards Grid */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
-        {meals.map((meal) => {
-          const isExpanded = Boolean(expandedDays[meal.day]);
-          const isSwapping = swappingDay === meal.day;
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        {visibleMeals.map((meal) => {
+          const mealType = meal.mealType || 'dinner';
+          const mealStepKey = `${meal.day}-${mealType}-${meal.id}`;
+          const isExpanded = Boolean(expandedKeys[mealStepKey]);
+          const isSwapping =
+            swappingSlot !== null &&
+            swappingSlot.day === meal.day &&
+            (swappingSlot.mealType || 'dinner') === mealType;
+
           const costPerServing = computeMealCostPerServing(
             meal,
             cartItems,
@@ -487,12 +625,13 @@ export function MenuView({
             .map((id) => APPLIANCE_LABELS[id] || id)
             .join(', ');
 
+          const activeServings =
+            customServingsByKey[mealStepKey] ?? defaultServingsCount;
           const baseServings =
             Number.isFinite(meal.base_servings) && meal.base_servings > 0
               ? meal.base_servings
               : 2;
-          const ingredientScale = servingsCount / baseServings;
-          const mealStepKey = `${meal.day}-${meal.id}`;
+          const ingredientScale = activeServings / baseServings;
 
           return (
             <article
@@ -500,58 +639,66 @@ export function MenuView({
               className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] overflow-hidden flex flex-col justify-between"
             >
               <div>
-                <MealHeroMedia meal={meal} ingredients={resolvedIngredients} />
+                <CompactMealImage meal={meal} ingredients={resolvedIngredients} />
 
-                <div className="p-5 pb-0">
+                <div className="p-4 sm:p-5 pb-0">
                   <div className="flex items-start justify-between gap-3">
-                    <h2 className="font-display text-lg font-semibold text-[var(--text)] leading-snug">
+                    <h2 className="font-display text-base sm:text-lg font-semibold text-[var(--text)] leading-snug">
                       {meal.title}
                     </h2>
 
                     <button
                       type="button"
-                      disabled={swappingDay !== null}
-                      onClick={() => onSwapMeal(meal.day)}
-                      className="inline-flex items-center gap-1.5 h-11 sm:h-10 px-3 rounded-xl border border-[var(--border)] bg-[var(--surface-elevated)] hover:border-[var(--accent-ember-border)] active:scale-[0.98] text-xs font-medium text-[var(--text)] transition-[border-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] disabled:opacity-50 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-ember)]"
+                      disabled={swappingSlot !== null}
+                      onClick={() => onSwapMeal(meal.day, mealType)}
+                      className="inline-flex items-center gap-1.5 h-10 px-3 rounded-xl border border-[var(--border)] bg-[var(--surface-elevated)] hover:border-[var(--accent-ember-border)] active:scale-[0.98] text-xs font-medium text-[var(--text)] transition-[border-color,transform] duration-150 disabled:opacity-50 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-ember)]"
                     >
                       <RefreshCw
                         aria-hidden="true"
                         className={`h-3.5 w-3.5 text-[var(--text-muted)] ${
-                          isSwapping ? 'animate-spin text-[var(--accent-ember)]' : ''
+                          isSwapping
+                            ? 'animate-spin text-[var(--accent-ember)]'
+                            : ''
                         }`}
                       />
                       <span>{isSwapping ? 'Swapping...' : 'Swap meal'}</span>
                     </button>
                   </div>
 
-                  <p className="mt-1.5 text-sm text-[var(--text-muted)] leading-relaxed">
+                  <p className="mt-1 text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed">
                     {meal.tagline}
                   </p>
 
                   <OverlappingIngredientThumbs items={resolvedIngredients} />
 
-                  {/* Clean Metadata Row */}
-                  <div className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-medium text-[var(--text-muted)] tabular-nums">
+                  <div className="mt-2.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-medium text-[var(--text-muted)] tabular-nums">
                     <span>{meal.calories} kcal</span>
+                    <span aria-hidden="true">·</span>
+                    <span>
+                      {defaultServingsCount}{' '}
+                      {defaultServingsCount === 1 ? 'serving' : 'servings'}
+                    </span>
                     <span aria-hidden="true">·</span>
                     <span className="text-[var(--text)]">
                       ~{formatKes(costPerServing)}/plate
                     </span>
                     <span aria-hidden="true">·</span>
-                    <span className="text-[var(--accent-basil)]">{applianceLabel}</span>
+                    <span className="text-[var(--accent-basil)]">
+                      {applianceLabel}
+                    </span>
                   </div>
                 </div>
               </div>
 
               {/* View Recipe Expandable Drawer */}
-              <div className="mt-4 mx-5 mb-4 pt-3 border-t border-[var(--border)]">
+              <div className="mt-3 mx-4 sm:mx-5 mb-3.5 pt-2.5 border-t border-[var(--border)]">
                 <button
                   type="button"
-                  onClick={() => toggleExpand(meal.day)}
+                  onClick={() => toggleExpand(mealStepKey, meal.id, mealType, activeServings)}
                   aria-expanded={isExpanded}
                   className="w-full flex items-center justify-between min-h-[44px] text-sm font-semibold text-[var(--accent-basil)] hover:opacity-85 transition-opacity duration-150 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-basil)]"
                 >
-                  <span>{isExpanded ? 'Hide recipe' : 'View recipe & steps'}</span>
+                  <span>{isExpanded ? 'Hide recipe' : 'View recipe'}</span>
                   {isExpanded ? (
                     <ChevronUp className="h-4 w-4" aria-hidden="true" />
                   ) : (
@@ -561,10 +708,35 @@ export function MenuView({
 
                 {isExpanded && (
                   <div className="mt-3 pt-3 border-t border-[var(--border)] space-y-4">
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="text-xs text-[var(--text-muted)]">
-                        Tap steps to track progress while cooking
-                      </span>
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      {/* Interactive Serving Size Scaler */}
+                      <div className="inline-flex items-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--surface-elevated)] px-2 py-1">
+                        <span className="text-xs text-[var(--text-muted)] pl-1">
+                          Servings:
+                        </span>
+                        <button
+                          type="button"
+                          aria-label={`Decrease servings for ${meal.title}`}
+                          disabled={activeServings <= 1}
+                          onClick={() => adjustMealServings(mealStepKey, -1)}
+                          className="h-8 w-8 rounded-lg flex items-center justify-center text-[var(--text)] disabled:opacity-35 hover:bg-black/10"
+                        >
+                          <Minus className="h-3.5 w-3.5" aria-hidden="true" />
+                        </button>
+                        <span className="w-5 text-center text-xs font-semibold tabular-nums text-[var(--text)]">
+                          {activeServings}
+                        </span>
+                        <button
+                          type="button"
+                          aria-label={`Increase servings for ${meal.title}`}
+                          disabled={activeServings >= 10}
+                          onClick={() => adjustMealServings(mealStepKey, 1)}
+                          className="h-8 w-8 rounded-lg flex items-center justify-center text-[var(--text)] disabled:opacity-35 hover:bg-black/10"
+                        >
+                          <Plus className="h-3.5 w-3.5" aria-hidden="true" />
+                        </button>
+                      </div>
+
                       <button
                         type="button"
                         aria-pressed={cookingMode}
@@ -576,7 +748,9 @@ export function MenuView({
                         }`}
                       >
                         <Eye className="h-3.5 w-3.5" aria-hidden="true" />
-                        <span>{cookingMode ? 'Large cooking text on' : 'Cooking mode'}</span>
+                        <span>
+                          {cookingMode ? 'Large text on' : 'Cooking mode'}
+                        </span>
                       </button>
                     </div>
 
@@ -584,8 +758,8 @@ export function MenuView({
 
                     <div>
                       <h3 className="text-xs font-semibold text-[var(--text-muted)] mb-2">
-                        Ingredients ({servingsCount}{' '}
-                        {servingsCount === 1 ? 'serving' : 'servings'})
+                        Ingredients ({activeServings}{' '}
+                        {activeServings === 1 ? 'serving' : 'servings'})
                       </h3>
                       <ul className="space-y-1.5">
                         {meal.ingredients.map((ing, idx) => {
@@ -602,7 +776,9 @@ export function MenuView({
                               }`}
                             >
                               <span className="text-[var(--text)] font-medium">
-                                {catItem ? catItem.name : `Item #${ing.catalog_id}`}
+                                {catItem
+                                  ? catItem.name
+                                  : `Item #${ing.catalog_id}`}
                               </span>
                               <span className="text-xs text-[var(--text-muted)] shrink-0 tabular-nums">
                                 {scaledDisplay}
@@ -615,11 +791,13 @@ export function MenuView({
 
                     <div>
                       <h3 className="text-xs font-semibold text-[var(--text-muted)] mb-2">
-                        Cooking steps
+                        Step-by-step instructions
                       </h3>
                       <ol className="space-y-2">
                         {meal.steps.map((step, sIdx) => {
-                          const done = Boolean(checkedSteps[`${mealStepKey}:${sIdx}`]);
+                          const done = Boolean(
+                            checkedSteps[`${mealStepKey}:${sIdx}`]
+                          );
                           return (
                             <li key={sIdx}>
                               <button
@@ -645,12 +823,17 @@ export function MenuView({
                                   }`}
                                 >
                                   {done ? (
-                                    <Check className="h-3.5 w-3.5" strokeWidth={2.5} />
+                                    <Check
+                                      className="h-3.5 w-3.5"
+                                      strokeWidth={2.5}
+                                    />
                                   ) : (
                                     sIdx + 1
                                   )}
                                 </span>
-                                <span className={done ? 'line-through' : ''}>{step}</span>
+                                <span className={done ? 'line-through' : ''}>
+                                  {step}
+                                </span>
                               </button>
                             </li>
                           );
@@ -679,7 +862,7 @@ export function MenuView({
           <button
             type="button"
             onClick={onReviewCart}
-            className="h-12 px-5 sm:px-6 rounded-xl bg-[var(--accent-basil-solid)] hover:bg-[var(--accent-basil-solid-hover)] active:scale-[0.98] text-white font-display font-semibold text-sm sm:text-base inline-flex items-center gap-2 shadow-[0_1px_2px_rgb(0_0_0/0.05)] transition-[background-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-basil)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg)]"
+            className="h-12 px-5 sm:px-6 rounded-xl bg-[var(--accent-basil-solid)] hover:bg-[var(--accent-basil-solid-hover)] active:scale-[0.98] text-white font-display font-semibold text-sm sm:text-base inline-flex items-center gap-2 shadow-[0_1px_2px_rgb(0_0_0/0.05)] transition-[background-color,transform] duration-150 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-basil)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg)]"
           >
             <span>Review grocery cart</span>
             <ArrowRight className="h-4 w-4" aria-hidden="true" />

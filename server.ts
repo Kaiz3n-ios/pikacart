@@ -1,34 +1,70 @@
 import 'dotenv/config';
+import crypto from 'node:crypto';
 import express from 'express';
-import fs from 'fs';
-import path from 'path';
-import { fileURLToPath } from 'url';
-import { createServer as createViteServer } from 'vite';
-import { GoogleGenAI, ThinkingLevel, Type } from '@google/genai';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { GoogleGenAI, Type } from '@google/genai';
+import {
+  claimFirstRunAdminPasscode,
+  hashPassword,
+  isAdminPasscodeConfigured,
+  requireAdminAuth,
+  requireAuth,
+  signAuthToken,
+  verifyAdminPasscode,
+  verifyHmacSignature,
+  verifyPassword,
+  type TokenPayload,
+} from './server/auth.ts';
+import type { PikaCartDb } from './server/dbTypes.ts';
+import { createSupabaseDatabase } from './server/supabaseDb.ts';
+import baseCatalogJson from './src/data/catalog.json';
+import recipesJson from './src/data/recipes.json';
+import {
+  buildMenuSlots,
+  optimizeMenuForBudget,
+  pickMealsForSlots,
+  vaultRecipeToMeal,
+} from './server/menuEngine.ts';
+import {
+  getEffectiveCatalog,
+  syncCatalogFromZucchini,
+} from './server/retailerSync.ts';
+import {
+  classifyRecipeMealTypes,
+  COMPATIBLE_SECONDARY_GOALS,
+  estimateConsolidatedBasketKes,
+  estimateRecipeRawCostKes,
+  getBudgetTargetKes,
+} from './src/utils/plannerShared.ts';
 import type {
   ApplianceId,
+  BudgetTier,
   CatalogItem,
+  DaysCount,
+  DeliveryZoneId,
   DietaryFilter,
   GeneratedMenuResponse,
   GoalId,
   HouseholdSize,
   Meal,
+  MealType,
   RecipeIngredient,
   UserConfig,
   VaultRecipe,
 } from './src/types.ts';
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
+const currentFile =
+  typeof import.meta?.url === 'string' ? fileURLToPath(import.meta.url) : '';
+const currentDir = currentFile ? path.dirname(currentFile) : process.cwd();
 
-const catalogPath = path.resolve(__dirname, 'src/data/catalog.json');
-const recipesPath = path.resolve(__dirname, 'src/data/recipes.json');
+const baseCatalog: CatalogItem[] = baseCatalogJson as CatalogItem[];
+const recipes: VaultRecipe[] = recipesJson as VaultRecipe[];
 
-const catalog: CatalogItem[] = JSON.parse(fs.readFileSync(catalogPath, 'utf8'));
-const recipes: VaultRecipe[] = JSON.parse(fs.readFileSync(recipesPath, 'utf8'));
-
-const catalogMap = new Map<number, CatalogItem>(catalog.map((item) => [item.id, item]));
-const validCatalogIds = new Set<number>(catalog.map((item) => item.id));
+const baseCatalogMap = new Map<number, CatalogItem>(
+  baseCatalog.map((item) => [item.id, item])
+);
+const validCatalogIds = new Set<number>(baseCatalog.map((item) => item.id));
 
 const ALLOWED_GOALS = new Set<GoalId>([
   'high_protein',
@@ -41,6 +77,7 @@ const ALLOWED_GOALS = new Set<GoalId>([
 const ALLOWED_HOUSEHOLDS = new Set<HouseholdSize>([
   '1 Person',
   '2 People',
+  '3 People',
   '4+ Family',
 ]);
 
@@ -60,6 +97,30 @@ const ALLOWED_APPLIANCES = new Set<ApplianceId>([
   'blender',
   'microwave',
   'pressure_cooker',
+]);
+
+const ALLOWED_BUDGET_TIERS = new Set<BudgetTier>([
+  '1500_2500',
+  '2500_4000',
+  '4000_6000',
+  '6000_10000',
+  'custom',
+]);
+
+const ALLOWED_MEAL_TYPES = new Set<MealType>([
+  'breakfast',
+  'lunch',
+  'dinner',
+  'snacks',
+]);
+
+const ALLOWED_ZONES = new Set<DeliveryZoneId>([
+  'westlands',
+  'kilimani',
+  'cbd',
+  'karen',
+  'runda',
+  'other_nairobi',
 ]);
 
 const APPLIANCE_LABELS: Record<ApplianceId, string> = {
@@ -82,11 +143,12 @@ const GOAL_LABELS: Record<GoalId, string> = {
 const DIETARY_LABELS: Record<DietaryFilter, string> = {
   vegetarian: 'Vegetarian (no meat, poultry, fish, or meat stock cubes)',
   dairy_free: 'Dairy-Free (no butter, cheese, milk, yogurt, or cream)',
-  gluten_free: 'Gluten-Free (no wheat pasta, bread, udon, couscous, pita, or regular soy sauce)',
+  gluten_free:
+    'Gluten-Free (no wheat pasta, bread, udon, couscous, pita, or regular soy sauce)',
   high_calorie: 'High-Calorie / Bulking (hearty, energy-dense meals)',
 };
 
-// In-memory per-IP rate limiter (15 req / 15 min on generate)
+// In-memory per-IP rate limiter
 const RATE_LIMIT_WINDOW_MS = 15 * 60 * 1000;
 const rateLimitMap = new Map<string, { count: number; resetAt: number }>();
 
@@ -119,7 +181,10 @@ function createRateLimiter(bucketPrefix: string, maxRequests: number) {
     }
 
     if (existing.count >= maxRequests) {
-      const retryAfterSec = Math.max(1, Math.ceil((existing.resetAt - now) / 1000));
+      const retryAfterSec = Math.max(
+        1,
+        Math.ceil((existing.resetAt - now) / 1000)
+      );
       res.setHeader('Retry-After', String(retryAfterSec));
       res.status(429).json({
         error: 'Too many requests. Please wait a few minutes and try again.',
@@ -135,8 +200,12 @@ function createRateLimiter(bucketPrefix: string, maxRequests: number) {
 function normalizeHouseholdSize(raw: unknown): HouseholdSize | null {
   if (raw === 1 || raw === '1 Person') return '1 Person';
   if (raw === 2 || raw === '2 People') return '2 People';
+  if (raw === 3 || raw === '3 People') return '3 People';
   if (raw === 4 || raw === '4+ Family') return '4+ Family';
-  if (typeof raw === 'string' && ALLOWED_HOUSEHOLDS.has(raw as HouseholdSize)) {
+  if (
+    typeof raw === 'string' &&
+    ALLOWED_HOUSEHOLDS.has(raw as HouseholdSize)
+  ) {
     return raw as HouseholdSize;
   }
   return null;
@@ -152,13 +221,35 @@ function validateAndNormalizeConfig(rawBody: unknown): {
 
   const body = rawBody as Record<string, unknown>;
   const goal = body.goal;
+  const secondaryGoal = body.secondaryGoal;
   const householdSize = normalizeHouseholdSize(body.householdSize ?? body.people);
   const days = body.days;
   const dietaryFilters = body.dietaryFilters ?? body.dietary ?? [];
   const appliances = body.appliances;
+  const rawBudgetTier = body.budgetTier ?? '4000_6000';
+  const rawCustomBudget = body.customBudgetKes;
+  const rawMealTypes = body.mealTypes ?? ['dinner'];
+  const rawPantry = body.pantryInventory ?? [];
 
   if (typeof goal !== 'string' || !ALLOWED_GOALS.has(goal as GoalId)) {
     return { error: 'Invalid goal selection.' };
+  }
+
+  let normalizedSecondaryGoal: GoalId | undefined;
+  if (secondaryGoal !== undefined && secondaryGoal !== null && secondaryGoal !== '') {
+    if (
+      typeof secondaryGoal !== 'string' ||
+      !ALLOWED_GOALS.has(secondaryGoal as GoalId)
+    ) {
+      return { error: 'Invalid secondary goal selection.' };
+    }
+    const allowedPairings = COMPATIBLE_SECONDARY_GOALS[goal as GoalId] || [];
+    if (!allowedPairings.includes(secondaryGoal as GoalId)) {
+      return {
+        error: `${secondaryGoal} cannot be combined with ${goal}.`,
+      };
+    }
+    normalizedSecondaryGoal = secondaryGoal as GoalId;
   }
 
   if (!householdSize) {
@@ -201,13 +292,65 @@ function validateAndNormalizeConfig(rawBody: unknown): {
     }
   }
 
+  if (
+    typeof rawBudgetTier !== 'string' ||
+    !ALLOWED_BUDGET_TIERS.has(rawBudgetTier as BudgetTier)
+  ) {
+    return { error: 'Invalid budget tier selection.' };
+  }
+
+  let customBudgetKes: number | undefined;
+  if (rawBudgetTier === 'custom') {
+    const parsed = Number(rawCustomBudget);
+    customBudgetKes =
+      Number.isFinite(parsed) && parsed >= 500
+        ? Math.min(100000, Math.round(parsed))
+        : 5000;
+  }
+
+  if (!Array.isArray(rawMealTypes)) {
+    return { error: 'Meal types must be an array.' };
+  }
+
+  const normalizedMealTypes: MealType[] = [];
+  for (const mt of rawMealTypes) {
+    if (typeof mt !== 'string' || !ALLOWED_MEAL_TYPES.has(mt as MealType)) {
+      return { error: 'Invalid meal type selection.' };
+    }
+    if (!normalizedMealTypes.includes(mt as MealType)) {
+      normalizedMealTypes.push(mt as MealType);
+    }
+  }
+  if (normalizedMealTypes.length === 0) {
+    normalizedMealTypes.push('dinner');
+  }
+
+  const normalizedPantry: number[] = [];
+  if (Array.isArray(rawPantry)) {
+    for (const pid of rawPantry) {
+      const id = Number(pid);
+      if (
+        Number.isSafeInteger(id) &&
+        validCatalogIds.has(id) &&
+        !normalizedPantry.includes(id)
+      ) {
+        normalizedPantry.push(id);
+      }
+    }
+  }
+
   return {
     config: {
       goal: goal as GoalId,
+      secondaryGoal: normalizedSecondaryGoal,
       householdSize,
-      days: days as 3 | 5 | 7,
+      days: days as DaysCount,
       dietaryFilters: normalizedDietary,
       appliances: normalizedAppliances,
+      budgetTier: rawBudgetTier as BudgetTier,
+      customBudgetKes,
+      mealTypes: normalizedMealTypes,
+      pantryInventory: normalizedPantry,
     },
   };
 }
@@ -240,7 +383,9 @@ function isIngredientCompatibleWithDietary(
   dietaryFilters: DietaryFilter[]
 ): boolean {
   if (dietaryFilters.includes('vegetarian')) {
-    if (/\b(chicken|tuna|sausage|sausages|beef|meat|knorrox)\b/i.test(item.name)) {
+    if (
+      /\b(chicken|tuna|sausage|sausages|beef|meat|knorrox)\b/i.test(item.name)
+    ) {
       return false;
     }
   }
@@ -266,24 +411,6 @@ function isIngredientCompatibleWithDietary(
   return true;
 }
 
-function vaultRecipeToMeal(recipe: VaultRecipe, day: number): Meal {
-  return {
-    day,
-    id: recipe.id,
-    title: recipe.title,
-    tagline: recipe.tagline,
-    prep_mins: recipe.prep_mins,
-    protein_g: recipe.protein_g,
-    calories: recipe.calories,
-    base_servings: recipe.base_servings || 2,
-    appliances: recipe.appliances,
-    photo: recipe.photo,
-    is_dynamic_fallback: false,
-    ingredients: recipe.ingredients,
-    steps: recipe.steps,
-  };
-}
-
 function buildSavingsSummaryFromMeals(meals: Meal[]): string {
   const usageCounts = new Map<number, number>();
   for (const meal of meals) {
@@ -291,7 +418,10 @@ function buildSavingsSummaryFromMeals(meals: Meal[]): string {
     for (const ing of meal.ingredients) {
       if (!seen.has(ing.catalog_id) && validCatalogIds.has(ing.catalog_id)) {
         seen.add(ing.catalog_id);
-        usageCounts.set(ing.catalog_id, (usageCounts.get(ing.catalog_id) || 0) + 1);
+        usageCounts.set(
+          ing.catalog_id,
+          (usageCounts.get(ing.catalog_id) || 0) + 1
+        );
       }
     }
   }
@@ -300,73 +430,22 @@ function buildSavingsSummaryFromMeals(meals: Meal[]): string {
     .filter(([, count]) => count >= 2)
     .sort((a, b) => b[1] - a[1])
     .slice(0, 3)
-    .map(([id]) => catalogMap.get(id)?.name.split(' - ')[0].split('(')[0].trim())
+    .map(([id]) =>
+      baseCatalogMap.get(id)?.name.split(' - ')[0].split('(')[0].trim()
+    )
     .filter((n): n is string => Boolean(n));
 
   if (sharedNames.length >= 2) {
-    return `Shared-ingredient plan: your ${meals.length}-day menu reuses ${sharedNames.join(', ')} across multiple days to cut cost and waste.`;
+    return `Shared-ingredient plan: your menu reuses ${sharedNames.join(', ')} across multiple meals to cut cost and waste.`;
   }
-  return `Your ${meals.length}-day menu reuses core Zucchini pantry staples and fresh produce across multiple meals.`;
-}
-
-function scoreCandidateRecipe(
-  candidate: VaultRecipe,
-  goal: GoalId,
-  usedIngredientIds: Set<number>
-): number {
-  const goalBonus = candidate.goals.includes(goal) ? 12 : 0;
-  let sharedCount = 0;
-  for (const ing of candidate.ingredients) {
-    if (usedIngredientIds.has(ing.catalog_id)) {
-      sharedCount += ing.is_pantry ? 1 : 2;
-    }
-  }
-  const proteinBonus =
-    goal === 'high_protein' ? Math.min(8, Math.round(candidate.protein_g / 6)) : 0;
-  const speedBonus = goal === 'quick_20min' && candidate.prep_mins <= 20 ? 6 : 0;
-
-  return goalBonus + sharedCount * 2 + proteinBonus + speedBonus;
-}
-
-function pickBestRecipesDeterministically(
-  pool: VaultRecipe[],
-  count: number,
-  goal: GoalId,
-  alreadySelectedIds: Set<string> = new Set(),
-  seedIngredientIds: Set<number> = new Set()
-): VaultRecipe[] {
-  const chosen: VaultRecipe[] = [];
-  const usedIds = new Set<string>(alreadySelectedIds);
-  const usedIngIds = new Set<number>(seedIngredientIds);
-
-  while (chosen.length < count) {
-    let best: VaultRecipe | null = null;
-    let bestScore = -1;
-
-    for (const candidate of pool) {
-      if (usedIds.has(candidate.id)) continue;
-      const score = scoreCandidateRecipe(candidate, goal, usedIngIds);
-      if (score > bestScore) {
-        bestScore = score;
-        best = candidate;
-      }
-    }
-
-    if (!best) break;
-    chosen.push(best);
-    usedIds.add(best.id);
-    for (const ing of best.ingredients) {
-      usedIngIds.add(ing.catalog_id);
-    }
-  }
-
-  return chosen;
+  return `Your ${meals.length}-meal menu reuses core Zucchini pantry staples and fresh produce across the week.`;
 }
 
 function adaptVaultRecipeToAppliances(
   recipe: VaultRecipe,
   appliances: ApplianceId[],
-  day: number
+  day: number,
+  mealType: MealType = 'dinner'
 ): Meal {
   const primary = appliances[0] || 'stove';
   const label = APPLIANCE_LABELS[primary];
@@ -375,22 +454,34 @@ function adaptVaultRecipeToAppliances(
     if (primary === 'air_fryer') {
       return step
         .replace(/on the stove/gi, 'in the air fryer')
-        .replace(/in a (?:hot |dry |small |non-stick )?(?:skillet|pan|saucepan|pot|sufuria)/gi, 'in the air fryer basket');
+        .replace(
+          /in a (?:hot |dry |small |non-stick )?(?:skillet|pan|saucepan|pot|sufuria)/gi,
+          'in the air fryer basket'
+        );
     }
     if (primary === 'oven') {
       return step
         .replace(/on the stove/gi, 'in a 200°C oven')
-        .replace(/in a (?:hot |dry |small |non-stick )?(?:skillet|pan|saucepan|pot|sufuria)/gi, 'in an oven-safe roasting dish');
+        .replace(
+          /in a (?:hot |dry |small |non-stick )?(?:skillet|pan|saucepan|pot|sufuria)/gi,
+          'in an oven-safe roasting dish'
+        );
     }
     if (primary === 'pressure_cooker') {
       return step
         .replace(/on the stove/gi, 'in the pressure / rice cooker')
-        .replace(/in a (?:hot |dry |small |non-stick )?(?:skillet|pan|saucepan|pot|sufuria)/gi, 'in the cooker pot');
+        .replace(
+          /in a (?:hot |dry |small |non-stick )?(?:skillet|pan|saucepan|pot|sufuria)/gi,
+          'in the cooker pot'
+        );
     }
     if (primary === 'microwave') {
       return step
         .replace(/on the stove/gi, 'in the microwave')
-        .replace(/in a (?:hot |dry |small |non-stick )?(?:skillet|pan|saucepan|pot|sufuria)/gi, 'in a microwave-safe bowl');
+        .replace(
+          /in a (?:hot |dry |small |non-stick )?(?:skillet|pan|saucepan|pot|sufuria)/gi,
+          'in a microwave-safe bowl'
+        );
     }
     if (primary === 'blender') {
       return step.replace(/on the stove/gi, `using your ${label.toLowerCase()}`);
@@ -400,6 +491,7 @@ function adaptVaultRecipeToAppliances(
 
   return {
     day,
+    mealType,
     id: `adapted-${recipe.id}`,
     title: recipe.title,
     tagline: recipe.tagline,
@@ -421,11 +513,13 @@ const vaultSelectionSchema = {
     recipe_ids: {
       type: Type.ARRAY,
       items: { type: Type.STRING },
-      description: 'Array of unique recipe id strings chosen strictly from the eligible index.',
+      description:
+        'Array of unique recipe id strings chosen strictly from the eligible index.',
     },
     savings_summary: {
       type: Type.STRING,
-      description: 'Concise 1-sentence note highlighting shared ingredients across days to cut cost and waste.',
+      description:
+        'Concise 1-sentence note highlighting shared ingredients across days to cut cost and waste.',
     },
   },
   required: ['recipe_ids', 'savings_summary'],
@@ -447,7 +541,8 @@ const dynamicMealSchema = {
           catalog_id: { type: Type.NUMBER },
           qty_base: {
             type: Type.NUMBER,
-            description: 'Fractional pack amount for 2 servings (e.g. 0.5 for half a pack, 1 for whole unit, 0.03 for 1 tbsp oil/spice).',
+            description:
+              'Fractional pack amount for 2 servings (e.g. 0.5 for half a pack, 1 for whole unit, 0.03 for 1 tbsp oil/spice).',
           },
           display: { type: Type.STRING },
           is_pantry: { type: Type.BOOLEAN },
@@ -460,7 +555,15 @@ const dynamicMealSchema = {
       items: { type: Type.STRING },
     },
   },
-  required: ['title', 'tagline', 'prep_mins', 'protein_g', 'calories', 'ingredients', 'steps'],
+  required: [
+    'title',
+    'tagline',
+    'prep_mins',
+    'protein_g',
+    'calories',
+    'ingredients',
+    'steps',
+  ],
 };
 
 const hybridDynamicSchema = {
@@ -482,7 +585,10 @@ async function withTimeout<T>(
 ): Promise<T> {
   let timer: NodeJS.Timeout | undefined;
   const timeoutPromise = new Promise<never>((_, reject) => {
-    timer = setTimeout(() => reject(new Error(`${label} timed out after ${ms}ms`)), ms);
+    timer = setTimeout(
+      () => reject(new Error(`${label} timed out after ${ms}ms`)),
+      ms
+    );
   });
   try {
     return await Promise.race([promise, timeoutPromise]);
@@ -547,7 +653,7 @@ async function generateWithFallback<T>(
   systemInstruction: string,
   userPrompt: string,
   schema: Record<string, unknown>,
-  fallbackMaxOutputTokens: number
+  maxOutputTokens: number
 ): Promise<{ data: T; modelUsed: string } | null> {
   if (!ai) return null;
 
@@ -555,68 +661,85 @@ async function generateWithFallback<T>(
     try {
       const primaryRes = await withTimeout(
         ai.models.generateContent({
-          model: 'gemini-4-hydrogen',
+          model: 'gemini-3.5-flash-lite',
           contents: userPrompt,
           config: {
             systemInstruction,
             responseMimeType: 'application/json',
             responseSchema: schema,
-            thinkingConfig: { thinkingLevel: ThinkingLevel.LOW },
+            maxOutputTokens,
           },
         }),
-        25000,
-        'gemini-4-hydrogen'
+        20000,
+        'gemini-3.5-flash-lite'
       );
       const text = extractResponseText(primaryRes);
       if (!text) {
         const finishReason = primaryRes.candidates?.[0]?.finishReason;
         throw new Error(
-          `Empty response from gemini-4-hydrogen${finishReason ? ` (finishReason: ${String(finishReason)})` : ''}`
+          `Empty response from gemini-3.5-flash-lite${
+            finishReason ? ` (finishReason: ${String(finishReason)})` : ''
+          }`
         );
       }
-      return { data: parseJsonText<T>(text), modelUsed: 'gemini-4-hydrogen' };
+      return {
+        data: parseJsonText<T>(text),
+        modelUsed: 'gemini-3.5-flash-lite',
+      };
     } catch (primaryErr) {
-      const msg = primaryErr instanceof Error ? primaryErr.message : String(primaryErr);
+      const msg =
+        primaryErr instanceof Error ? primaryErr.message : String(primaryErr);
       if (isRateLimitError(primaryErr)) {
         const cooldownMs = extractRetryDelayMs(msg);
         primaryCooldownUntil = Date.now() + cooldownMs;
         console.log(
-          `gemini-4-hydrogen quota limited; routing to fallback model for ${Math.round(cooldownMs / 1000)}s.`
+          `gemini-3.5-flash-lite quota limited; routing to fallback model for ${Math.round(
+            cooldownMs / 1000
+          )}s.`
         );
       } else {
-        console.log(`gemini-4-hydrogen unavailable (${msg.slice(0, 140)}), using fallback model.`);
+        console.log(
+          `gemini-3.5-flash-lite unavailable (${msg.slice(
+            0,
+            140
+          )}), using fallback model.`
+        );
       }
     }
   }
 
-  for (const fallbackModel of ['gemini-3.5-flash-lite', 'gemini-3.1-flash-lite'] as const) {
-    try {
-      const fallbackRes = await withTimeout(
-        ai.models.generateContent({
-          model: fallbackModel,
-          contents: userPrompt,
-          config: {
-            systemInstruction,
-            responseMimeType: 'application/json',
-            responseSchema: schema,
-            maxOutputTokens: fallbackMaxOutputTokens,
-          },
-        }),
-        20000,
-        fallbackModel
+  try {
+    const fallbackRes = await withTimeout(
+      ai.models.generateContent({
+        model: 'gemini-3.1-flash-lite',
+        contents: userPrompt,
+        config: {
+          systemInstruction,
+          responseMimeType: 'application/json',
+          responseSchema: schema,
+          maxOutputTokens,
+        },
+      }),
+      20000,
+      'gemini-3.1-flash-lite'
+    );
+    const text = extractResponseText(fallbackRes);
+    if (!text) {
+      const finishReason = fallbackRes.candidates?.[0]?.finishReason;
+      throw new Error(
+        `Empty response from gemini-3.1-flash-lite${
+          finishReason ? ` (finishReason: ${String(finishReason)})` : ''
+        }`
       );
-      const text = extractResponseText(fallbackRes);
-      if (!text) {
-        const finishReason = fallbackRes.candidates?.[0]?.finishReason;
-        throw new Error(
-          `Empty response from ${fallbackModel}${finishReason ? ` (finishReason: ${String(finishReason)})` : ''}`
-        );
-      }
-      return { data: parseJsonText<T>(text), modelUsed: fallbackModel };
-    } catch (fallbackErr) {
-      const msg = fallbackErr instanceof Error ? fallbackErr.message : String(fallbackErr);
-      console.log(`${fallbackModel} unavailable (${msg.slice(0, 120)}).`);
     }
+    return {
+      data: parseJsonText<T>(text),
+      modelUsed: 'gemini-3.1-flash-lite',
+    };
+  } catch (fallbackErr) {
+    const msg =
+      fallbackErr instanceof Error ? fallbackErr.message : String(fallbackErr);
+    console.log(`gemini-3.1-flash-lite unavailable (${msg.slice(0, 120)}).`);
   }
 
   return null;
@@ -633,9 +756,12 @@ function sanitizeDynamicMeal(
     steps?: unknown;
   },
   day: number,
-  config: UserConfig
+  mealType: MealType,
+  config: UserConfig,
+  catalogLookup: Map<number, CatalogItem>
 ): Meal | null {
-  const title = typeof raw.title === 'string' ? raw.title.trim().slice(0, 90) : '';
+  const title =
+    typeof raw.title === 'string' ? raw.title.trim().slice(0, 90) : '';
   const tagline =
     typeof raw.tagline === 'string'
       ? raw.tagline.trim().slice(0, 160)
@@ -652,8 +778,11 @@ function sanitizeDynamicMeal(
     if (!Number.isSafeInteger(id) || !validCatalogIds.has(id) || seenIng.has(id)) {
       continue;
     }
-    const catItem = catalogMap.get(id);
-    if (!catItem || !isIngredientCompatibleWithDietary(catItem, config.dietaryFilters)) {
+    const catItem = catalogLookup.get(id);
+    if (
+      !catItem ||
+      !isIngredientCompatibleWithDietary(catItem, config.dietaryFilters)
+    ) {
       continue;
     }
     seenIng.add(id);
@@ -686,12 +815,19 @@ function sanitizeDynamicMeal(
 
   return {
     day,
-    id: `dynamic-${day}-${title.toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 32)}`,
+    mealType,
+    id: `dynamic-${day}-${mealType}-${title
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+      .slice(0, 28)}`,
     title,
     tagline,
     prep_mins: Math.min(90, Math.max(5, Math.round(Number(raw.prep_mins) || 20))),
     protein_g: Math.min(120, Math.max(5, Math.round(Number(raw.protein_g) || 24))),
-    calories: Math.min(1400, Math.max(180, Math.round(Number(raw.calories) || 520))),
+    calories: Math.min(
+      1400,
+      Math.max(180, Math.round(Number(raw.calories) || 520))
+    ),
     base_servings: 2,
     appliances: [config.appliances[0] || 'stove'],
     photo: '',
@@ -700,7 +836,9 @@ function sanitizeDynamicMeal(
     steps:
       steps.length > 0
         ? steps
-        : ['Prepare all ingredients, cook with your selected kitchen appliance, season to taste, and serve hot.'],
+        : [
+            'Prepare all ingredients, cook with your selected kitchen appliance, season to taste, and serve hot.',
+          ],
   };
 }
 
@@ -717,61 +855,291 @@ function buildHybridSystemPrompt(): string {
   ].join('\n');
 }
 
-function formatCompactEligibleCatalog(dietaryFilters: DietaryFilter[]): string {
-  return catalog
+function formatCompactEligibleCatalog(
+  catalogList: CatalogItem[],
+  dietaryFilters: DietaryFilter[]
+): string {
+  return catalogList
     .filter((item) => isIngredientCompatibleWithDietary(item, dietaryFilters))
-    .map((item) => `${item.id}: ${item.name} (${item.cat}, ${item.unit}, KES ${item.price})`)
+    .map(
+      (item) =>
+        `${item.id}: ${item.name} (${item.cat}, ${item.unit}, KES ${item.price})`
+    )
     .join('\n');
 }
 
-async function startServer() {
+function assignRecipesToSlots(
+  pickedRecipes: VaultRecipe[],
+  slots: Array<{ day: number; mealType: MealType }>,
+  eligiblePool: VaultRecipe[],
+  config: UserConfig,
+  catalogLookup: Map<number, CatalogItem>
+): Meal[] {
+  const remaining = [...pickedRecipes];
+  const assigned: Meal[] = [];
+  const usedIds = new Set<string>();
+
+  // First pass: place each picked recipe in a matching mealType slot when possible
+  const slotResults: Array<Meal | null> = slots.map(() => null);
+  for (let sIdx = 0; sIdx < slots.length; sIdx++) {
+    const slot = slots[sIdx];
+    const matchIdx = remaining.findIndex((r) =>
+      classifyRecipeMealTypes(r).includes(slot.mealType)
+    );
+    if (matchIdx !== -1) {
+      const [recipe] = remaining.splice(matchIdx, 1);
+      usedIds.add(recipe.id);
+      slotResults[sIdx] = vaultRecipeToMeal(recipe, slot.day, slot.mealType);
+    }
+  }
+
+  // Second pass: fill remaining slots from unused pickedRecipes, then deterministic optimizer
+  const unfilledSlots: Array<{ idx: number; day: number; mealType: MealType }> =
+    [];
+  for (let sIdx = 0; sIdx < slots.length; sIdx++) {
+    if (slotResults[sIdx]) continue;
+    if (remaining.length > 0) {
+      const recipe = remaining.shift()!;
+      usedIds.add(recipe.id);
+      slotResults[sIdx] = vaultRecipeToMeal(
+        recipe,
+        slots[sIdx].day,
+        slots[sIdx].mealType
+      );
+    } else {
+      unfilledSlots.push({
+        idx: sIdx,
+        day: slots[sIdx].day,
+        mealType: slots[sIdx].mealType,
+      });
+    }
+  }
+
+  if (unfilledSlots.length > 0) {
+    const seedIngIds = new Set<number>(
+      slotResults
+        .filter((m): m is Meal => Boolean(m))
+        .flatMap((m) => m.ingredients.map((i) => i.catalog_id))
+    );
+    const extraMeals = pickMealsForSlots(
+      eligiblePool,
+      unfilledSlots.map((u) => ({ day: u.day, mealType: u.mealType })),
+      config,
+      catalogLookup,
+      usedIds,
+      seedIngIds
+    );
+    unfilledSlots.forEach((u, i) => {
+      if (extraMeals[i]) {
+        slotResults[u.idx] = extraMeals[i];
+      }
+    });
+  }
+
+  for (const m of slotResults) {
+    if (m) assigned.push(m);
+  }
+  return assigned;
+}
+
+function asyncHandler(
+  fn: (
+    req: express.Request,
+    res: express.Response,
+    next: express.NextFunction
+  ) => Promise<void>
+): express.RequestHandler {
+  return (req, res, next) => {
+    Promise.resolve(fn(req, res, next)).catch(next);
+  };
+}
+
+export function createApp(options?: { db?: PikaCartDb }): {
+  app: express.Express;
+} {
+  let dbPromise: Promise<PikaCartDb> | null = options?.db
+    ? Promise.resolve(options.db)
+    : null;
+  const supabaseUrl = process.env.SUPABASE_URL?.trim();
+  const supabaseServiceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY?.trim();
+  const dbEngine = options?.db
+    ? 'injected'
+    : supabaseUrl && supabaseServiceRoleKey
+      ? 'supabase'
+      : 'sqlite';
+
+  const getDb = (): Promise<PikaCartDb> => {
+    if (!dbPromise) {
+      if (supabaseUrl && supabaseServiceRoleKey) {
+        dbPromise = Promise.resolve(
+          createSupabaseDatabase(supabaseUrl, supabaseServiceRoleKey)
+        );
+      } else {
+        dbPromise = import('./server/db.ts').then((mod) => mod.createDatabase());
+      }
+    }
+    return dbPromise;
+  };
+
   const app = express();
   app.set('trust proxy', 1);
-  app.use(express.json({ limit: '256kb' }));
+  app.use((req, _res, next) => {
+    if (req.url.startsWith('/.netlify/functions/api')) {
+      req.url = `/api${req.url.slice('/.netlify/functions/api'.length)}` || '/api';
+    }
+    next();
+  });
+  app.use(
+    express.json({
+      limit: '256kb',
+      verify: (req, _res, buf) => {
+        (req as express.Request & { rawBody?: string }).rawBody =
+          buf.toString('utf8');
+      },
+    })
+  );
 
-  const generateLimiter = createRateLimiter('generate', 15);
-  const swapLimiter = createRateLimiter('swap', 30);
-
+  const generateLimiter = createRateLimiter('generate', 20);
+  const swapLimiter = createRateLimiter('swap', 40);
+  const authLimiter = createRateLimiter('auth', 30);
   const hybridSystemInstruction = buildHybridSystemPrompt();
 
-  app.post('/api/menu/generate', generateLimiter, async (req, res) => {
-    const { config, error } = validateAndNormalizeConfig(req.body);
-    if (!config) {
-      res.status(400).json({ error: error || 'Invalid meal plan configuration.' });
-      return;
-    }
+  app.get(
+    '/api/health',
+    asyncHandler(async (_req, res) => {
+      const db = await getDb();
+      const dbOk = await db.healthCheck();
+      res.json({
+        status: dbOk ? 'ok' : 'degraded',
+        db: dbOk ? 'ok' : 'error',
+        dbEngine,
+        recipes: recipes.length,
+        catalog: baseCatalog.length,
+      });
+    })
+  );
 
-    // Tier 1: Deterministic Pre-Filter against 150-recipe vault
+  app.get(
+    '/api/config/public',
+    asyncHandler(async (_req, res) => {
+      const db = await getDb();
+      const posthogKey =
+        (await db.getSetting('posthog_api_key')) ||
+        process.env.VITE_POSTHOG_KEY?.trim() ||
+        '';
+      const posthogHost =
+        (await db.getSetting('posthog_api_host')) ||
+        process.env.VITE_POSTHOG_HOST?.trim() ||
+        'https://app.posthog.com';
+      res.json({ posthogKey, posthogHost });
+    })
+  );
+
+  app.get(
+    '/api/catalog',
+    asyncHandler(async (_req, res) => {
+      const db = await getDb();
+      const items = getEffectiveCatalog(baseCatalog, db);
+      res.json({
+        items,
+        syncedAt: await db.getSetting('last_catalog_sync'),
+      });
+    })
+  );
+
+  app.post(
+    '/api/menu/generate',
+    generateLimiter,
+    asyncHandler(async (req, res) => {
+      const { config, error } = validateAndNormalizeConfig(req.body);
+      if (!config) {
+        res
+          .status(400)
+          .json({ error: error || 'Invalid meal plan configuration.' });
+        return;
+      }
+
+      const db = await getDb();
+      const effectiveCatalog = getEffectiveCatalog(baseCatalog, db);
+    const effectiveCatalogMap = new Map<number, CatalogItem>(
+      effectiveCatalog.map((item) => [item.id, item])
+    );
+
+    const slots = buildMenuSlots(config.days, config.mealTypes);
     const eligible = recipes.filter(
       (recipe) =>
         recipe.appliances.every((appId) => config.appliances.includes(appId)) &&
         config.dietaryFilters.every((df) => recipe.dietary.includes(df))
     );
-    const eligibleMap = new Map<string, VaultRecipe>(eligible.map((r) => [r.id, r]));
+    const eligibleMap = new Map<string, VaultRecipe>(
+      eligible.map((r) => [r.id, r])
+    );
 
+    const budgetTargetKes = getBudgetTargetKes(
+      config.budgetTier,
+      config.customBudgetKes
+    );
+    const ownedPantrySet = new Set<number>(config.pantryInventory || []);
     const ai = getAiClient();
 
-    // Tier 2: Standard Path (eligible.length >= days)
-    if (eligible.length >= config.days) {
+    // Standard Path: enough curated recipes for all slots
+    if (eligible.length >= slots.length) {
       const compactIndex = eligible.map((r) => ({
         id: r.id,
         title: r.title,
+        meal_types: classifyRecipeMealTypes(r),
         goals: r.goals,
         prep_mins: r.prep_mins,
         protein_g: r.protein_g,
-        ingredient_ids: Array.from(new Set(r.ingredients.map((i) => i.catalog_id))),
+        est_plate_kes: Math.round(
+          estimateRecipeRawCostKes(
+            r,
+            config.householdSize,
+            effectiveCatalogMap,
+            ownedPantrySet
+          ) /
+            Math.max(
+              1,
+              config.householdSize === '1 Person'
+                ? 1
+                : config.householdSize === '3 People'
+                  ? 3
+                  : config.householdSize === '4+ Family'
+                    ? 4
+                    : 2
+            )
+        ),
+        solo_basket_kes: estimateConsolidatedBasketKes(
+          [r],
+          config.householdSize,
+          effectiveCatalogMap,
+          ownedPantrySet
+        ),
+        ingredient_ids: Array.from(
+          new Set(r.ingredients.map((i) => i.catalog_id))
+        ),
       }));
 
       const selectorSystem =
-        'You are PikaCart, an expert Kenyan meal-plan optimizer. Select unique recipe_ids strictly from the provided eligible recipe index to maximize goal fit, day-to-day variety, and shared ingredient_ids to minimize grocery waste and cost. Keep savings_summary to 1 concise sentence under 25 words and return only valid JSON.';
+        'You are PikaCart, an expert Kenyan meal-plan optimizer. Select unique recipe_ids strictly from the provided eligible recipe index to cover the requested meal slots (breakfast/lunch/dinner/snacks), maximize goal fit, stay within the weekly budget cap (prioritizing low est_plate_kes and solo_basket_kes when Budget Saver or a tight budget is set), and share ingredient_ids across meals to cut grocery waste. Keep savings_summary to 1 concise sentence under 25 words and return only valid JSON.';
 
       const selectorPrompt = [
-        `Select exactly ${config.days} unique recipe_ids for ${config.householdSize}.`,
-        `Goal: ${GOAL_LABELS[config.goal]}`,
+        `Select exactly ${slots.length} unique recipe_ids for ${config.householdSize} across ${config.days} days.`,
+        `Meal types per day: ${config.mealTypes.join(', ')}`,
+        `Primary Goal: ${GOAL_LABELS[config.goal]}`,
+        config.secondaryGoal
+          ? `Secondary Goal: ${GOAL_LABELS[config.secondaryGoal]}`
+          : '',
+        `Target Weekly Budget Cap: KES ${budgetTargetKes}`,
+        config.pantryInventory.length > 0
+          ? `Owned Pantry Catalog IDs (prefer recipes reusing these): ${config.pantryInventory.join(', ')}`
+          : '',
         `Eligible Recipes Index (${compactIndex.length} recipes):`,
         JSON.stringify(compactIndex),
-        `Return JSON with "recipe_ids" (length ${config.days}, all unique IDs from the index above) and a concise 1-sentence "savings_summary" naming key shared ingredients.`,
-      ].join('\n');
+        `Return JSON with "recipe_ids" (length ${slots.length}, all unique IDs from the index above) and a concise 1-sentence "savings_summary" naming key shared ingredients.`,
+      ]
+        .filter(Boolean)
+        .join('\n');
 
       const aiRes = await generateWithFallback<{
         recipe_ids?: unknown;
@@ -788,31 +1156,61 @@ async function startServer() {
           if (match) {
             seen.add(rawId);
             picked.push(match);
-            if (picked.length === config.days) break;
+            if (picked.length === slots.length) break;
           }
         }
 
-        if (picked.length < config.days) {
-          const seedIngIds = new Set<number>(
-            picked.flatMap((r) => r.ingredients.map((i) => i.catalog_id))
-          );
-          const extra = pickBestRecipesDeterministically(
-            eligible,
-            config.days - picked.length,
-            config.goal,
-            seen,
-            seedIngIds
-          );
-          picked.push(...extra);
-        }
-
         if (picked.length > 0) {
-          const meals = picked.map((r, idx) => vaultRecipeToMeal(r, idx + 1));
+          let meals = assignRecipesToSlots(
+            picked,
+            slots,
+            eligible,
+            config,
+            effectiveCatalogMap
+          );
+          let estimatedBasketKes = estimateConsolidatedBasketKes(
+            meals,
+            config.householdSize,
+            effectiveCatalogMap,
+            ownedPantrySet
+          );
+
+          const isBudgetFocused =
+            config.goal === 'budget_saver' ||
+            config.secondaryGoal === 'budget_saver' ||
+            config.budgetTier === '1500_2500' ||
+            config.budgetTier === '2500_4000';
+
+          if (isBudgetFocused && estimatedBasketKes > budgetTargetKes) {
+            const opt = optimizeMenuForBudget(
+              meals,
+              config,
+              eligible,
+              effectiveCatalogMap
+            );
+            if (opt.afterCostKes < estimatedBasketKes) {
+              meals = opt.optimizedMeals;
+              estimatedBasketKes = opt.afterCostKes;
+            }
+          }
+
           const summary =
             typeof aiRes.data.savings_summary === 'string' &&
             aiRes.data.savings_summary.trim()
               ? aiRes.data.savings_summary.trim()
               : buildSavingsSummaryFromMeals(meals);
+
+          await db.recordAnalyticsEvent({
+            id: crypto.randomUUID(),
+            eventType: 'menu_generated',
+            payloadJson: JSON.stringify({
+              goal: config.goal,
+              secondaryGoal: config.secondaryGoal,
+              days: config.days,
+              mealsCount: meals.length,
+              modelUsed: aiRes.modelUsed,
+            }),
+          });
 
           const responsePayload: GeneratedMenuResponse = {
             savings_summary: summary,
@@ -820,35 +1218,77 @@ async function startServer() {
             model_used: aiRes.modelUsed,
             usedFallback: false,
             hasDynamicFallback: false,
+            estimatedBasketKes,
+            budgetTargetKes,
+            overBudgetKes: Math.max(0, estimatedBasketKes - budgetTargetKes),
           };
           res.json(responsePayload);
           return;
         }
       }
 
-      // Tier 4: Zero-Error Local Safety Net on Standard Path
-      const fallbackPicked = pickBestRecipesDeterministically(
+      // Deterministic Local Optimizer on Standard Path
+      let meals = pickMealsForSlots(
         eligible,
-        config.days,
-        config.goal
+        slots,
+        config,
+        effectiveCatalogMap
       );
-      const meals = fallbackPicked.map((r, idx) => vaultRecipeToMeal(r, idx + 1));
+      let estimatedBasketKes = estimateConsolidatedBasketKes(
+        meals,
+        config.householdSize,
+        effectiveCatalogMap,
+        ownedPantrySet
+      );
+
+      if (estimatedBasketKes > budgetTargetKes) {
+        const opt = optimizeMenuForBudget(
+          meals,
+          config,
+          eligible,
+          effectiveCatalogMap
+        );
+        if (opt.afterCostKes < estimatedBasketKes) {
+          meals = opt.optimizedMeals;
+          estimatedBasketKes = opt.afterCostKes;
+        }
+      }
+
+      await db.recordAnalyticsEvent({
+        id: crypto.randomUUID(),
+        eventType: 'menu_generated',
+        payloadJson: JSON.stringify({
+          goal: config.goal,
+          secondaryGoal: config.secondaryGoal,
+          days: config.days,
+          mealsCount: meals.length,
+          modelUsed: 'vault-local-optimizer',
+        }),
+      });
+
       const responsePayload: GeneratedMenuResponse = {
         savings_summary: buildSavingsSummaryFromMeals(meals),
         meals,
         model_used: 'vault-local-optimizer',
         usedFallback: true,
         hasDynamicFallback: false,
+        estimatedBasketKes,
+        budgetTargetKes,
+        overBudgetKes: Math.max(0, estimatedBasketKes - budgetTargetKes),
       };
       res.json(responsePayload);
       return;
     }
 
-    // Tier 3: Hybrid Fallback (eligible.length < config.days)
-    const survivingMeals: Meal[] = eligible.map((r, idx) =>
-      vaultRecipeToMeal(r, idx + 1)
+    // Hybrid Fallback when eligible curated recipes < requested slots
+    const survivingMeals = pickMealsForSlots(
+      eligible,
+      slots.slice(0, eligible.length),
+      config,
+      effectiveCatalogMap
     );
-    const neededCount = config.days - survivingMeals.length;
+    const remainingSlots = slots.slice(survivingMeals.length);
+    const neededCount = remainingSlots.length;
 
     const appliancesList = config.appliances
       .map((a) => APPLIANCE_LABELS[a])
@@ -859,9 +1299,11 @@ async function startServer() {
         : 'None';
 
     const survivingIngredients = Array.from(
-      new Set(survivingMeals.flatMap((m) => m.ingredients.map((i) => i.catalog_id)))
+      new Set(
+        survivingMeals.flatMap((m) => m.ingredients.map((i) => i.catalog_id))
+      )
     )
-      .map((id) => `${id} (${catalogMap.get(id)?.name || id})`)
+      .map((id) => `${id} (${effectiveCatalogMap.get(id)?.name || id})`)
       .join(', ');
 
     const hybridPrompt = [
@@ -869,17 +1311,25 @@ async function startServer() {
         survivingMeals.map((m) => m.title).join(', ') || 'None'
       }.`,
       `Generate ONLY ${neededCount} additional unique Kenyan-friendly dishes for ${config.householdSize} using ONLY these appliances: ${appliancesList}.`,
+      `Needed meal types in order: ${remainingSlots
+        .map((s) => `Day ${s.day} (${s.mealType})`)
+        .join(', ')}.`,
       `Goal: ${GOAL_LABELS[config.goal]}`,
+      config.secondaryGoal
+        ? `Secondary Goal: ${GOAL_LABELS[config.secondaryGoal]}`
+        : '',
       `Strict Dietary Filters: ${dietaryList}`,
       survivingIngredients
         ? `Try to reuse these surviving menu ingredients: ${survivingIngredients}`
         : 'Reuse ingredients across these dynamic dishes to minimize cost.',
       '',
       'Eligible Zucchini Catalog (id: name (cat, unit, price)):',
-      formatCompactEligibleCatalog(config.dietaryFilters),
+      formatCompactEligibleCatalog(effectiveCatalog, config.dietaryFilters),
       '',
       `Return exactly ${neededCount} meals in "meals" and a 1-sentence "savings_summary".`,
-    ].join('\n');
+    ]
+      .filter(Boolean)
+      .join('\n');
 
     const dynamicMeals: Meal[] = [];
     let modelUsed = 'vault-hybrid-local';
@@ -895,10 +1345,13 @@ async function startServer() {
       for (const rawMeal of hybridAiRes.data.meals) {
         if (dynamicMeals.length >= neededCount) break;
         if (!rawMeal || typeof rawMeal !== 'object') continue;
+        const targetSlot = remainingSlots[dynamicMeals.length];
         const sanitized = sanitizeDynamicMeal(
           rawMeal as Record<string, unknown>,
-          survivingMeals.length + dynamicMeals.length + 1,
-          config
+          targetSlot.day,
+          targetSlot.mealType,
+          config,
+          effectiveCatalogMap
         );
         if (sanitized) {
           dynamicMeals.push(sanitized);
@@ -906,7 +1359,6 @@ async function startServer() {
       }
     }
 
-    // Zero-Error Local Safety Net if Gemini returned fewer dynamic dishes than needed
     if (dynamicMeals.length < neededCount) {
       usedFallback = true;
       const dietaryCompatibleVault = recipes.filter(
@@ -916,38 +1368,62 @@ async function startServer() {
       );
       const fallbackPool =
         dietaryCompatibleVault.length > 0 ? dietaryCompatibleVault : recipes;
+      const missingSlots = remainingSlots.slice(dynamicMeals.length);
       const seedIds = new Set<number>(
         [...survivingMeals, ...dynamicMeals].flatMap((m) =>
           m.ingredients.map((i) => i.catalog_id)
         )
       );
-      const adaptedCandidates = pickBestRecipesDeterministically(
+      const adaptedPicked = pickMealsForSlots(
         fallbackPool,
-        neededCount - dynamicMeals.length,
-        config.goal,
+        missingSlots,
+        config,
+        effectiveCatalogMap,
         new Set(eligible.map((e) => e.id)),
         seedIds
       );
-      for (const candidate of adaptedCandidates) {
-        dynamicMeals.push(
-          adaptVaultRecipeToAppliances(
-            candidate,
-            config.appliances,
-            survivingMeals.length + dynamicMeals.length + 1
-          )
-        );
+      for (let i = 0; i < adaptedPicked.length; i++) {
+        const pickedMeal = adaptedPicked[i];
+        const vaultOrigin = recipes.find((r) => r.id === pickedMeal.id);
+        const slot = missingSlots[i];
+        if (vaultOrigin && slot) {
+          dynamicMeals.push(
+            adaptVaultRecipeToAppliances(
+              vaultOrigin,
+              config.appliances,
+              slot.day,
+              slot.mealType
+            )
+          );
+        } else {
+          dynamicMeals.push(pickedMeal);
+        }
       }
     }
 
-    const allMeals = [...survivingMeals, ...dynamicMeals].map((m, idx) => ({
-      ...m,
-      day: idx + 1,
-    }));
-
+    const allMeals = [...survivingMeals, ...dynamicMeals];
+    const estimatedBasketKes = estimateConsolidatedBasketKes(
+      allMeals,
+      config.householdSize,
+      effectiveCatalogMap,
+      ownedPantrySet
+    );
     const aiSummary =
       hybridAiRes && typeof hybridAiRes.data?.savings_summary === 'string'
         ? hybridAiRes.data.savings_summary.trim()
         : '';
+
+    await db.recordAnalyticsEvent({
+      id: crypto.randomUUID(),
+      eventType: 'menu_generated',
+      payloadJson: JSON.stringify({
+        goal: config.goal,
+        secondaryGoal: config.secondaryGoal,
+        days: config.days,
+        mealsCount: allMeals.length,
+        modelUsed,
+      }),
+    });
 
     const responsePayload: GeneratedMenuResponse = {
       savings_summary: aiSummary || buildSavingsSummaryFromMeals(allMeals),
@@ -955,11 +1431,18 @@ async function startServer() {
       model_used: modelUsed,
       usedFallback,
       hasDynamicFallback: dynamicMeals.length > 0,
+      estimatedBasketKes,
+      budgetTargetKes,
+      overBudgetKes: Math.max(0, estimatedBasketKes - budgetTargetKes),
     };
     res.json(responsePayload);
-  });
+  })
+  );
 
-  app.post('/api/menu/swap', swapLimiter, async (req, res) => {
+  app.post(
+    '/api/menu/swap',
+    swapLimiter,
+    asyncHandler(async (req, res) => {
     if (!req.body || typeof req.body !== 'object' || Array.isArray(req.body)) {
       res.status(400).json({ error: 'Request body must be a JSON object.' });
       return;
@@ -968,16 +1451,20 @@ async function startServer() {
     const {
       config: rawConfig,
       dayToReplace,
+      mealTypeToReplace,
       currentMeals,
     } = req.body as {
       config?: unknown;
       dayToReplace?: unknown;
+      mealTypeToReplace?: unknown;
       currentMeals?: unknown;
     };
 
     const { config, error } = validateAndNormalizeConfig(rawConfig);
     if (!config) {
-      res.status(400).json({ error: error || 'Invalid meal plan configuration.' });
+      res
+        .status(400)
+        .json({ error: error || 'Invalid meal plan configuration.' });
       return;
     }
 
@@ -991,7 +1478,19 @@ async function startServer() {
       return;
     }
 
-    const safeMeals = Array.isArray(currentMeals) ? currentMeals.slice(0, 7) : [];
+    const targetMealType: MealType =
+      typeof mealTypeToReplace === 'string' &&
+      ALLOWED_MEAL_TYPES.has(mealTypeToReplace as MealType)
+        ? (mealTypeToReplace as MealType)
+        : config.mealTypes[0] || 'dinner';
+
+    const db = await getDb();
+    const effectiveCatalog = getEffectiveCatalog(baseCatalog, db);
+    const effectiveCatalogMap = new Map<number, CatalogItem>(
+      effectiveCatalog.map((item) => [item.id, item])
+    );
+
+    const safeMeals = Array.isArray(currentMeals) ? currentMeals.slice(0, 28) : [];
     const usedRecipeIds = new Set<string>();
     const usedTitles = new Set<string>();
     const keptIngredientIds = new Set<number>();
@@ -1000,13 +1499,18 @@ async function startServer() {
       if (!m || typeof m !== 'object') continue;
       const obj = m as {
         day?: unknown;
+        mealType?: unknown;
         id?: unknown;
         title?: unknown;
         ingredients?: unknown;
       };
       if (typeof obj.id === 'string') usedRecipeIds.add(obj.id);
-      if (typeof obj.title === 'string') usedTitles.add(obj.title.toLowerCase());
-      if (obj.day !== dayToReplace && Array.isArray(obj.ingredients)) {
+      if (typeof obj.title === 'string')
+        usedTitles.add(obj.title.toLowerCase());
+      const isReplacedSlot =
+        obj.day === dayToReplace &&
+        (!obj.mealType || obj.mealType === targetMealType);
+      if (!isReplacedSlot && Array.isArray(obj.ingredients)) {
         for (const ing of obj.ingredients) {
           if (ing && typeof ing === 'object') {
             const cid = Number((ing as { catalog_id?: unknown }).catalog_id);
@@ -1029,16 +1533,17 @@ async function startServer() {
     );
 
     if (unusedEligible.length > 0) {
-      const [best] = pickBestRecipesDeterministically(
+      const [bestMeal] = pickMealsForSlots(
         unusedEligible,
-        1,
-        config.goal,
+        [{ day: dayToReplace, mealType: targetMealType }],
+        config,
+        effectiveCatalogMap,
         usedRecipeIds,
         keptIngredientIds
       );
-      if (best) {
+      if (bestMeal) {
         res.json({
-          meal: vaultRecipeToMeal(best, dayToReplace),
+          meal: bestMeal,
           model_used: 'vault-swap-optimizer',
           usedFallback: false,
         });
@@ -1046,7 +1551,6 @@ async function startServer() {
       }
     }
 
-    // Hybrid swap when all eligible curated recipes are already used
     const ai = getAiClient();
     const appliancesList = config.appliances
       .map((a) => APPLIANCE_LABELS[a])
@@ -1057,18 +1561,18 @@ async function startServer() {
         : 'None';
     const reusableNames = Array.from(keptIngredientIds)
       .slice(0, 20)
-      .map((id) => `${id} (${catalogMap.get(id)?.name || id})`)
+      .map((id) => `${id} (${effectiveCatalogMap.get(id)?.name || id})`)
       .join(', ');
 
     const swapPrompt = [
-      `Create 1 unique dish for Day ${dayToReplace} (${config.householdSize}) using ONLY: ${appliancesList}.`,
+      `Create 1 unique ${targetMealType} dish for Day ${dayToReplace} (${config.householdSize}) using ONLY: ${appliancesList}.`,
       `Goal: ${GOAL_LABELS[config.goal]}`,
       `Dietary Filters: ${dietaryList}`,
       `Avoid repeating: ${Array.from(usedTitles).join(', ') || 'None'}`,
       `Reuse existing menu ingredients where possible: ${reusableNames || 'None'}`,
       '',
       'Eligible Zucchini Catalog (id: name (cat, unit, price)):',
-      formatCompactEligibleCatalog(config.dietaryFilters),
+      formatCompactEligibleCatalog(effectiveCatalog, config.dietaryFilters),
     ].join('\n');
 
     const aiSwap = await generateWithFallback<{
@@ -1085,7 +1589,9 @@ async function startServer() {
       const sanitized = sanitizeDynamicMeal(
         aiSwap.data.meals[0] as Record<string, unknown>,
         dayToReplace,
-        config
+        targetMealType,
+        config,
+        effectiveCatalogMap
       );
       if (sanitized) {
         res.json({
@@ -1097,7 +1603,6 @@ async function startServer() {
       }
     }
 
-    // Zero-Error local swap fallback
     const dietaryCompatible = recipes.filter((r) =>
       config.dietaryFilters.every((df) => r.dietary.includes(df))
     );
@@ -1106,20 +1611,526 @@ async function startServer() {
       pool.find((r) => !usedTitles.has(r.title.toLowerCase())) || pool[0];
 
     res.json({
-      meal: adaptVaultRecipeToAppliances(candidate, config.appliances, dayToReplace),
+      meal: adaptVaultRecipeToAppliances(
+        candidate,
+        config.appliances,
+        dayToReplace,
+        targetMealType
+      ),
       model_used: 'vault-local-optimizer',
       usedFallback: true,
     });
-  });
+  })
+  );
+
+  app.post(
+    '/api/menu/optimize-budget',
+    swapLimiter,
+    asyncHandler(async (req, res) => {
+    if (!req.body || typeof req.body !== 'object' || Array.isArray(req.body)) {
+      res.status(400).json({ error: 'Request body must be a JSON object.' });
+      return;
+    }
+
+    const { config: rawConfig, currentMeals } = req.body as {
+      config?: unknown;
+      currentMeals?: unknown;
+    };
+
+    const { config, error } = validateAndNormalizeConfig(rawConfig);
+    if (!config) {
+      res
+        .status(400)
+        .json({ error: error || 'Invalid meal plan configuration.' });
+      return;
+    }
+
+    if (!Array.isArray(currentMeals) || currentMeals.length === 0) {
+      res.status(400).json({ error: 'currentMeals must be a non-empty array.' });
+      return;
+    }
+
+    const db = await getDb();
+    const effectiveCatalog = getEffectiveCatalog(baseCatalog, db);
+    const effectiveCatalogMap = new Map<number, CatalogItem>(
+      effectiveCatalog.map((item) => [item.id, item])
+    );
+
+    const eligible = recipes.filter(
+      (r) =>
+        r.appliances.every((appId) => config.appliances.includes(appId)) &&
+        config.dietaryFilters.every((df) => r.dietary.includes(df))
+    );
+
+    const result = optimizeMenuForBudget(
+      currentMeals as Meal[],
+      config,
+      eligible,
+      effectiveCatalogMap
+    );
+
+    res.json({
+      meals: result.optimizedMeals,
+      beforeCostKes: result.beforeCostKes,
+      afterCostKes: result.afterCostKes,
+      budgetTargetKes: result.budgetTargetKes,
+      swappedCount: result.swappedCount,
+      savings_summary: buildSavingsSummaryFromMeals(result.optimizedMeals),
+    });
+  })
+  );
+
+  app.post(
+    '/api/referrals/checkout',
+    asyncHandler(async (req, res) => {
+    if (!req.body || typeof req.body !== 'object' || Array.isArray(req.body)) {
+      res.status(400).json({ error: 'Request body must be a JSON object.' });
+      return;
+    }
+
+    const body = req.body as {
+      basketTotalKes?: unknown;
+      itemsCount?: unknown;
+      deliveryZone?: unknown;
+      referralCode?: unknown;
+      lineItems?: unknown;
+    };
+
+    const basketTotalKes = Math.max(0, Math.round(Number(body.basketTotalKes) || 0));
+    const itemsCount = Math.max(0, Math.round(Number(body.itemsCount) || 0));
+    const deliveryZone: DeliveryZoneId =
+      typeof body.deliveryZone === 'string' &&
+      ALLOWED_ZONES.has(body.deliveryZone as DeliveryZoneId)
+        ? (body.deliveryZone as DeliveryZoneId)
+        : 'westlands';
+
+    const providedRef =
+      typeof body.referralCode === 'string' ? body.referralCode.trim() : '';
+    const referralCode = /^pk_[a-z0-9]{6,24}$/i.test(providedRef)
+      ? providedRef
+      : `pk_${crypto.randomBytes(6).toString('hex')}`;
+
+    const linePairs: string[] = [];
+    if (Array.isArray(body.lineItems)) {
+      for (const li of body.lineItems) {
+        if (!li || typeof li !== 'object') continue;
+        const id = Number((li as { id?: unknown }).id);
+        const qty = Math.min(
+          20,
+          Math.max(1, Math.trunc(Number((li as { qty?: unknown }).qty) || 1))
+        );
+        if (Number.isSafeInteger(id) && validCatalogIds.has(id)) {
+          linePairs.push(`${id}:${qty}`);
+        }
+      }
+    }
+
+    const params = new URLSearchParams({
+      utm_source: 'pikacart',
+      utm_medium: 'meal_planner',
+      utm_campaign: 'weekly_basket',
+      ref: referralCode,
+    });
+    const checkoutUrl =
+      linePairs.length > 0
+        ? `https://zucchini.co.ke/cart/${linePairs.join(',')}?${params.toString()}`
+        : '';
+
+    const db = await getDb();
+    try {
+      await db.recordReferralClick({
+        id: crypto.randomUUID(),
+        referralCode,
+        basketTotalKes,
+        itemsCount: itemsCount || linePairs.length,
+        deliveryZone,
+      });
+    } catch {
+      // Ignore duplicate referral code retries gracefully
+    }
+
+    await db.recordAnalyticsEvent({
+      id: crypto.randomUUID(),
+      eventType: 'zucchini_checkout_clicked',
+      payloadJson: JSON.stringify({
+        referralCode,
+        basketTotalKes,
+        itemsCount: itemsCount || linePairs.length,
+        deliveryZone,
+      }),
+    });
+
+    res.json({ referralCode, checkoutUrl });
+  })
+  );
+
+  app.post(
+    '/api/webhooks/zucchini/order',
+    asyncHandler(async (req, res) => {
+    const secret = process.env.ZUCCHINI_WEBHOOK_SECRET?.trim();
+    if (!secret) {
+      res.status(503).json({ error: 'Webhook verification is not configured.' });
+      return;
+    }
+
+    const rawBody =
+      (req as express.Request & { rawBody?: string }).rawBody ??
+      JSON.stringify(req.body ?? {});
+    const sigHeader = req.header('x-zucchini-signature');
+    if (!verifyHmacSignature(rawBody, sigHeader, secret)) {
+      res.status(401).json({ error: 'Invalid webhook signature.' });
+      return;
+    }
+
+    const body = (req.body || {}) as {
+      referralCode?: unknown;
+      orderId?: unknown;
+      orderTotalKes?: unknown;
+    };
+    const referralCode =
+      typeof body.referralCode === 'string' ? body.referralCode.trim() : '';
+    const orderId =
+      typeof body.orderId === 'string' || typeof body.orderId === 'number'
+        ? String(body.orderId).trim()
+        : '';
+    const orderTotalKes = Math.max(0, Number(body.orderTotalKes) || 0);
+
+    if (!referralCode || !orderId) {
+      res
+        .status(400)
+        .json({ error: 'referralCode and orderId are required.' });
+      return;
+    }
+
+    const db = await getDb();
+    const confirmed = await db.confirmReferralOrder(
+      referralCode,
+      orderId,
+      orderTotalKes
+    );
+    res.json({ ok: true, confirmed });
+  })
+  );
+
+  app.post(
+    '/api/auth/register',
+    authLimiter,
+    asyncHandler(async (req, res) => {
+    const body = (req.body || {}) as {
+      name?: unknown;
+      email?: unknown;
+      password?: unknown;
+    };
+    const name = typeof body.name === 'string' ? body.name.trim() : '';
+    const email =
+      typeof body.email === 'string' ? body.email.trim().toLowerCase() : '';
+    const password = typeof body.password === 'string' ? body.password : '';
+
+    if (!name || name.length > 80) {
+      res.status(400).json({ error: 'Please enter your name.' });
+      return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      res.status(400).json({ error: 'Please enter a valid email address.' });
+      return;
+    }
+    if (password.length < 8) {
+      res
+        .status(400)
+        .json({ error: 'Password must be at least 8 characters long.' });
+      return;
+    }
+
+    const db = await getDb();
+    if (await db.findUserByEmail(email)) {
+      res
+        .status(409)
+        .json({ error: 'An account with this email already exists.' });
+      return;
+    }
+
+    const passwordHash = await hashPassword(password);
+    const user = await db.createUser({
+      id: crypto.randomUUID(),
+      email,
+      name,
+      passwordHash,
+      role: 'customer',
+    });
+    const token = signAuthToken({
+      sub: user.id,
+      email: user.email,
+      name: user.name,
+      role: user.role,
+    });
+    res.status(201).json({ user, token });
+  })
+  );
+
+  app.post(
+    '/api/auth/login',
+    authLimiter,
+    asyncHandler(async (req, res) => {
+    const body = (req.body || {}) as { email?: unknown; password?: unknown };
+    const email =
+      typeof body.email === 'string' ? body.email.trim().toLowerCase() : '';
+    const password = typeof body.password === 'string' ? body.password : '';
+
+    if (!email || !password) {
+      res.status(400).json({ error: 'Email and password are required.' });
+      return;
+    }
+
+    const db = await getDb();
+    const existing = await db.findUserByEmail(email);
+    if (!existing || !(await verifyPassword(password, existing.passwordHash))) {
+      res.status(401).json({ error: 'Invalid email or password.' });
+      return;
+    }
+
+    const user = {
+      id: existing.id,
+      email: existing.email,
+      name: existing.name,
+      role: existing.role,
+    };
+    const token = signAuthToken({
+      sub: user.id,
+      email: user.email,
+      name: user.name,
+      role: user.role,
+    });
+    res.json({ user, token });
+  })
+  );
+
+  app.get(
+    '/api/user/sync',
+    requireAuth,
+    asyncHandler(async (req, res) => {
+    const authUser = (req as express.Request & { authUser: TokenPayload })
+      .authUser;
+    const db = await getDb();
+    const rows = await db.listUserPlans(authUser.sub);
+    const savedFavorites = rows.map((row) => ({
+      id: row.id,
+      name: row.name,
+      savedAt: row.savedAt,
+      config: JSON.parse(row.configJson),
+      meals: JSON.parse(row.mealsJson),
+      savingsSummary: row.savingsSummary,
+      cartItems: JSON.parse(row.cartJson),
+      manualQtyIds: JSON.parse(row.manualQtyIdsJson),
+    }));
+    const pantryInventory = await db.getUserPantry(authUser.sub);
+    res.json({ savedFavorites, pantryInventory });
+  })
+  );
+
+  app.put(
+    '/api/user/pantry',
+    requireAuth,
+    asyncHandler(async (req, res) => {
+    const authUser = (req as express.Request & { authUser: TokenPayload })
+      .authUser;
+    const raw = (req.body as { pantryInventory?: unknown })?.pantryInventory;
+    if (!Array.isArray(raw)) {
+      res.status(400).json({ error: 'pantryInventory must be an array.' });
+      return;
+    }
+    const cleanIds = raw
+      .map((v) => Number(v))
+      .filter((id) => Number.isSafeInteger(id) && validCatalogIds.has(id));
+    const db = await getDb();
+    await db.setUserPantry(authUser.sub, cleanIds);
+    res.json({ pantryInventory: await db.getUserPantry(authUser.sub) });
+  })
+  );
+
+  app.post(
+    '/api/user/plans',
+    requireAuth,
+    asyncHandler(async (req, res) => {
+    const authUser = (req as express.Request & { authUser: TokenPayload })
+      .authUser;
+    const body = (req.body || {}) as {
+      id?: unknown;
+      name?: unknown;
+      config?: unknown;
+      meals?: unknown;
+      savingsSummary?: unknown;
+      cartItems?: unknown;
+      manualQtyIds?: unknown;
+    };
+
+    const id =
+      typeof body.id === 'string' && body.id.trim()
+        ? body.id.trim().slice(0, 80)
+        : crypto.randomUUID();
+    const name =
+      typeof body.name === 'string' && body.name.trim()
+        ? body.name.trim().slice(0, 120)
+        : 'Saved Weekly Plan';
+
+    if (!Array.isArray(body.meals) || body.meals.length === 0) {
+      res.status(400).json({ error: 'Plan must contain at least one meal.' });
+      return;
+    }
+
+    const db = await getDb();
+    await db.saveUserPlan({
+      id,
+      userId: authUser.sub,
+      name,
+      configJson: JSON.stringify(body.config ?? {}),
+      mealsJson: JSON.stringify(body.meals),
+      savingsSummary:
+        typeof body.savingsSummary === 'string' ? body.savingsSummary : '',
+      cartJson: JSON.stringify(
+        Array.isArray(body.cartItems) ? body.cartItems : []
+      ),
+      manualQtyIdsJson: JSON.stringify(
+        Array.isArray(body.manualQtyIds) ? body.manualQtyIds : []
+      ),
+    });
+
+    res.status(201).json({ ok: true, id });
+  })
+  );
+
+  app.delete(
+    '/api/user/plans/:id',
+    requireAuth,
+    asyncHandler(async (req, res) => {
+    const authUser = (req as express.Request & { authUser: TokenPayload })
+      .authUser;
+    const db = await getDb();
+    const deleted = await db.deleteUserPlan(authUser.sub, req.params.id);
+    res.json({ ok: deleted });
+  })
+  );
+
+  app.get(
+    '/api/admin/status',
+    asyncHandler(async (_req, res) => {
+    const db = await getDb();
+    res.json({ isConfigured: await isAdminPasscodeConfigured(db) });
+  })
+  );
+
+  app.post(
+    '/api/admin/bootstrap',
+    authLimiter,
+    asyncHandler(async (req, res) => {
+    const passcode =
+      typeof (req.body as { passcode?: unknown })?.passcode === 'string'
+        ? (req.body as { passcode: string }).passcode
+        : '';
+    const db = await getDb();
+    const result = await claimFirstRunAdminPasscode(db, passcode);
+    if (!result.ok) {
+      res.status(400).json({ error: result.error || 'Admin bootstrap failed.' });
+      return;
+    }
+    const token = signAuthToken({
+      sub: 'admin',
+      email: 'admin@pikacart.local',
+      name: 'Admin',
+      role: 'admin',
+    });
+    res.status(201).json({ token });
+  })
+  );
+
+  app.post(
+    '/api/admin/login',
+    authLimiter,
+    asyncHandler(async (req, res) => {
+    const passcode =
+      typeof (req.body as { passcode?: unknown })?.passcode === 'string'
+        ? (req.body as { passcode: string }).passcode
+        : '';
+    const db = await getDb();
+    const valid = await verifyAdminPasscode(db, passcode);
+    if (!valid) {
+      res.status(401).json({ error: 'Invalid admin passcode.' });
+      return;
+    }
+    const token = signAuthToken({
+      sub: 'admin',
+      email: 'admin@pikacart.local',
+      name: 'Admin',
+      role: 'admin',
+    });
+    res.json({ token });
+  })
+  );
+
+  app.get(
+    '/api/admin/overview',
+    requireAdminAuth,
+    asyncHandler(async (_req, res) => {
+    const db = await getDb();
+    res.json(await db.getAdminOverview(baseCatalog.length));
+  })
+  );
+
+  app.post(
+    '/api/admin/catalog/sync',
+    requireAdminAuth,
+    asyncHandler(async (_req, res) => {
+    const db = await getDb();
+    const syncResult = await syncCatalogFromZucchini(baseCatalog, db);
+    res.json(syncResult);
+  })
+  );
+
+  app.post(
+    '/api/admin/settings/posthog',
+    requireAdminAuth,
+    asyncHandler(async (req, res) => {
+    const body = (req.body || {}) as { apiKey?: unknown; apiHost?: unknown };
+    const apiKey = typeof body.apiKey === 'string' ? body.apiKey.trim() : '';
+    const apiHost =
+      typeof body.apiHost === 'string' && body.apiHost.trim()
+        ? body.apiHost.trim()
+        : 'https://app.posthog.com';
+    const db = await getDb();
+    await db.setSetting('posthog_api_key', apiKey);
+    await db.setSetting('posthog_api_host', apiHost);
+    res.json({ ok: true });
+  })
+  );
+
+  app.use(
+    (
+      err: unknown,
+      _req: express.Request,
+      res: express.Response,
+      _next: express.NextFunction
+    ) => {
+      console.error('Unhandled API error:', err);
+      if (!res.headersSent) {
+        res.status(500).json({ error: 'Internal server error.' });
+      }
+    }
+  );
+
+  return { app };
+}
+
+async function startServer() {
+  const { app } = createApp();
 
   if (process.env.NODE_ENV !== 'production') {
+    const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
       server: { middlewareMode: true },
       appType: 'spa',
     });
     app.use(vite.middlewares);
   } else {
-    const distDir = path.resolve(__dirname, 'dist');
+    const distDir = path.resolve(currentDir, 'dist');
     app.use(express.static(distDir));
     app.get('*', (_req, res) => {
       res.sendFile(path.join(distDir, 'index.html'));
@@ -1132,7 +2143,14 @@ async function startServer() {
   });
 }
 
-startServer().catch((err) => {
-  console.error('Failed to start PikaCart server:', err);
-  process.exit(1);
-});
+const isEntrypoint =
+  Boolean(currentFile) &&
+  Boolean(process.argv[1]) &&
+  path.resolve(process.argv[1]) === currentFile;
+
+if (isEntrypoint) {
+  startServer().catch((err) => {
+    console.error('Failed to start PikaCart server:', err);
+    process.exit(1);
+  });
+}
