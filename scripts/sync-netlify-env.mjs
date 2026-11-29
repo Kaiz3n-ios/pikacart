@@ -145,32 +145,57 @@ async function main() {
 
     const isSecret = SECRET_KEYS.has(key);
 
-    // Avoid redundant updates for non-secrets if already identical across all contexts
+    // Avoid redundant updates for non-secrets if already identical across configured contexts
     if (existing && !isSecret) {
-      const hasSameAllValue = Array.isArray(existing.values)
-        ? existing.values.some(
-            (v) => v.context === 'all' && v.value === value
-          )
-        : false;
-      if (hasSameAllValue) {
+      const hasSameValue =
+        Array.isArray(existing.values) &&
+        existing.values.length > 0 &&
+        existing.values.some(
+          (v) =>
+            (v.context === 'all' || v.context === 'production') &&
+            v.value === value
+        );
+      if (hasSameValue) {
         continue;
       }
     }
 
     try {
       if (existing) {
-        // PATCH setEnvVarValue works across all Netlify plans (Starter, Pro, Enterprise)
-        await netlifyFetch(
-          `/accounts/${encodeURIComponent(accountId)}/env/${encodeURIComponent(key)}?site_id=${encodeURIComponent(siteId)}`,
-          token,
-          {
-            method: 'PATCH',
+        const envItemPath = `/accounts/${encodeURIComponent(accountId)}/env/${encodeURIComponent(key)}?site_id=${encodeURIComponent(siteId)}`;
+        try {
+          // PUT replaces values cleanly (Netlify rejects context:"all" on PATCH when discrete contexts exist)
+          await netlifyFetch(envItemPath, token, {
+            method: 'PUT',
             body: JSON.stringify({
-              context: 'all',
-              value,
+              key,
+              values: [{ context: 'all', value }],
             }),
+          });
+        } catch {
+          const targetContexts = Array.from(
+            new Set(
+              Array.isArray(existing.values) && existing.values.length > 0
+                ? existing.values
+                    .map((v) => v?.context)
+                    .filter((c) => c && c !== 'all')
+                : []
+            )
+          );
+          const contextsToPatch =
+            targetContexts.length > 0
+              ? targetContexts
+              : ['production', 'deploy-preview', 'branch-deploy', 'dev'];
+          for (const ctx of contextsToPatch) {
+            await netlifyFetch(envItemPath, token, {
+              method: 'PATCH',
+              body: JSON.stringify({
+                context: ctx,
+                value,
+              }),
+            });
           }
-        );
+        }
         updatedKeys.push(key);
       } else {
         // Omit scopes and is_secret so creation succeeds on Netlify Starter/Free plans too
