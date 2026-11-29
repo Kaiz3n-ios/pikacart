@@ -372,10 +372,9 @@ export function CheckoutView({
           {launchedRef && (
             <div
               role="status"
-              className="rounded-xl border border-[var(--accent-basil-border)] bg-[var(--accent-basil-tint)] px-3.5 py-2.5 text-xs text-[var(--accent-basil)] flex items-center justify-between gap-2"
+              className="rounded-xl border border-[var(--accent-basil-border)] bg-[var(--accent-basil-tint)] px-3.5 py-2.5 text-xs text-[var(--accent-basil)]"
             >
               <span>Zucchini cart opened in a new tab.</span>
-              <span className="font-mono font-semibold">{launchedRef}</span>
             </div>
           )}
 

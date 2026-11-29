@@ -273,19 +273,23 @@ export function CartView({
                             <span className="font-semibold text-[var(--text)]">
                               {formatKes(item.price)}
                             </span>
+                            <span aria-hidden="true">·</span>
                             {item.usedInDays.length > 0 ? (
-                              <span className="inline-flex items-center rounded-md bg-[var(--accent-basil-tint)] px-1.5 py-0.5 text-xs font-medium text-[var(--accent-basil)]">
+                              <span className="font-medium text-[var(--accent-basil)]">
                                 {item.usedInDays.map((d) => `Day ${d}`).join(', ')}
                               </span>
                             ) : (
-                              <span className="inline-flex items-center rounded-md bg-[var(--accent-ember-tint)] px-1.5 py-0.5 text-xs font-medium text-[var(--accent-ember)]">
+                              <span className="font-medium text-[var(--accent-ember)]">
                                 Added extra
                               </span>
                             )}
                             {item.in_stock === false && (
-                              <span className="inline-flex items-center rounded-md bg-[var(--accent-ember-tint)] px-1.5 py-0.5 text-xs font-medium text-[var(--accent-ember)]">
-                                Out of stock on Zucchini
-                              </span>
+                              <>
+                                <span aria-hidden="true">·</span>
+                                <span className="font-medium text-[var(--accent-ember)]">
+                                  Out of stock on Zucchini
+                                </span>
+                              </>
                             )}
                           </div>
                         </div>
@@ -323,7 +327,7 @@ export function CartView({
                             aria-label={`Decrease quantity for ${item.name}`}
                             disabled={!item.included || item.qty <= 1}
                             onClick={() => onUpdateQty(item.id, -1)}
-                            className="h-11 w-11 sm:h-10 sm:w-10 flex items-center justify-center text-[var(--text)] disabled:opacity-35 hover:bg-black/5 rounded-l-xl transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-basil)]"
+                            className="h-11 w-11 sm:h-10 sm:w-10 flex items-center justify-center text-[var(--text)] disabled:opacity-35 hover:bg-[var(--border-subtle)] rounded-l-xl transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-basil)]"
                           >
                             <Minus className="h-3.5 w-3.5" aria-hidden="true" />
                           </button>
@@ -335,7 +339,7 @@ export function CartView({
                             aria-label={`Increase quantity for ${item.name}`}
                             disabled={!item.included || item.qty >= 20}
                             onClick={() => onUpdateQty(item.id, 1)}
-                            className="h-11 w-11 sm:h-10 sm:w-10 flex items-center justify-center text-[var(--text)] disabled:opacity-35 hover:bg-black/5 rounded-r-xl transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-basil)]"
+                            className="h-11 w-11 sm:h-10 sm:w-10 flex items-center justify-center text-[var(--text)] disabled:opacity-35 hover:bg-[var(--border-subtle)] rounded-r-xl transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-basil)]"
                           >
                             <Plus className="h-3.5 w-3.5" aria-hidden="true" />
                           </button>

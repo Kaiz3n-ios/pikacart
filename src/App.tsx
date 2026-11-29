@@ -1473,10 +1473,6 @@ export default function App() {
                 <Moon className="h-4 w-4 text-[var(--text)]" aria-hidden="true" />
               )}
             </button>
-
-            <div className="hidden sm:inline-flex items-center rounded-full border border-[var(--accent-basil-border)] bg-[var(--surface)] px-3 py-1 text-xs font-medium text-[var(--accent-basil)] whitespace-nowrap shrink-0">
-              Zucchini Nairobi
-            </div>
           </div>
         </div>
 

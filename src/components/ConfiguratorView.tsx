@@ -366,6 +366,8 @@ export function ConfiguratorView({
                 <img
                   src={goal.photo}
                   alt={goal.label}
+                  loading="lazy"
+                  referrerPolicy="no-referrer"
                   className="absolute inset-0 h-full w-full object-cover"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#12100E]/95 via-[#12100E]/60 to-[#12100E]/20" />
@@ -421,7 +423,7 @@ export function ConfiguratorView({
                   type="button"
                   aria-pressed={active}
                   onClick={() => toggleSecondaryGoal(secId)}
-                  className={`inline-flex items-center gap-1.5 h-10 px-3.5 rounded-xl border text-xs font-medium transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-ember)] ${
+                  className={`inline-flex items-center gap-1.5 h-11 sm:h-10 px-3.5 rounded-xl border text-xs font-medium transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-ember)] ${
                     active
                       ? 'bg-[var(--accent-ember-tint)] border-[var(--accent-ember-border)] text-[var(--accent-ember)]'
                       : 'bg-[var(--surface)] border-[var(--border)] text-[var(--text-muted)] hover:text-[var(--text)]'
@@ -754,7 +756,7 @@ export function ConfiguratorView({
                 type="button"
                 aria-pressed={active}
                 onClick={() => togglePantryItem(preset.catalogId)}
-                className={`inline-flex items-center gap-1.5 h-10 px-3.5 rounded-xl border text-xs sm:text-sm font-medium transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-basil)] ${
+                className={`inline-flex items-center gap-1.5 h-11 sm:h-10 px-3.5 rounded-xl border text-xs sm:text-sm font-medium transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-basil)] ${
                   active
                     ? 'bg-[var(--accent-basil-tint)] border-[var(--accent-basil-border)] text-[var(--accent-basil)]'
                     : 'bg-[var(--surface)] border-[var(--border)] text-[var(--text-muted)] hover:text-[var(--text)]'
@@ -773,7 +775,7 @@ export function ConfiguratorView({
               key={item.id}
               type="button"
               onClick={() => togglePantryItem(item.id)}
-              className="inline-flex items-center gap-1.5 h-10 px-3.5 rounded-xl border bg-[var(--accent-basil-tint)] border-[var(--accent-basil-border)] text-[var(--accent-basil)] text-xs sm:text-sm font-medium whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-basil)]"
+              className="inline-flex items-center gap-1.5 h-11 sm:h-10 px-3.5 rounded-xl border bg-[var(--accent-basil-tint)] border-[var(--accent-basil-border)] text-[var(--accent-basil)] text-xs sm:text-sm font-medium whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-basil)]"
             >
               <span>{item.name.split(' - ')[0]}</span>
               <X className="h-3.5 w-3.5" aria-hidden="true" />

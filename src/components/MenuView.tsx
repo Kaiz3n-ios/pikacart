@@ -16,7 +16,7 @@ import {
   Plus,
   RefreshCw,
   RotateCcw,
-  Sparkles,
+  SlidersHorizontal,
   Timer,
   Utensils,
   X,
@@ -156,7 +156,7 @@ function RecipeCookingTimer({ steps }: { steps: string[] }) {
               key={mins}
               type="button"
               onClick={() => selectPreset(mins)}
-              className={`min-h-[36px] px-2.5 rounded-lg border text-xs font-medium tabular-nums transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-basil)] ${
+              className={`min-h-[44px] sm:min-h-[36px] px-3 sm:px-2.5 rounded-lg border text-xs font-medium tabular-nums transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-basil)] ${
                 isCurrent
                   ? 'border-[var(--accent-basil-border)] bg-[var(--accent-basil-tint)] text-[var(--accent-basil)]'
                   : 'border-[var(--border)] bg-[var(--surface)] text-[var(--text-muted)] hover:text-[var(--text)]'
@@ -174,7 +174,7 @@ function RecipeCookingTimer({ steps }: { steps: string[] }) {
             setRunning((prev) => !prev);
           }}
           aria-label={running ? 'Pause timer' : 'Start timer'}
-          className="h-9 w-9 rounded-lg bg-[var(--accent-basil-solid)] hover:bg-[var(--accent-basil-solid-hover)] text-white flex items-center justify-center transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-basil)]"
+          className="h-11 w-11 sm:h-9 sm:w-9 rounded-lg bg-[var(--accent-basil-solid)] hover:bg-[var(--accent-basil-solid-hover)] text-white flex items-center justify-center transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-basil)]"
         >
           {running ? (
             <Pause className="h-3.5 w-3.5" aria-hidden="true" />
@@ -190,7 +190,7 @@ function RecipeCookingTimer({ steps }: { steps: string[] }) {
             setRemainingSeconds(totalSeconds);
           }}
           aria-label="Reset timer"
-          className="h-9 w-9 rounded-lg border border-[var(--border)] bg-[var(--surface)] text-[var(--text-muted)] hover:text-[var(--text)] flex items-center justify-center transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-basil)]"
+          className="h-11 w-11 sm:h-9 sm:w-9 rounded-lg border border-[var(--border)] bg-[var(--surface)] text-[var(--text-muted)] hover:text-[var(--text)] flex items-center justify-center transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-basil)]"
         >
           <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
         </button>
@@ -250,6 +250,7 @@ function CompactMealImage({
         src={meal.photo}
         alt={meal.title}
         loading="lazy"
+        referrerPolicy="no-referrer"
         onError={() => setImgFailed(true)}
         className="h-full w-full object-cover"
       />
@@ -506,7 +507,7 @@ export function MenuView({
             onClick={onOptimizeBudget}
             className="h-11 px-4 rounded-xl bg-[var(--accent-ember-solid)] hover:opacity-90 disabled:opacity-60 text-white text-xs sm:text-sm font-semibold inline-flex items-center justify-center gap-2 whitespace-nowrap shrink-0 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-ember)]"
           >
-            <Sparkles className="h-4 w-4" aria-hidden="true" />
+            <SlidersHorizontal className="h-4 w-4" aria-hidden="true" />
             <span>
               {isOptimizingBudget
                 ? 'Optimizing basket...'
@@ -575,7 +576,7 @@ export function MenuView({
             type="button"
             onClick={onDismissSwapError}
             aria-label="Dismiss swap error"
-            className="h-11 w-11 rounded-lg flex items-center justify-center text-[var(--accent-ember)] hover:bg-black/15 shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-ember)]"
+            className="h-11 w-11 rounded-lg flex items-center justify-center text-[var(--accent-ember)] hover:bg-[var(--border-subtle)] shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-ember)]"
           >
             <X className="h-4 w-4" aria-hidden="true" />
           </button>
@@ -701,7 +702,7 @@ export function MenuView({
                           aria-label={`Decrease servings for ${meal.title}`}
                           disabled={activeServings <= 1}
                           onClick={() => adjustMealServings(mealStepKey, -1)}
-                          className="h-8 w-8 rounded-lg flex items-center justify-center text-[var(--text)] disabled:opacity-35 hover:bg-black/10"
+                          className="h-10 w-10 sm:h-8 sm:w-8 rounded-lg flex items-center justify-center text-[var(--text)] disabled:opacity-35 hover:bg-[var(--border-subtle)]"
                         >
                           <Minus className="h-3.5 w-3.5" aria-hidden="true" />
                         </button>
@@ -713,7 +714,7 @@ export function MenuView({
                           aria-label={`Increase servings for ${meal.title}`}
                           disabled={activeServings >= 10}
                           onClick={() => adjustMealServings(mealStepKey, 1)}
-                          className="h-8 w-8 rounded-lg flex items-center justify-center text-[var(--text)] disabled:opacity-35 hover:bg-black/10"
+                          className="h-10 w-10 sm:h-8 sm:w-8 rounded-lg flex items-center justify-center text-[var(--text)] disabled:opacity-35 hover:bg-[var(--border-subtle)]"
                         >
                           <Plus className="h-3.5 w-3.5" aria-hidden="true" />
                         </button>
@@ -723,7 +724,7 @@ export function MenuView({
                         type="button"
                         aria-pressed={cookingMode}
                         onClick={() => setCookingMode((prev) => !prev)}
-                        className={`inline-flex items-center gap-1.5 min-h-[40px] px-3 rounded-xl border text-xs font-medium transition-colors duration-150 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-basil)] ${
+                        className={`inline-flex items-center gap-1.5 min-h-[44px] sm:min-h-[40px] px-3 rounded-xl border text-xs font-medium transition-colors duration-150 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-basil)] ${
                           cookingMode
                             ? 'bg-[var(--accent-basil-tint)] border-[var(--accent-basil-border)] text-[var(--accent-basil)]'
                             : 'bg-[var(--surface-elevated)] border-[var(--border)] text-[var(--text-muted)] hover:text-[var(--text)]'
