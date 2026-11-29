@@ -119,10 +119,15 @@ export function AdminDashboardView({
       });
       const data = (await res.json().catch(() => null)) as {
         matchedCount?: number;
+        updatedPriceCount?: number;
+        outOfStockCount?: number;
+        source?: 'zucchini_live' | 'local_catalog';
       } | null;
       if (res.ok && data) {
         setSyncMessage(
-          `Verified ${data.matchedCount ?? 145} SKUs from local Zucchini catalog.`
+          data.source === 'zucchini_live'
+            ? `Synced ${data.matchedCount ?? 145} SKUs from zucchini.co.ke (${data.updatedPriceCount ?? 0} price updates, ${data.outOfStockCount ?? 0} out of stock).`
+            : `Verified ${data.matchedCount ?? 145} SKUs from local catalog snapshot (live store unavailable).`
         );
         onCatalogSynced?.();
         await loadOverview(adminToken);
@@ -407,12 +412,11 @@ export function AdminDashboardView({
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
                 <h2 className="font-display text-lg font-semibold text-[var(--text)]">
-                  Zucchini Nairobi Catalog (MVP Snapshot)
+                  Zucchini Nairobi Catalog
                 </h2>
                 <p className="text-xs text-[var(--text-muted)] mt-1 tabular-nums">
                   {overview?.catalogStats.inStock ?? 145} of{' '}
-                  {overview?.catalogStats.total ?? 145} SKUs loaded from local{' '}
-                  <code>catalog.json</code>
+                  {overview?.catalogStats.total ?? 145} SKUs in stock
                   {overview?.catalogStats.lastSyncedAt
                     ? ` · Verified: ${new Date(
                         overview.catalogStats.lastSyncedAt

@@ -1,1307 +1,1452 @@
 [
   {
     "id": 37343312085152,
-    "name": "Rinsun Pure Sunflower Oil - 1L",
+    "name": "Enkaitoong Cold Pressed Sunflower Oil - 750ml",
     "cat": "pantry_grains",
-    "unit": "1L bottle",
-    "price": 360,
-    "img": "",
-    "in_stock": true
+    "unit": "750ml",
+    "price": 810,
+    "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/products/TOP00005.jpg?v=1754660332",
+    "in_stock": true,
+    "synced_at": "2026-11-29T05:53:38.015Z"
   },
   {
     "id": 46919944241312,
-    "name": "Extra Virgin Olive Oil - 500ml",
+    "name": "Bulla Regia Extra Virgin Olive Oil - 500ml",
     "cat": "pantry_grains",
-    "unit": "500ml bottle",
-    "price": 980,
-    "img": "",
-    "in_stock": true
+    "unit": "500ml",
+    "price": 1399,
+    "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/files/Photo-Prodt_Marasca-1L_EVOO.jpg?v=1754660406",
+    "in_stock": true,
+    "synced_at": "2026-11-29T05:53:38.015Z"
   },
   {
     "id": 7419222818877,
-    "name": "Fresh Red Onions - 500g",
+    "name": "Red Onions - (appx. 10 pieces) per Kg",
     "cat": "produce",
-    "unit": "500g net",
-    "price": 110,
-    "img": "",
-    "in_stock": true
+    "unit": "10pieces",
+    "price": 99,
+    "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/products/110.jpg?v=1754658099",
+    "in_stock": true,
+    "synced_at": "2026-11-29T05:53:38.015Z"
   },
   {
     "id": 7419219640381,
-    "name": "Fresh Ripe Tomatoes - 500g",
+    "name": "Round Tomatoes - (appx. 6 pieces) per Kg",
     "cat": "produce",
-    "unit": "500g punnet",
-    "price": 95,
-    "img": "",
-    "in_stock": true
+    "unit": "6pieces",
+    "price": 143,
+    "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/files/roundtomatoes.webp?v=1754657830",
+    "in_stock": true,
+    "synced_at": "2026-11-29T05:53:38.015Z"
   },
   {
     "id": 41433457459360,
-    "name": "Fresh Garlic Bulbs - 200g",
+    "name": "Garlic - Local (appx. 15 pieces) per Kg - 500g",
     "cat": "produce",
-    "unit": "200g net",
-    "price": 140,
-    "img": "",
-    "in_stock": true
+    "unit": "500g",
+    "price": 300,
+    "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/products/150.jpg?v=1754660517",
+    "in_stock": true,
+    "synced_at": "2026-11-29T05:53:38.015Z"
   },
   {
     "id": 51849485779104,
-    "name": "Farm Fresh Free-Range Eggs - 6pcs",
+    "name": "Isinya Eggs - 12 PACK",
     "cat": "protein",
-    "unit": "6 pack",
-    "price": 155,
-    "img": "",
-    "in_stock": true
+    "unit": "12 PACK",
+    "price": 299,
+    "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/files/6PACK.jpg?v=1754663050",
+    "in_stock": true,
+    "synced_at": "2026-11-29T05:53:38.015Z"
   },
   {
     "id": 44655827124384,
-    "name": "Crushed Black Pepper - 50g",
+    "name": "Tropical Heat Black Pepper Spice - 100g",
     "cat": "spices_sauces",
-    "unit": "50g jar",
-    "price": 195,
-    "img": "",
-    "in_stock": true
+    "unit": "100g",
+    "price": 269,
+    "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/files/TropicalHeatBlackPepper100g.jpg?v=1785849282",
+    "in_stock": true,
+    "synced_at": "2026-11-29T05:53:38.015Z"
   },
   {
     "id": 43001750257824,
-    "name": "Smoked Paprika - 50g",
+    "name": "Tropical Heat Paprika Spice - 100g",
     "cat": "spices_sauces",
-    "unit": "50g jar",
-    "price": 210,
-    "img": "",
-    "in_stock": true
+    "unit": "100g",
+    "price": 205,
+    "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/files/TropicalHeatPaprika100g.jpg?v=1785849202",
+    "in_stock": true,
+    "synced_at": "2026-11-29T05:53:38.015Z"
   },
   {
     "id": 42993202626720,
-    "name": "Ground Cumin - 50g",
+    "name": "Tropical Heat Cumin Ground Spice - 100g",
     "cat": "spices_sauces",
-    "unit": "50g jar",
-    "price": 190,
-    "img": "",
-    "in_stock": true
+    "unit": "100g",
+    "price": 455,
+    "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/files/TropicalHeatCumin100g.jpg?v=1785849334",
+    "in_stock": true,
+    "synced_at": "2026-11-29T05:53:38.015Z"
   },
   {
     "id": 36653145522336,
-    "name": "Mild Kenyan Curry Powder - 100g",
+    "name": "Tropical Heat Curry Powder 100g",
     "cat": "spices_sauces",
-    "unit": "100g tin",
+    "unit": "100g",
     "price": 175,
-    "img": "",
-    "in_stock": true
+    "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/files/TropicalHeatCurryPowder100g.jpg?v=1785849321",
+    "in_stock": true,
+    "synced_at": "2026-11-29T05:53:38.015Z"
   },
   {
     "id": 43001819660448,
-    "name": "Ground Turmeric - 50g",
+    "name": "Tropical Heat Turmeric Spice - 100g",
     "cat": "spices_sauces",
-    "unit": "50g jar",
-    "price": 185,
-    "img": "",
-    "in_stock": true
+    "unit": "100g",
+    "price": 162,
+    "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/files/TropicalHeatTurmeric100g.jpg?v=1785849532",
+    "in_stock": true,
+    "synced_at": "2026-11-29T05:53:38.015Z"
   },
   {
     "id": 31185969315978,
-    "name": "Rolled Jumbo Oats - 500g",
+    "name": "Grainmill - Wholegrain Jumbo Oats 1kg",
     "cat": "pantry_grains",
-    "unit": "500g pack",
-    "price": 245,
-    "img": "",
-    "in_stock": true
+    "unit": "1kg",
+    "price": 475,
+    "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/products/TOP01237.jpg?v=1754658972",
+    "in_stock": true,
+    "synced_at": "2026-11-29T05:53:38.015Z"
   },
   {
-    "id": 810000101,
-    "name": "Boneless Chicken Breast Fillets - 500g",
+    "id": 68625784832160,
+    "name": "Farmhouse Breast 600g",
     "cat": "protein",
-    "unit": "500g pack",
-    "price": 540,
-    "img": "",
-    "in_stock": true
+    "unit": "600g",
+    "price": 999,
+    "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/files/WhatsAppImage2026-11-18at13.56.06_1.jpg?v=1795074032",
+    "in_stock": true,
+    "synced_at": "2026-11-29T05:53:38.015Z"
   },
   {
-    "id": 810000102,
-    "name": "Chicken Thighs Bone-In - 500g",
+    "id": 68626179817632,
+    "name": "Farmhouse Boneless Chicken Thighs",
     "cat": "protein",
-    "unit": "500g pack",
-    "price": 420,
-    "img": "",
-    "in_stock": true
+    "unit": "1 pack",
+    "price": 990,
+    "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/files/WhatsAppImage2026-11-18at13.56.08.jpg?v=1795074041",
+    "in_stock": true,
+    "synced_at": "2026-11-29T05:53:38.015Z"
   },
   {
-    "id": 810000103,
-    "name": "Chicken Drumsticks - 500g",
+    "id": 68626209144992,
+    "name": "Farmhouse Chicken Drumstick 550g",
     "cat": "protein",
-    "unit": "500g pack",
-    "price": 390,
-    "img": "",
-    "in_stock": true
+    "unit": "550g",
+    "price": 599,
+    "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/files/WhatsAppImage2026-11-18at13.56.08_1_7568d830-2a5d-4c4d-82a1-43a05726ed11.jpg?v=1795074049",
+    "in_stock": true,
+    "synced_at": "2026-11-29T05:53:38.015Z"
   },
   {
-    "id": 810000104,
-    "name": "Whole Broiler Chicken - 1.3kg",
+    "id": 68626333794464,
+    "name": "Farmhouse Chicken Whole 2kg",
     "cat": "protein",
-    "unit": "1.3kg whole",
-    "price": 890,
-    "img": "",
-    "in_stock": true
+    "unit": "2kg",
+    "price": 1900,
+    "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/files/WhatsAppImage2026-11-18at13.56.09.jpg?v=1795074034",
+    "in_stock": true,
+    "synced_at": "2026-11-29T05:53:38.015Z"
   },
   {
-    "id": 810000105,
-    "name": "Lean Chicken Mince - 400g",
+    "id": 68625914658976,
+    "name": "Farmhouse Chicken Mince 600g",
     "cat": "protein",
-    "unit": "400g tray",
-    "price": 460,
-    "img": "",
-    "in_stock": true
+    "unit": "600g",
+    "price": 810,
+    "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/files/WhatsAppImage2026-11-18at13.56.06_2.jpg?v=1795074045",
+    "in_stock": true,
+    "synced_at": "2026-11-29T05:53:38.015Z"
   },
   {
-    "id": 810000106,
-    "name": "Chicken Sausages - 400g",
+    "id": 58800270737568,
+    "name": "Farmer Max Chicken Sausages",
     "cat": "protein",
-    "unit": "400g pack",
-    "price": 410,
-    "img": "",
-    "in_stock": true
+    "unit": "1 pack",
+    "price": 825,
+    "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/files/Farmermaxsausages.webp?v=1788420829",
+    "in_stock": true,
+    "synced_at": "2026-11-29T05:53:38.015Z"
   },
   {
-    "id": 810000107,
-    "name": "Chunk Light Tuna in Brine - 170g",
+    "id": 46149588549792,
+    "name": "John West - Tuna Steak in Sunflower Oil - 160g",
     "cat": "protein",
-    "unit": "170g can",
-    "price": 295,
-    "img": "",
-    "in_stock": true
+    "unit": "160g",
+    "price": 735,
+    "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/files/TOP06282.jpg?v=1754661856",
+    "in_stock": true,
+    "synced_at": "2026-11-29T05:53:38.015Z"
   },
   {
-    "id": 810000108,
-    "name": "Firm Organic Tofu - 300g",
+    "id": 51744615858336,
+    "name": "Vegany Tofu - Plain Tofu - 500g",
     "cat": "protein",
-    "unit": "300g block",
-    "price": 320,
-    "img": "",
-    "in_stock": true
+    "unit": "500g",
+    "price": 199,
+    "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/files/Vegany_Tofu_-_Plain_Tofu.jpg?v=1754660479",
+    "in_stock": true,
+    "synced_at": "2026-11-29T05:53:38.015Z"
   },
   {
-    "id": 810000109,
-    "name": "Plant-Based Vegan Mince - 400g",
+    "id": 68185201049760,
+    "name": "Planta 250g Vegan Mince",
     "cat": "protein",
-    "unit": "400g pack",
-    "price": 490,
-    "img": "",
-    "in_stock": true
+    "unit": "250g",
+    "price": 500,
+    "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/files/PlantBasedVeganMince.jpg?v=1794258397",
+    "in_stock": true,
+    "synced_at": "2026-11-29T05:53:38.015Z"
   },
   {
-    "id": 810000110,
-    "name": "Ndengu (Green Grams) - 500g",
+    "id": 13930210099261,
+    "name": "Mix Green Gram - 250g",
     "cat": "protein",
-    "unit": "500g bag",
-    "price": 165,
-    "img": "",
-    "in_stock": true
-  },
-  {
-    "id": 810000111,
-    "name": "Kabuli Chickpeas (Dry/Tinned) - 400g",
-    "cat": "protein",
-    "unit": "400g can",
-    "price": 185,
-    "img": "",
-    "in_stock": true
-  },
-  {
-    "id": 810000112,
-    "name": "Soya Chunks / Soya Beans - 400g",
-    "cat": "protein",
-    "unit": "400g pack",
-    "price": 155,
-    "img": "",
-    "in_stock": true
-  },
-  {
-    "id": 810000113,
-    "name": "Red Kidney / Baked Beans - 400g",
-    "cat": "protein",
-    "unit": "400g can",
-    "price": 160,
-    "img": "",
-    "in_stock": true
-  },
-  {
-    "id": 810000114,
-    "name": "Garden Green Peas - 400g",
-    "cat": "protein",
-    "unit": "400g pack",
+    "unit": "250g",
     "price": 180,
-    "img": "",
-    "in_stock": true
+    "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/products/IMG_2252.jpg?v=1754658422",
+    "in_stock": true,
+    "synced_at": "2026-11-29T05:53:38.015Z"
   },
   {
-    "id": 810000115,
-    "name": "Extra Large Eggs - 15pcs Tray",
+    "id": 39813626232992,
+    "name": "Cooks & CO ChickPeas 400g",
     "cat": "protein",
-    "unit": "15 pack",
-    "price": 360,
-    "img": "",
-    "in_stock": true
+    "unit": "400g",
+    "price": 369,
+    "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/products/TOP02817.jpg?v=1754660236",
+    "in_stock": true,
+    "synced_at": "2026-11-29T05:53:38.015Z"
   },
   {
-    "id": 810000116,
-    "name": "Beef Sirloin Cubes - 500g",
+    "id": 44623913418912,
+    "name": "Zucchini Soya Beans - 500g",
     "cat": "protein",
-    "unit": "500g pack",
-    "price": 620,
-    "img": "",
-    "in_stock": true
+    "unit": "500g",
+    "price": 150,
+    "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/files/DSC01194.jpg?v=1754661176",
+    "in_stock": true,
+    "synced_at": "2026-11-29T05:53:38.015Z"
   },
   {
-    "id": 810000117,
-    "name": "Tilapia Fillet Fresh - 400g",
+    "id": 34946063499424,
+    "name": "Zucchini Home Made Red Beans 500g",
     "cat": "protein",
-    "unit": "400g pack",
-    "price": 590,
-    "img": "",
-    "in_stock": true
+    "unit": "500g",
+    "price": 419,
+    "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/products/TOP03199.jpg?v=1754660256",
+    "in_stock": true,
+    "synced_at": "2026-11-29T05:53:38.015Z"
   },
   {
-    "id": 810000118,
-    "name": "Black Beans - 400g",
+    "id": 45801989537952,
+    "name": "Pure Mountain Whole Green Peas - 1kg",
     "cat": "protein",
-    "unit": "400g can",
-    "price": 195,
-    "img": "",
-    "in_stock": true
+    "unit": "1kg",
+    "price": 199,
+    "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/files/TOP02176.jpg?v=1754661562",
+    "in_stock": true,
+    "synced_at": "2026-11-29T05:53:38.015Z"
   },
   {
-    "id": 810000119,
-    "name": "Yellow Lentils (Kamande) - 500g",
+    "id": 51849485811872,
+    "name": "Isinya Eggs - 15 PACK",
     "cat": "protein",
-    "unit": "500g bag",
-    "price": 190,
-    "img": "",
-    "in_stock": true
+    "unit": "15 PACK",
+    "price": 390,
+    "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/files/6PACK.jpg?v=1754663050",
+    "in_stock": true,
+    "synced_at": "2026-11-29T05:53:38.015Z"
   },
   {
-    "id": 810000120,
-    "name": "Roasted Peanuts (Groundnuts) - 250g",
+    "id": 68626275106976,
+    "name": "Farmhouse Chicken Cubes",
     "cat": "protein",
-    "unit": "250g pack",
-    "price": 210,
-    "img": "",
-    "in_stock": true
+    "unit": "1 pack",
+    "price": 999,
+    "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/files/WhatsAppImage2026-11-18at13.56.08_3.jpg?v=1795074046",
+    "in_stock": true,
+    "synced_at": "2026-11-29T05:53:38.015Z"
   },
   {
-    "id": 810000121,
-    "name": "Raw Cashew Nuts - 200g",
+    "id": 68626306695328,
+    "name": "Farmhouse Chicken Strips",
     "cat": "protein",
-    "unit": "200g pack",
+    "unit": "1 pack",
+    "price": 999,
+    "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/files/WhatsAppImage2026-11-18at13.56.08_4.jpg?v=1795074035",
+    "in_stock": true,
+    "synced_at": "2026-11-29T05:53:38.015Z"
+  },
+  {
+    "id": 34946035450016,
+    "name": "Zucchini Home Made Black Lentils 500g",
+    "cat": "protein",
+    "unit": "500g",
+    "price": 336,
+    "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/products/TOP03202.jpg?v=1754660244",
+    "in_stock": true,
+    "synced_at": "2026-11-29T05:53:38.015Z"
+  },
+  {
+    "id": 34965463695520,
+    "name": "Zucchini Home Made Moong Daal Green Lentils 500g",
+    "cat": "protein",
+    "unit": "500g",
     "price": 420,
-    "img": "",
-    "in_stock": true
+    "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/files/TOP02307.jpg?v=1754660257",
+    "in_stock": true,
+    "synced_at": "2026-11-29T05:53:38.015Z"
   },
   {
-    "id": 820000101,
-    "name": "Fresh Sukuma Wiki (Collard Greens) - Bunch",
+    "id": 7419227209789,
+    "name": "Groundnuts - Kilo",
+    "cat": "protein",
+    "unit": "1kg",
+    "price": 399,
+    "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/products/153.jpg?v=1754659416",
+    "in_stock": true,
+    "synced_at": "2026-11-29T05:53:38.015Z"
+  },
+  {
+    "id": 37782659432608,
+    "name": "Zucchini Cashewnuts - 300g",
+    "cat": "protein",
+    "unit": "300g",
+    "price": 695,
+    "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/products/TOP02683.jpg?v=1754663199",
+    "in_stock": true,
+    "synced_at": "2026-11-29T05:53:38.015Z"
+  },
+  {
+    "id": 7419230945341,
+    "name": "Sukuma Wiki (Collard Greens) per Bunch",
     "cat": "produce",
     "unit": "1 bunch",
-    "price": 45,
-    "img": "",
-    "in_stock": true
+    "price": 30,
+    "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/products/0000000004614-removebg-preview-removebg-preview_1.jpg?v=1754659521",
+    "in_stock": true,
+    "synced_at": "2026-11-29T05:53:38.015Z"
   },
   {
-    "id": 820000102,
-    "name": "Baby Spinach Leaves - 250g",
+    "id": 31198357422218,
+    "name": "Baby Spinach 200g",
     "cat": "produce",
-    "unit": "250g bunch",
-    "price": 90,
-    "img": "",
-    "in_stock": true
+    "unit": "200g",
+    "price": 199,
+    "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/files/TOP07355.jpg?v=1754659013",
+    "in_stock": true,
+    "synced_at": "2026-11-29T05:53:38.015Z"
   },
   {
-    "id": 820000103,
-    "name": "Ripe Hass Avocados - 2pcs",
+    "id": 7419227144253,
+    "name": "Hass Avocado - (appx. 2 pieces) per Kg",
     "cat": "produce",
-    "unit": "2 pack",
-    "price": 110,
-    "img": "",
-    "in_stock": true
+    "unit": "1kg",
+    "price": 199,
+    "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/products/21.jpg?v=1754659403",
+    "in_stock": true,
+    "synced_at": "2026-11-29T05:53:38.015Z"
   },
   {
-    "id": 820000104,
-    "name": "White Cabbage - 1 Head (~800g)",
+    "id": 7419230879805,
+    "name": "White Cabbage - (appx. 1.5 head) per Kg - 1kg",
     "cat": "produce",
-    "unit": "1 head",
-    "price": 85,
-    "img": "",
-    "in_stock": true
+    "unit": "1kg",
+    "price": 30,
+    "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/products/127.jpg?v=1754659517",
+    "in_stock": true,
+    "synced_at": "2026-11-29T05:53:38.015Z"
   },
   {
-    "id": 820000105,
-    "name": "Fresh Butternut Squash - 1kg",
+    "id": 34554511818912,
+    "name": "Butternut Squash (appx. 1 piece) per Kg - 1kg",
     "cat": "produce",
-    "unit": "1kg whole",
-    "price": 150,
-    "img": "",
-    "in_stock": true
+    "unit": "1kg",
+    "price": 127,
+    "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/products/97.jpg?v=1754658301",
+    "in_stock": true,
+    "synced_at": "2026-11-29T05:53:38.015Z"
   },
   {
-    "id": 820000106,
-    "name": "Green Cooking Bananas (Matoke) - 1kg",
+    "id": 31018896687242,
+    "name": "Bananas - Matoke (appx. 6 pieces) per Kg",
     "cat": "produce",
-    "unit": "1kg bunch",
+    "unit": "1kg",
+    "price": 119,
+    "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/products/7.jpg?v=1754659484",
+    "in_stock": true,
+    "synced_at": "2026-11-29T05:53:38.015Z"
+  },
+  {
+    "id": 67630008828064,
+    "name": "Bananas - Plantain Ripe (Appx 5 Pieces) Per Kg",
+    "cat": "produce",
+    "unit": "5Pieces",
+    "price": 209,
+    "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/files/103.webp?v=1790955180",
+    "in_stock": true,
+    "synced_at": "2026-11-29T05:53:38.015Z"
+  },
+  {
+    "id": 35245324861600,
+    "name": "White Potatoes - (appx. 5 pieces) per Kg",
+    "cat": "produce",
+    "unit": "1kg",
+    "price": 99,
+    "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/products/136.jpg?v=1754659889",
+    "in_stock": true,
+    "synced_at": "2026-11-29T05:53:38.015Z"
+  },
+  {
+    "id": 8723260244029,
+    "name": "Sweet Potato - Local (appx. 2 pieces) per Kg - 1kg",
+    "cat": "produce",
+    "unit": "1kg",
+    "price": 143,
+    "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/products/140.jpg?v=1754659516",
+    "in_stock": true,
+    "synced_at": "2026-11-29T05:53:38.015Z"
+  },
+  {
+    "id": 40961591050400,
+    "name": "Majestic Button Mushrooms (Packed)",
+    "cat": "produce",
+    "unit": "1 pack",
+    "price": 319,
+    "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/files/TOP02258.jpg?v=1754660409",
+    "in_stock": true,
+    "synced_at": "2026-11-29T05:53:38.015Z"
+  },
+  {
+    "id": 34519761682592,
+    "name": "BabyMarrow/ Courgettes/ Zucchini (appx. 6 pieces) per Kg - 500g",
+    "cat": "produce",
+    "unit": "500g",
+    "price": 75,
+    "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/products/85.jpg?v=1754659488",
+    "in_stock": true,
+    "synced_at": "2026-11-29T05:53:38.015Z"
+  },
+  {
+    "id": 34584885100704,
+    "name": "Red Bell Peppers (appx. 6 pieces) per Kg - 500g",
+    "cat": "produce",
+    "unit": "500g",
     "price": 180,
-    "img": "",
-    "in_stock": true
+    "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/products/87.jpg?v=1754658113",
+    "in_stock": true,
+    "synced_at": "2026-11-29T05:53:38.015Z"
   },
   {
-    "id": 820000107,
-    "name": "Ripe Plantains - 2pcs",
+    "id": 34584837619872,
+    "name": "Carrots (appx. 10 pieces) per Kg - 500g",
     "cat": "produce",
-    "unit": "2 pack",
-    "price": 190,
-    "img": "",
-    "in_stock": true
+    "unit": "500g",
+    "price": 55,
+    "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/products/134.jpg?v=1754659453",
+    "in_stock": true,
+    "synced_at": "2026-11-29T05:53:38.015Z"
   },
   {
-    "id": 820000108,
-    "name": "Shangi Irish Potatoes - 1kg",
+    "id": 34554505592992,
+    "name": "Broccoli (appx. 3 heads) per Kg - 500g",
     "cat": "produce",
-    "unit": "1kg bag",
-    "price": 135,
-    "img": "",
-    "in_stock": true
+    "unit": "500g",
+    "price": 145,
+    "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/products/79.jpg?v=1754659477",
+    "in_stock": true,
+    "synced_at": "2026-11-29T05:53:38.015Z"
   },
   {
-    "id": 820000109,
-    "name": "Orange Sweet Potatoes - 1kg",
+    "id": 34584849973408,
+    "name": "Cauliflower (appx. 1 piece) per Kg - 500g",
     "cat": "produce",
-    "unit": "1kg bag",
-    "price": 160,
-    "img": "",
-    "in_stock": true
+    "unit": "500g",
+    "price": 145,
+    "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/products/80.jpg?v=1754659451",
+    "in_stock": true,
+    "synced_at": "2026-11-29T05:53:38.015Z"
   },
   {
-    "id": 820000110,
-    "name": "Button Mushrooms - 250g",
+    "id": 34584944410784,
+    "name": "Eggplant (appx. 2 pieces) per Kg - 500g",
     "cat": "produce",
-    "unit": "250g punnet",
-    "price": 240,
-    "img": "",
-    "in_stock": true
+    "unit": "500g",
+    "price": 75,
+    "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/products/95.jpg?v=1754659428",
+    "in_stock": true,
+    "synced_at": "2026-11-29T05:53:38.015Z"
   },
   {
-    "id": 820000111,
-    "name": "Fresh Courgettes (Zucchini) - 500g",
+    "id": 42650279674016,
+    "name": "French Beans (Packed) - 500g",
     "cat": "produce",
-    "unit": "500g pack",
-    "price": 130,
-    "img": "",
-    "in_stock": true
+    "unit": "500g",
+    "price": 109,
+    "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/products/148.jpg?v=1754660697",
+    "in_stock": true,
+    "synced_at": "2026-11-29T05:53:38.015Z"
   },
   {
-    "id": 820000112,
-    "name": "Sweet Bell Peppers Mix - 3pcs",
+    "id": 41378197209248,
+    "name": "Okra (appx. 40 pieces) per Kg - 500g",
     "cat": "produce",
-    "unit": "3 pack",
-    "price": 190,
-    "img": "",
-    "in_stock": true
+    "unit": "500g",
+    "price": 125,
+    "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/products/123.jpg?v=1754658160",
+    "in_stock": true,
+    "synced_at": "2026-11-29T05:53:38.015Z"
   },
   {
-    "id": 820000113,
-    "name": "Fresh Carrots - 500g",
+    "id": 58575660613792,
+    "name": "Cucumber - English (appx. 2 pieces) per Kg",
     "cat": "produce",
-    "unit": "500g bag",
-    "price": 85,
-    "img": "",
-    "in_stock": true
+    "unit": "1kg",
+    "price": 151,
+    "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/files/ZucchiniCucumbers.webp?v=1785834995",
+    "in_stock": true,
+    "synced_at": "2026-11-29T05:53:38.015Z"
   },
   {
-    "id": 820000114,
-    "name": "Fresh Broccoli Florets - 400g",
+    "id": 34585034850464,
+    "name": "Lemons - Local (Appx 5 Pieces) Per Kg - 500g",
     "cat": "produce",
-    "unit": "400g head",
-    "price": 210,
-    "img": "",
-    "in_stock": true
-  },
-  {
-    "id": 820000115,
-    "name": "Cauliflower Head - 500g",
-    "cat": "produce",
-    "unit": "1 head",
-    "price": 220,
-    "img": "",
-    "in_stock": true
-  },
-  {
-    "id": 820000116,
-    "name": "Purple Eggplant (Biringanya) - 500g",
-    "cat": "produce",
-    "unit": "500g pack",
-    "price": 120,
-    "img": "",
-    "in_stock": true
-  },
-  {
-    "id": 820000117,
-    "name": "French Beans (Michiri) - 400g",
-    "cat": "produce",
-    "unit": "400g pack",
-    "price": 130,
-    "img": "",
-    "in_stock": true
-  },
-  {
-    "id": 820000118,
-    "name": "Fresh Okra (Lady Fingers) - 300g",
-    "cat": "produce",
-    "unit": "300g pack",
-    "price": 150,
-    "img": "",
-    "in_stock": true
-  },
-  {
-    "id": 820000119,
-    "name": "English Cucumber - 1pc",
-    "cat": "produce",
-    "unit": "1 piece",
-    "price": 85,
-    "img": "",
-    "in_stock": true
-  },
-  {
-    "id": 820000120,
-    "name": "Fresh Lemons & Limes - 4pcs",
-    "cat": "produce",
-    "unit": "4 pack",
+    "unit": "500g",
     "price": 95,
-    "img": "",
-    "in_stock": true
+    "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/files/Locallemons.jpg?v=1754658251",
+    "in_stock": true,
+    "synced_at": "2026-11-29T05:53:38.015Z"
   },
   {
-    "id": 820000121,
-    "name": "Fresh Ginger Root - 150g",
+    "id": 34584972755104,
+    "name": "Ginger - Local (appx. 12 pieces) per Kg - 200g",
     "cat": "produce",
-    "unit": "150g piece",
-    "price": 95,
-    "img": "",
-    "in_stock": true
+    "unit": "200g",
+    "price": 80,
+    "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/products/151.jpg?v=1754659698",
+    "in_stock": true,
+    "synced_at": "2026-11-29T05:53:38.015Z"
   },
   {
-    "id": 820000122,
-    "name": "Fresh Dhania (Coriander) - Bunch",
+    "id": 7419231830077,
+    "name": "Parsley per Bunch",
+    "cat": "produce",
+    "unit": "1 bunch",
+    "price": 29,
+    "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/products/114.jpg?v=1754659567",
+    "in_stock": true,
+    "synced_at": "2026-11-29T05:53:38.015Z"
+  },
+  {
+    "id": 36652917686432,
+    "name": "Tropical Heat Leaves Basil 20g",
+    "cat": "produce",
+    "unit": "20g",
+    "price": 94,
+    "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/files/TropicalHeatBasil20g.jpg?v=1785849651",
+    "in_stock": true,
+    "synced_at": "2026-11-29T05:53:38.015Z"
+  },
+  {
+    "id": 8701962420285,
+    "name": "Mint Leaves per Bunch",
+    "cat": "produce",
+    "unit": "1 bunch",
+    "price": 29,
+    "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/products/111.jpg?v=1754663196",
+    "in_stock": true,
+    "synced_at": "2026-11-29T05:53:38.015Z"
+  },
+  {
+    "id": 7419232288829,
+    "name": "Dill per Bunch",
     "cat": "produce",
     "unit": "1 bunch",
     "price": 35,
-    "img": "",
-    "in_stock": true
+    "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/products/112.jpg?v=1754663160",
+    "in_stock": true,
+    "synced_at": "2026-11-29T05:53:38.015Z"
   },
   {
-    "id": 820000123,
-    "name": "Fresh Sweet Basil - Bunch",
-    "cat": "produce",
-    "unit": "1 punnet",
-    "price": 90,
-    "img": "",
-    "in_stock": true
-  },
-  {
-    "id": 820000124,
-    "name": "Fresh Mint Leaves - Bunch",
+    "id": 7419231797309,
+    "name": "Rosemary Sprigs Per Bunch",
     "cat": "produce",
     "unit": "1 bunch",
-    "price": 65,
-    "img": "",
-    "in_stock": true
+    "price": 35,
+    "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/products/119.jpg?v=1754659566",
+    "in_stock": true,
+    "synced_at": "2026-11-29T05:53:38.015Z"
   },
   {
-    "id": 820000125,
-    "name": "Fresh Dill Herbs - Bunch",
+    "id": 68647857979552,
+    "name": "Fresh Iceberg Lettuce",
+    "cat": "produce",
+    "unit": "1 pack",
+    "price": 109,
+    "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/files/iceberglettuce.jpg?v=1795261636",
+    "in_stock": true,
+    "synced_at": "2026-11-29T05:53:38.015Z"
+  },
+  {
+    "id": 34554452476064,
+    "name": "Beetroot (appx. 5 pieces) per Kg - 500g",
+    "cat": "produce",
+    "unit": "500g",
+    "price": 80,
+    "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/products/141.jpg?v=1754659480",
+    "in_stock": true,
+    "synced_at": "2026-11-29T05:53:38.015Z"
+  },
+  {
+    "id": 41436307292320,
+    "name": "Pumpkin per Kg",
+    "cat": "produce",
+    "unit": "1kg",
+    "price": 79,
+    "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/products/99.jpg?v=1754660518",
+    "in_stock": true,
+    "synced_at": "2026-11-29T05:53:38.015Z"
+  },
+  {
+    "id": 34075395227786,
+    "name": "Spring Onions Per Bunch",
     "cat": "produce",
     "unit": "1 bunch",
-    "price": 75,
-    "img": "",
-    "in_stock": true
+    "price": 29,
+    "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/products/20000981-3_1-fresho-spring-onion.jpg?v=1754659605",
+    "in_stock": true,
+    "synced_at": "2026-11-29T05:53:38.015Z"
   },
   {
-    "id": 820000126,
-    "name": "Fresh Rosemary Sprigs - 50g",
+    "id": 35886113783968,
+    "name": "Cherry Tomatoes (Packed) - 250g",
     "cat": "produce",
-    "unit": "50g pack",
-    "price": 85,
-    "img": "",
-    "in_stock": true
+    "unit": "250g",
+    "price": 99,
+    "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/products/133.jpg?v=1754660160",
+    "in_stock": true,
+    "synced_at": "2026-11-29T05:53:38.015Z"
   },
   {
-    "id": 820000127,
-    "name": "Crisp Iceberg / Romaine Lettuce - 1 Head",
+    "id": 34584983142560,
+    "name": "Green Demon 50g",
     "cat": "produce",
-    "unit": "1 head",
-    "price": 130,
-    "img": "",
-    "in_stock": true
+    "unit": "50g",
+    "price": 29,
+    "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/products/90.jpg?v=1754658218",
+    "in_stock": true,
+    "synced_at": "2026-11-29T05:53:38.015Z"
   },
   {
-    "id": 820000128,
-    "name": "Fresh Beetroot - 500g",
-    "cat": "produce",
-    "unit": "500g bunch",
-    "price": 120,
-    "img": "",
-    "in_stock": true
-  },
-  {
-    "id": 820000129,
-    "name": "Pumpkin Wedges - 800g",
-    "cat": "produce",
-    "unit": "800g pack",
-    "price": 145,
-    "img": "",
-    "in_stock": true
-  },
-  {
-    "id": 820000130,
-    "name": "Spring Onions - Bunch",
-    "cat": "produce",
-    "unit": "1 bunch",
-    "price": 50,
-    "img": "",
-    "in_stock": true
-  },
-  {
-    "id": 820000131,
-    "name": "Cherry Tomatoes - 250g",
-    "cat": "produce",
-    "unit": "250g punnet",
-    "price": 165,
-    "img": "",
-    "in_stock": true
-  },
-  {
-    "id": 820000132,
-    "name": "Fresh Green Chillies - 100g",
-    "cat": "produce",
-    "unit": "100g pack",
-    "price": 55,
-    "img": "",
-    "in_stock": true
-  },
-  {
-    "id": 830000101,
-    "name": "Aged Cheddar Cheese Block - 200g",
+    "id": 51494879428768,
+    "name": "Abony Premium Cheese - Cheddar - 200g",
     "cat": "dairy",
-    "unit": "200g block",
-    "price": 420,
-    "img": "",
-    "in_stock": true
+    "unit": "200g",
+    "price": 470,
+    "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/files/ABONY_CHEDDAR_CHEESE_200G_878a57c0-8647-488d-8b7f-e25dbbd09e9a.jpg?v=1785545410",
+    "in_stock": true,
+    "synced_at": "2026-11-29T05:53:38.015Z"
   },
   {
-    "id": 830000102,
-    "name": "Shredded Mozzarella Cheese - 200g",
+    "id": 8842431103037,
+    "name": "Browns Cheese - Mozzarella 200g",
     "cat": "dairy",
-    "unit": "200g pack",
-    "price": 440,
-    "img": "",
-    "in_stock": true
+    "unit": "200g",
+    "price": 555,
+    "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/products/ZUCCHINIWEBIMAGES_73.jpg?v=1754663257",
+    "in_stock": true,
+    "synced_at": "2026-11-29T05:53:38.015Z"
   },
   {
-    "id": 830000103,
-    "name": "Crumbled Greek Feta Cheese - 150g",
+    "id": 48001216086176,
+    "name": "Abony Premium Cheese - Feta - 200g",
     "cat": "dairy",
-    "unit": "150g tub",
-    "price": 410,
-    "img": "",
-    "in_stock": true
-  },
-  {
-    "id": 830000104,
-    "name": "Cypriot Halloumi Grill Cheese - 225g",
-    "cat": "dairy",
-    "unit": "225g block",
-    "price": 590,
-    "img": "",
-    "in_stock": true
-  },
-  {
-    "id": 830000105,
-    "name": "Fresh Indian Paneer Cubes - 200g",
-    "cat": "dairy",
-    "unit": "200g pack",
-    "price": 395,
-    "img": "",
-    "in_stock": true
-  },
-  {
-    "id": 830000106,
-    "name": "Natural Greek Yogurt - 400g",
-    "cat": "dairy",
-    "unit": "400g tub",
-    "price": 290,
-    "img": "",
-    "in_stock": true
-  },
-  {
-    "id": 830000107,
-    "name": "Salted Dairy Butter - 250g",
-    "cat": "dairy",
-    "unit": "250g block",
-    "price": 380,
-    "img": "",
-    "in_stock": true
-  },
-  {
-    "id": 830000108,
-    "name": "Fresh Cooking Cream - 250ml",
-    "cat": "dairy",
-    "unit": "250ml carton",
-    "price": 245,
-    "img": "",
-    "in_stock": true
-  },
-  {
-    "id": 830000109,
-    "name": "Whole Fresh Milk - 500ml",
-    "cat": "dairy",
-    "unit": "500ml pouch",
-    "price": 85,
-    "img": "",
-    "in_stock": true
-  },
-  {
-    "id": 830000110,
-    "name": "Gouda Cheese Slices - 150g",
-    "cat": "dairy",
-    "unit": "150g pack",
-    "price": 390,
-    "img": "",
-    "in_stock": true
-  },
-  {
-    "id": 840000101,
-    "name": "Rich Coconut Milk / Cream - 400ml",
-    "cat": "pantry_grains",
-    "unit": "400ml can",
-    "price": 185,
-    "img": "",
-    "in_stock": true
-  },
-  {
-    "id": 840000102,
-    "name": "Penne Rigate Pasta - 500g",
-    "cat": "pantry_grains",
-    "unit": "500g pack",
-    "price": 210,
-    "img": "",
-    "in_stock": true
-  },
-  {
-    "id": 840000103,
-    "name": "Fusilli Pasta Twists - 500g",
-    "cat": "pantry_grains",
-    "unit": "500g pack",
-    "price": 215,
-    "img": "",
-    "in_stock": true
-  },
-  {
-    "id": 840000104,
-    "name": "Linguine Pasta - 500g",
-    "cat": "pantry_grains",
-    "unit": "500g pack",
-    "price": 240,
-    "img": "",
-    "in_stock": true
-  },
-  {
-    "id": 840000105,
-    "name": "Japanese Udon Noodles - 300g",
-    "cat": "pantry_grains",
-    "unit": "300g pack",
-    "price": 295,
-    "img": "",
-    "in_stock": true
-  },
-  {
-    "id": 840000106,
-    "name": "Moroccan Couscous - 500g",
-    "cat": "pantry_grains",
-    "unit": "500g box",
-    "price": 310,
-    "img": "",
-    "in_stock": true
-  },
-  {
-    "id": 840000107,
-    "name": "Organic White Quinoa - 400g",
-    "cat": "pantry_grains",
-    "unit": "400g pack",
-    "price": 460,
-    "img": "",
-    "in_stock": true
-  },
-  {
-    "id": 840000108,
-    "name": "Arborio Risotto Rice - 500g",
-    "cat": "pantry_grains",
-    "unit": "500g pack",
-    "price": 340,
-    "img": "",
-    "in_stock": true
-  },
-  {
-    "id": 840000109,
-    "name": "Sticky Jasmine / Sushi Rice - 500g",
-    "cat": "pantry_grains",
-    "unit": "500g bag",
-    "price": 260,
-    "img": "",
-    "in_stock": true
-  },
-  {
-    "id": 840000110,
-    "name": "Pishori Basmati Rice - 1kg",
-    "cat": "pantry_grains",
-    "unit": "1kg bag",
-    "price": 290,
-    "img": "",
-    "in_stock": true
-  },
-  {
-    "id": 840000111,
-    "name": "Fortified White Maize Meal (Unga) - 1kg",
-    "cat": "pantry_grains",
-    "unit": "1kg bag",
-    "price": 115,
-    "img": "",
-    "in_stock": true
-  },
-  {
-    "id": 840000112,
-    "name": "Whole White Maize Kernels (Githeri) - 500g",
-    "cat": "pantry_grains",
-    "unit": "500g bag",
-    "price": 120,
-    "img": "",
-    "in_stock": true
-  },
-  {
-    "id": 840000113,
-    "name": "Crushed Plum Tomatoes Can - 400g",
-    "cat": "pantry_grains",
-    "unit": "400g can",
-    "price": 175,
-    "img": "",
-    "in_stock": true
-  },
-  {
-    "id": 840000114,
-    "name": "Sesame Tahini Paste - 250g",
-    "cat": "pantry_grains",
-    "unit": "250g jar",
-    "price": 490,
-    "img": "",
-    "in_stock": true
-  },
-  {
-    "id": 840000115,
-    "name": "Toasted Sesame Oil - 150ml",
-    "cat": "pantry_grains",
-    "unit": "150ml bottle",
+    "unit": "200g",
     "price": 430,
-    "img": "",
-    "in_stock": true
+    "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/files/ABONY_GOUDA_CHEESE_200G.jpg?v=1785545245",
+    "in_stock": true,
+    "synced_at": "2026-11-29T05:54:31.966Z"
   },
   {
-    "id": 840000116,
-    "name": "Wild Acacia Honey - 250g",
-    "cat": "pantry_grains",
-    "unit": "250g jar",
-    "price": 380,
-    "img": "",
-    "in_stock": true
+    "id": 48001209106592,
+    "name": "Abony Premium Cheese - Halloumi - 200g",
+    "cat": "dairy",
+    "unit": "200g",
+    "price": 420,
+    "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/files/ABONY_HALLOUMI_CHEESE_200G_2.jpg?v=1785545452",
+    "in_stock": true,
+    "synced_at": "2026-11-29T05:54:31.966Z"
   },
   {
-    "id": 840000117,
-    "name": "Apple Cider Vinegar - 500ml",
-    "cat": "pantry_grains",
-    "unit": "500ml bottle",
-    "price": 320,
-    "img": "",
-    "in_stock": true
+    "id": 48841904062624,
+    "name": "Abony Premium Cheese - Paneer - 200g",
+    "cat": "dairy",
+    "unit": "200g",
+    "price": 355,
+    "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/files/ABONY_PANEER_CHEESE_200G.jpg?v=1785545437",
+    "in_stock": true,
+    "synced_at": "2026-11-29T05:54:31.966Z"
   },
   {
-    "id": 840000118,
-    "name": "All-Purpose Wheat Flour - 1kg",
-    "cat": "pantry_grains",
-    "unit": "1kg bag",
-    "price": 135,
-    "img": "",
-    "in_stock": true
-  },
-  {
-    "id": 840000119,
-    "name": "Cornstarch Thickener - 200g",
-    "cat": "pantry_grains",
-    "unit": "200g box",
-    "price": 125,
-    "img": "",
-    "in_stock": true
-  },
-  {
-    "id": 840000120,
-    "name": "Desiccated Coconut - 200g",
-    "cat": "pantry_grains",
-    "unit": "200g pack",
-    "price": 170,
-    "img": "",
-    "in_stock": true
-  },
-  {
-    "id": 840000121,
-    "name": "Sesame Seeds - 100g",
-    "cat": "pantry_grains",
-    "unit": "100g pack",
-    "price": 145,
-    "img": "",
-    "in_stock": true
-  },
-  {
-    "id": 850000101,
-    "name": "Wholemeal Brown Sliced Bread - 400g",
-    "cat": "bakery",
-    "unit": "400g loaf",
-    "price": 85,
-    "img": "",
-    "in_stock": true
-  },
-  {
-    "id": 850000102,
-    "name": "Artisan Rye Sourdough Bread - 400g",
-    "cat": "bakery",
-    "unit": "400g loaf",
-    "price": 240,
-    "img": "",
-    "in_stock": true
-  },
-  {
-    "id": 850000103,
-    "name": "Warm Greek Pita Pockets - 4pcs",
-    "cat": "bakery",
-    "unit": "4 pack",
-    "price": 220,
-    "img": "",
-    "in_stock": true
-  },
-  {
-    "id": 850000104,
-    "name": "Soft Flour Tortilla Wraps - 6pcs",
-    "cat": "bakery",
-    "unit": "6 pack",
-    "price": 260,
-    "img": "",
-    "in_stock": true
-  },
-  {
-    "id": 850000105,
-    "name": "Garlic Herb Flatbreads - 4pcs",
-    "cat": "bakery",
-    "unit": "4 pack",
-    "price": 250,
-    "img": "",
-    "in_stock": true
-  },
-  {
-    "id": 850000106,
-    "name": "Kenyan Layered Chapati Pack - 4pcs",
-    "cat": "bakery",
-    "unit": "4 pack",
-    "price": 160,
-    "img": "",
-    "in_stock": true
-  },
-  {
-    "id": 850000107,
-    "name": "Sesame Brioche Burger Buns - 4pcs",
-    "cat": "bakery",
-    "unit": "4 pack",
-    "price": 195,
-    "img": "",
-    "in_stock": true
-  },
-  {
-    "id": 850000108,
-    "name": "Crispy Taco Shells - 12pcs",
-    "cat": "bakery",
-    "unit": "12 pack",
-    "price": 290,
-    "img": "",
-    "in_stock": true
-  },
-  {
-    "id": 850000109,
-    "name": "Golden Bread Crumbs - 200g",
-    "cat": "bakery",
-    "unit": "200g pack",
-    "price": 175,
-    "img": "",
-    "in_stock": true
-  },
-  {
-    "id": 860000101,
-    "name": "Basil Green Pesto Jar - 190g",
-    "cat": "spices_sauces",
-    "unit": "190g jar",
-    "price": 390,
-    "img": "",
-    "in_stock": true
-  },
-  {
-    "id": 860000102,
-    "name": "Sriracha Hot Chilli Sauce - 200ml",
-    "cat": "spices_sauces",
-    "unit": "200ml bottle",
-    "price": 360,
-    "img": "",
-    "in_stock": true
-  },
-  {
-    "id": 860000103,
-    "name": "Korean Gochujang Chilli Paste - 200g",
-    "cat": "spices_sauces",
-    "unit": "200g tub",
-    "price": 480,
-    "img": "",
-    "in_stock": true
-  },
-  {
-    "id": 860000104,
-    "name": "Rich Dark Soy Sauce - 250ml",
-    "cat": "spices_sauces",
-    "unit": "250ml bottle",
-    "price": 240,
-    "img": "",
-    "in_stock": true
-  },
-  {
-    "id": 860000105,
-    "name": "Sweet Teriyaki Glaze Sauce - 250ml",
-    "cat": "spices_sauces",
-    "unit": "250ml bottle",
-    "price": 330,
-    "img": "",
-    "in_stock": true
-  },
-  {
-    "id": 860000106,
-    "name": "Wholegrain Dijon Mustard - 200g",
-    "cat": "spices_sauces",
-    "unit": "200g jar",
+    "id": 34545437606048,
+    "name": "Laki Laki Greek Natural Yoghurt - 450ml",
+    "cat": "dairy",
+    "unit": "450ml",
     "price": 340,
-    "img": "",
-    "in_stock": true
+    "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/products/TOP00265.jpg?v=1754658916",
+    "in_stock": true,
+    "synced_at": "2026-11-29T05:53:38.015Z"
   },
   {
-    "id": 860000107,
-    "name": "Garam Masala Blend - 100g",
-    "cat": "spices_sauces",
-    "unit": "100g jar",
-    "price": 220,
-    "img": "",
-    "in_stock": true
+    "id": 58732248957088,
+    "name": "Bio - Long Life Cooking Cream 500ml",
+    "cat": "dairy",
+    "unit": "500ml",
+    "price": 400,
+    "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/files/Bio-LongLifeCookingCream500ml.webp?v=1786959236",
+    "in_stock": true,
+    "synced_at": "2026-11-29T05:53:38.015Z"
   },
   {
-    "id": 860000108,
-    "name": "Ground Cinnamon - 50g",
-    "cat": "spices_sauces",
-    "unit": "50g jar",
-    "price": 190,
-    "img": "",
-    "in_stock": true
+    "id": 13239893950525,
+    "name": "Browns Cheese - Cottage Cheese 200g",
+    "cat": "dairy",
+    "unit": "200g",
+    "price": 705,
+    "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/files/Browns_Cottage_Cheese_at_zucchini.jpg?v=1782818734",
+    "in_stock": true,
+    "synced_at": "2026-11-29T05:53:38.015Z"
   },
   {
-    "id": 860000109,
-    "name": "Knorrox Chicken Stock Cubes - 8pcs",
-    "cat": "spices_sauces",
-    "unit": "8 cubes",
-    "price": 95,
-    "img": "",
-    "in_stock": true
-  },
-  {
-    "id": 860000110,
-    "name": "Vegetable Bouillon Stock Cubes - 8pcs",
-    "cat": "spices_sauces",
-    "unit": "8 cubes",
-    "price": 145,
-    "img": "",
-    "in_stock": true
-  },
-  {
-    "id": 860000111,
-    "name": "Double Concentrated Tomato Paste - 140g",
-    "cat": "spices_sauces",
-    "unit": "140g tin",
+    "id": 67738947649696,
+    "name": "Westwood Natural Lala - 500ml",
+    "cat": "dairy",
+    "unit": "500ml",
     "price": 120,
-    "img": "",
-    "in_stock": true
+    "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/files/MaziwaLala_page-0001_90a6e1e6-d687-4753-a8b5-a973392b3380.jpg?v=1792503639",
+    "in_stock": true,
+    "synced_at": "2026-11-29T05:53:38.015Z"
   },
   {
-    "id": 860000112,
-    "name": "Dried Italian Oregano - 30g",
-    "cat": "spices_sauces",
-    "unit": "30g jar",
-    "price": 165,
-    "img": "",
-    "in_stock": true
-  },
-  {
-    "id": 860000113,
-    "name": "Cayenne Chilli Flakes - 40g",
-    "cat": "spices_sauces",
-    "unit": "40g jar",
-    "price": 175,
-    "img": "",
-    "in_stock": true
-  },
-  {
-    "id": 860000114,
-    "name": "Lemon Herb Seasoning - 60g",
-    "cat": "spices_sauces",
-    "unit": "60g jar",
-    "price": 210,
-    "img": "",
-    "in_stock": true
-  },
-  {
-    "id": 860000115,
-    "name": "Classic Mayonnaise - 250g",
-    "cat": "spices_sauces",
-    "unit": "250g jar",
-    "price": 260,
-    "img": "",
-    "in_stock": true
-  },
-  {
-    "id": 810000122,
-    "name": "Nile Perch Fillet - 400g",
-    "cat": "protein",
-    "unit": "400g pack",
-    "price": 640,
-    "img": "",
-    "in_stock": true
-  },
-  {
-    "id": 810000123,
-    "name": "Lean Beef Mince - 500g",
-    "cat": "protein",
-    "unit": "500g tray",
-    "price": 580,
-    "img": "",
-    "in_stock": true
-  },
-  {
-    "id": 810000124,
-    "name": "Red Lentils (Split Masoor) - 500g",
-    "cat": "protein",
-    "unit": "500g bag",
-    "price": 210,
-    "img": "",
-    "in_stock": true
-  },
-  {
-    "id": 810000125,
-    "name": "Black-Eyed Peas (Kunde) - 500g",
-    "cat": "protein",
-    "unit": "500g bag",
-    "price": 170,
-    "img": "",
-    "in_stock": true
-  },
-  {
-    "id": 810000126,
-    "name": "Natural Almond Butter - 250g",
-    "cat": "protein",
-    "unit": "250g jar",
-    "price": 690,
-    "img": "",
-    "in_stock": true
-  },
-  {
-    "id": 820000133,
-    "name": "Kenyan Managu (African Nightshade) - Bunch",
-    "cat": "produce",
-    "unit": "1 bunch",
-    "price": 60,
-    "img": "",
-    "in_stock": true
-  },
-  {
-    "id": 820000134,
-    "name": "Terere (Amaranth Greens) - Bunch",
-    "cat": "produce",
-    "unit": "1 bunch",
-    "price": 55,
-    "img": "",
-    "in_stock": true
-  },
-  {
-    "id": 820000135,
-    "name": "Arrowroots (Nduma) - 1kg",
-    "cat": "produce",
-    "unit": "1kg bag",
-    "price": 240,
-    "img": "",
-    "in_stock": true
-  },
-  {
-    "id": 820000136,
-    "name": "Fresh Ripe Mangoes - 2pcs",
-    "cat": "produce",
-    "unit": "2 pack",
-    "price": 150,
-    "img": "",
-    "in_stock": true
-  },
-  {
-    "id": 820000137,
-    "name": "Sweet Ripe Bananas - Bunch (~800g)",
-    "cat": "produce",
-    "unit": "1 bunch",
-    "price": 140,
-    "img": "",
-    "in_stock": true
-  },
-  {
-    "id": 820000138,
-    "name": "Baby Corn Cobs - 200g",
-    "cat": "produce",
-    "unit": "200g tray",
-    "price": 185,
-    "img": "",
-    "in_stock": true
-  },
-  {
-    "id": 820000139,
-    "name": "Fresh Pineapple - 1 Whole",
-    "cat": "produce",
-    "unit": "1 piece",
-    "price": 190,
-    "img": "",
-    "in_stock": true
-  },
-  {
-    "id": 820000140,
-    "name": "Yellow Passion Fruit - 250g",
-    "cat": "produce",
-    "unit": "250g net",
-    "price": 145,
-    "img": "",
-    "in_stock": true
-  },
-  {
-    "id": 830000111,
-    "name": "Plain Natural Set Yogurt - 500ml",
+    "id": 51494884245664,
+    "name": "Abony Premium Cheese - Gouda - 200g",
     "cat": "dairy",
-    "unit": "500ml tub",
-    "price": 165,
-    "img": "",
-    "in_stock": true
+    "unit": "200g",
+    "price": 470,
+    "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/files/ABONY_GOUDA_CHEESE_200G_2.jpg?v=1785545396",
+    "in_stock": true,
+    "synced_at": "2026-11-29T05:54:31.966Z"
   },
   {
-    "id": 830000112,
-    "name": "Parmesan Grated Wedge - 150g",
-    "cat": "dairy",
-    "unit": "150g pack",
-    "price": 560,
-    "img": "",
-    "in_stock": true
-  },
-  {
-    "id": 830000113,
-    "name": "Labneh Strained Yogurt - 200g",
-    "cat": "dairy",
-    "unit": "200g tub",
-    "price": 320,
-    "img": "",
-    "in_stock": true
-  },
-  {
-    "id": 840000122,
-    "name": "Brown Basmati Rice - 1kg",
+    "id": 35036154724512,
+    "name": "Kentaste Coconut Milk - 400ml",
     "cat": "pantry_grains",
-    "unit": "1kg bag",
-    "price": 340,
-    "img": "",
-    "in_stock": true
+    "unit": "400ml",
+    "price": 293,
+    "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/products/TOP00697_1.jpg?v=1754658827",
+    "in_stock": true,
+    "synced_at": "2026-11-29T05:53:38.015Z"
   },
   {
-    "id": 840000123,
-    "name": "Kenyan Roasted Chia Seeds - 200g",
+    "id": 67812094345376,
+    "name": "La Molisana Penne Rigate No. 20 500g",
     "cat": "pantry_grains",
-    "unit": "200g pack",
-    "price": 320,
-    "img": "",
-    "in_stock": true
+    "unit": "500g",
+    "price": 410,
+    "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/files/La_Molisana_Penne_Rigate_Bronzo_No._20_500g.webp?v=1792931607",
+    "in_stock": true,
+    "synced_at": "2026-11-29T05:53:38.015Z"
   },
   {
-    "id": 840000124,
-    "name": "Organic Unsweetened Granola - 400g",
+    "id": 43623191773344,
+    "name": "Rummo Fusilli No 48 - 500g",
     "cat": "pantry_grains",
-    "unit": "400g box",
-    "price": 480,
-    "img": "",
-    "in_stock": true
+    "unit": "500g",
+    "price": 679,
+    "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/products/ZUCCHINIWEBIMAGES-2023-03-21T140154.720.jpg?v=1754661091",
+    "in_stock": true,
+    "synced_at": "2026-11-29T05:53:38.015Z"
   },
   {
-    "id": 840000125,
-    "name": "Lasagna Pasta Sheets - 400g",
+    "id": 43623334019232,
+    "name": "Rummo Linguine No 13 - 500g",
     "cat": "pantry_grains",
-    "unit": "400g box",
-    "price": 295,
-    "img": "",
-    "in_stock": true
+    "unit": "500g",
+    "price": 549,
+    "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/products/TOP05293.jpg?v=1754661096",
+    "in_stock": true,
+    "synced_at": "2026-11-29T05:53:38.015Z"
   },
   {
-    "id": 840000126,
-    "name": "Millet Flour (Wimbi) - 1kg",
+    "id": 42389754839200,
+    "name": "Akagi Dried Udon Noodles (Thick Wheat) 270g",
     "cat": "pantry_grains",
-    "unit": "1kg bag",
-    "price": 185,
-    "img": "",
-    "in_stock": true
+    "unit": "270g",
+    "price": 455,
+    "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/products/TOP00026_b72e8212-cbc5-47d5-a270-b21a821fd888.jpg?v=1754660656",
+    "in_stock": true,
+    "synced_at": "2026-11-29T05:53:38.015Z"
   },
   {
-    "id": 850000110,
-    "name": "Sourdough Country Loaf - 500g",
+    "id": 35554517254304,
+    "name": "Zucchini Cous Cous 300g",
+    "cat": "pantry_grains",
+    "unit": "300g",
+    "price": 880,
+    "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/products/TOP02700.jpg?v=1754659924",
+    "in_stock": true,
+    "synced_at": "2026-11-29T05:53:38.015Z"
+  },
+  {
+    "id": 42392919605408,
+    "name": "Healthy & Hearty White Quinoa 200g",
+    "cat": "pantry_grains",
+    "unit": "200g",
+    "price": 395,
+    "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/products/TOP00049_97cf3fc1-aee5-4719-b2c8-2eb0e0b9396c.jpg?v=1754660665",
+    "in_stock": true,
+    "synced_at": "2026-11-29T05:53:38.015Z"
+  },
+  {
+    "id": 67814265618592,
+    "name": "Scotti Arborio Risotto 1kg",
+    "cat": "pantry_grains",
+    "unit": "1kg",
+    "price": 1070,
+    "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/files/b75d4216cf4c77d558aadb1045234180.webp?v=1792934221",
+    "in_stock": true,
+    "synced_at": "2026-11-29T05:53:38.015Z"
+  },
+  {
+    "id": 45745165795488,
+    "name": "Enso Sushi Rice - 250g",
+    "cat": "pantry_grains",
+    "unit": "250g",
+    "price": 565,
+    "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/files/TOP02105.jpg?v=1754661753",
+    "in_stock": true,
+    "synced_at": "2026-11-29T05:53:38.015Z"
+  },
+  {
+    "id": 41322931650720,
+    "name": "Nuziwa Oat Milk 1L",
+    "cat": "pantry_grains",
+    "unit": "1L",
+    "price": 455,
+    "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/files/TOP02158.jpg?v=1754660454",
+    "in_stock": true,
+    "synced_at": "2026-11-29T05:53:38.015Z"
+  },
+  {
+    "id": 7419218395197,
+    "name": "White Maize Per Piece - 1 Piece",
+    "cat": "pantry_grains",
+    "unit": "1 Piece",
+    "price": 49,
+    "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/products/ZUCCHINIWEBIMAGES_39.jpg?v=1754657821",
+    "in_stock": true,
+    "synced_at": "2026-11-29T05:53:38.015Z"
+  },
+  {
+    "id": 34614038397088,
+    "name": "NuZiwa Soya Unsweetened Nutrition Drink 1L",
+    "cat": "pantry_grains",
+    "unit": "1L",
+    "price": 339,
+    "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/files/TOP02204.jpg?v=1754660104",
+    "in_stock": true,
+    "synced_at": "2026-11-29T05:53:38.015Z"
+  },
+  {
+    "id": 67786999038112,
+    "name": "De Cecco Pomodoro Pelati (Peeled Tomatoes) 400g",
+    "cat": "pantry_grains",
+    "unit": "400g",
+    "price": 310,
+    "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/files/ni-2025-04-07T145815.196.webp?v=1792786998",
+    "in_stock": true,
+    "synced_at": "2026-11-29T05:53:38.015Z"
+  },
+  {
+    "id": 30916771479690,
+    "name": "Cypressa Tahini Pulped Sesame Seeds 300g",
+    "cat": "pantry_grains",
+    "unit": "300g",
+    "price": 1215,
+    "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/products/ZUCCHINIWEBIMAGES-2023-02-20T141222.849.jpg?v=1754658890",
+    "in_stock": true,
+    "synced_at": "2026-11-29T05:53:38.015Z"
+  },
+  {
+    "id": 8882903842877,
+    "name": "Pure Mild Roasted Sesame Oil 250ml",
+    "cat": "pantry_grains",
+    "unit": "250ml",
+    "price": 790,
+    "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/files/TOP02015.jpg?v=1754663266",
+    "in_stock": true,
+    "synced_at": "2026-11-29T05:53:38.015Z"
+  },
+  {
+    "id": 44549595988128,
+    "name": "Shepherd's Honey - 350g",
+    "cat": "pantry_grains",
+    "unit": "350g",
+    "price": 285,
+    "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/files/DSC00951.jpg?v=1754658944",
+    "in_stock": true,
+    "synced_at": "2026-11-29T05:53:38.015Z"
+  },
+  {
+    "id": 52841977512096,
+    "name": "Amnaya apple cider vinegar - 500ml",
+    "cat": "pantry_grains",
+    "unit": "500ml",
+    "price": 950,
+    "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/files/amnaya-organicapplecidervinegar.jpg?v=1758644689",
+    "in_stock": true,
+    "synced_at": "2026-11-29T05:53:38.015Z"
+  },
+  {
+    "id": 67811505897632,
+    "name": "Home Chef Gluten Free All Purpose Flour 500g",
+    "cat": "pantry_grains",
+    "unit": "500g",
+    "price": 465,
+    "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/files/Greenspoon-gluten-free-all-purpose-flour-500g-2-of-1-1-1400x933.jpg?v=1792934081",
+    "in_stock": true,
+    "synced_at": "2026-11-29T05:53:38.015Z"
+  },
+  {
+    "id": 45516821332128,
+    "name": "Grainmill Wholegrain Oat Flour - 500g",
+    "cat": "pantry_grains",
+    "unit": "500g",
+    "price": 265,
+    "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/files/TOP01239.jpg?v=1754661424",
+    "in_stock": true,
+    "synced_at": "2026-11-29T05:53:38.015Z"
+  },
+  {
+    "id": 31773118857354,
+    "name": "Kentaste - Desiccated Coconut - 100g",
+    "cat": "pantry_grains",
+    "unit": "100g",
+    "price": 125,
+    "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/products/TOP00641.jpg?v=1754659373",
+    "in_stock": true,
+    "synced_at": "2026-11-29T05:53:38.015Z"
+  },
+  {
+    "id": 13193832628285,
+    "name": "Zucchini Sesame Seeds 300g",
+    "cat": "pantry_grains",
+    "unit": "300g",
+    "price": 350,
+    "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/products/TOP02608.jpg?v=1754663310",
+    "in_stock": true,
+    "synced_at": "2026-11-29T05:53:38.015Z"
+  },
+  {
+    "id": 43586449309856,
+    "name": "Tiramisu 100% Whole Meal Bread",
     "cat": "bakery",
-    "unit": "500g loaf",
-    "price": 320,
-    "img": "",
-    "in_stock": true
+    "unit": "1 pack",
+    "price": 280,
+    "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/products/TOP05464.jpg?v=1754661090",
+    "in_stock": true,
+    "synced_at": "2026-11-29T05:53:38.015Z"
   },
   {
-    "id": 850000111,
-    "name": "Soft Brioche Hotdog Rolls - 4pcs",
+    "id": 41957164941472,
+    "name": "100% Sourdough Rye",
     "cat": "bakery",
-    "unit": "4 pack",
-    "price": 210,
-    "img": "",
-    "in_stock": true
+    "unit": "1 pack",
+    "price": 350,
+    "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/products/56_58694e05-e0c6-45ee-b2da-4d1a3be0df33.jpg?v=1754660607",
+    "in_stock": true,
+    "synced_at": "2026-11-29T05:53:38.015Z"
   },
   {
-    "id": 860000116,
-    "name": "Freshly Ground Coriander Seed - 50g",
-    "cat": "spices_sauces",
-    "unit": "50g jar",
+    "id": 34086315557002,
+    "name": "White Pita Bread 400g",
+    "cat": "bakery",
+    "unit": "400g",
+    "price": 250,
+    "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/products/ZUCCHINIWEBIMAGES-2023-02-12T110044.947.jpg?v=1754659622",
+    "in_stock": true,
+    "synced_at": "2026-11-29T05:53:38.015Z"
+  },
+  {
+    "id": 43634719686816,
+    "name": "Festive Tortilla Wraps - Medium 10pcs",
+    "cat": "bakery",
+    "unit": "Medium 10pcs",
+    "price": 419,
+    "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/products/TOP05211.jpg?v=1754661102",
+    "in_stock": true,
+    "synced_at": "2026-11-29T05:53:38.015Z"
+  },
+  {
+    "id": 42816299303072,
+    "name": "Tiramisu Salsa Flatbread",
+    "cat": "bakery",
+    "unit": "1 pack",
     "price": 180,
-    "img": "",
-    "in_stock": true
+    "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/products/20_87e0b088-334b-43ff-a582-f5f7395aa2ed.jpg?v=1754660901",
+    "in_stock": true,
+    "synced_at": "2026-11-29T05:53:38.015Z"
   },
   {
-    "id": 860000117,
-    "name": "Coastal Tamarind Paste - 200g",
+    "id": 42653864624288,
+    "name": "Home Made Plain Paratha 4 Pcs",
+    "cat": "bakery",
+    "unit": "4Pcs",
+    "price": 269,
+    "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/products/TOP03075.jpg?v=1754660723",
+    "in_stock": true,
+    "synced_at": "2026-11-29T05:53:38.015Z"
+  },
+  {
+    "id": 67709013131424,
+    "name": "Tiramisu Burger Buns - 6 Pieces",
+    "cat": "bakery",
+    "unit": "6Pieces",
+    "price": 200,
+    "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/files/burgerbuns.jpg?v=1792133783",
+    "in_stock": true,
+    "synced_at": "2026-11-29T05:53:38.015Z"
+  },
+  {
+    "id": 43634719719584,
+    "name": "Festive Tortilla Wraps - Small 12pcs",
+    "cat": "bakery",
+    "unit": "Small 12pcs",
+    "price": 319,
+    "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/products/TOP05211.jpg?v=1754661102",
+    "in_stock": true,
+    "synced_at": "2026-11-29T05:53:38.015Z"
+  },
+  {
+    "id": 37029934923936,
+    "name": "Bread Crumbs 500g",
+    "cat": "bakery",
+    "unit": "500g",
+    "price": 150,
+    "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/products/ZUCCHINIWEBIMAGES-2023-02-10T140604.043.jpg?v=1754660330",
+    "in_stock": true,
+    "synced_at": "2026-11-29T05:53:38.015Z"
+  },
+  {
+    "id": 30916704239754,
+    "name": "Kaputei Basil Pesto 190g",
     "cat": "spices_sauces",
-    "unit": "200g tub",
-    "price": 195,
-    "img": "",
-    "in_stock": true
+    "unit": "190g",
+    "price": 299,
+    "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/files/DSC00903.jpg?v=1754658879",
+    "in_stock": true,
+    "synced_at": "2026-11-29T05:53:38.015Z"
+  },
+  {
+    "id": 46822869467296,
+    "name": "Thai Dancer - Sriracha Chilli Sauce(Extra Hot) - 200ml",
+    "cat": "spices_sauces",
+    "unit": "200ml",
+    "price": 505,
+    "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/files/TOP05010.jpg?v=1754662237",
+    "in_stock": true,
+    "synced_at": "2026-11-29T05:53:38.015Z"
+  },
+  {
+    "id": 47589955666080,
+    "name": "Gochujang (Korean Hot Red Pepper Paste) - 500g",
+    "cat": "spices_sauces",
+    "unit": "500g",
+    "price": 1410,
+    "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/files/TOP01541.jpg?v=1754662045",
+    "in_stock": true,
+    "synced_at": "2026-11-29T05:53:38.015Z"
+  },
+  {
+    "id": 34915057533088,
+    "name": "Kikkoman Naturally Soy Sauce 150ml",
+    "cat": "spices_sauces",
+    "unit": "150ml",
+    "price": 565,
+    "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/files/TOP02160.jpg?v=1754660143",
+    "in_stock": true,
+    "synced_at": "2026-11-29T05:53:38.015Z"
+  },
+  {
+    "id": 56994846834848,
+    "name": "Jars of Goodness Teriyaki Sauce",
+    "cat": "spices_sauces",
+    "unit": "1 pack",
+    "price": 313,
+    "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/files/Teriyakisauce.jpg?v=1778076224",
+    "in_stock": true,
+    "synced_at": "2026-11-29T05:53:38.015Z"
+  },
+  {
+    "id": 32737247494282,
+    "name": "Jars of Goodness - Sundried Tomato Mustard 250g",
+    "cat": "spices_sauces",
+    "unit": "250g",
+    "price": 605,
+    "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/products/149_ded0f416-bd5d-47be-8211-81121a732e46.jpg?v=1754659719",
+    "in_stock": true,
+    "synced_at": "2026-11-29T05:53:38.015Z"
+  },
+  {
+    "id": 42993204297888,
+    "name": "Tropical Heat Garam Masala Spice Seasoning - 50g",
+    "cat": "spices_sauces",
+    "unit": "50g",
+    "price": 179,
+    "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/files/TropicalHeatGaramMasala100g.jpg?v=1785849624",
+    "in_stock": true,
+    "synced_at": "2026-11-29T05:53:38.015Z"
+  },
+  {
+    "id": 42993198923936,
+    "name": "Tropical Heat Cinnamon (Cassia) - 50g",
+    "cat": "spices_sauces",
+    "unit": "50g",
+    "price": 89,
+    "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/files/TropicalHeatCinnamon100g.jpg?v=1785849267",
+    "in_stock": true,
+    "synced_at": "2026-11-29T05:53:38.015Z"
+  },
+  {
+    "id": 43111787266208,
+    "name": "Knorrox Chicken Flavor stock cubes",
+    "cat": "spices_sauces",
+    "unit": "1 pack",
+    "price": 157,
+    "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/products/ZUCCHINIWEBIMAGES_66.jpg?v=1754660979",
+    "in_stock": true,
+    "synced_at": "2026-11-29T05:53:38.015Z"
+  },
+  {
+    "id": 43478428024992,
+    "name": "Clovers Substitute White Vinegar - 500ml",
+    "cat": "spices_sauces",
+    "unit": "500ml",
+    "price": 115,
+    "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/products/TOP02718.jpg?v=1754661231",
+    "in_stock": true,
+    "synced_at": "2026-11-29T05:53:38.015Z"
+  },
+  {
+    "id": 47462799966368,
+    "name": "Heinz Tomato Paste - 370g",
+    "cat": "spices_sauces",
+    "unit": "370g",
+    "price": 435,
+    "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/files/TOP02147.jpg?v=1754661978",
+    "in_stock": true,
+    "synced_at": "2026-11-29T05:53:38.015Z"
+  },
+  {
+    "id": 30365999988874,
+    "name": "Tropical Heat Mixed Herbs Leaves 20g",
+    "cat": "spices_sauces",
+    "unit": "20g",
+    "price": 105,
+    "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/files/TropicalHeatMixedHerbs20g.jpg?v=1785849493",
+    "in_stock": true,
+    "synced_at": "2026-11-29T05:53:38.015Z"
+  },
+  {
+    "id": 50663335755936,
+    "name": "Baraka Group Chatter Chilli Flakes 80g",
+    "cat": "spices_sauces",
+    "unit": "80g",
+    "price": 515,
+    "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/files/dried-red-chilli-flakes.jpg?v=1754662751",
+    "in_stock": true,
+    "synced_at": "2026-11-29T05:53:38.015Z"
+  },
+  {
+    "id": 30365995827338,
+    "name": "Tropical Heat Thyme Leaves 20g",
+    "cat": "spices_sauces",
+    "unit": "20g",
+    "price": 83,
+    "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/files/TropicalHeatThyme20g.jpg?v=1785849572",
+    "in_stock": true,
+    "synced_at": "2026-11-29T05:53:38.015Z"
+  },
+  {
+    "id": 58732255608992,
+    "name": "MaCuisine Real Mayonnaise 330g",
+    "cat": "spices_sauces",
+    "unit": "330g",
+    "price": 440,
+    "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/files/MaCuisineRealMayonnaise330g.jpg?v=1786959828",
+    "in_stock": true,
+    "synced_at": "2026-11-29T05:53:38.015Z"
+  },
+  {
+    "id": 46149688361120,
+    "name": "John West - Skippers Brisling in Sunflower Oil - 106g",
+    "cat": "protein",
+    "unit": "106g",
+    "price": 625,
+    "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/files/TOP06324.jpg?v=1754661862",
+    "in_stock": true,
+    "synced_at": "2026-11-29T05:53:38.015Z"
+  },
+  {
+    "id": 58197723807904,
+    "name": "The food fairy Bang-In Mexican Beef Chili 400g",
+    "cat": "protein",
+    "unit": "400g",
+    "price": 1300,
+    "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/files/ChatGPTImageJul22_2026_02_59_04PM.jpg?v=1784739047",
+    "in_stock": true,
+    "synced_at": "2026-11-29T05:53:38.015Z"
+  },
+  {
+    "id": 33029990285450,
+    "name": "Zucchini Home Made Tadka Daal Gram Lentils 500g",
+    "cat": "protein",
+    "unit": "500g",
+    "price": 420,
+    "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/products/TOP03179.jpg?v=1754659727",
+    "in_stock": true,
+    "synced_at": "2026-11-29T05:53:38.015Z"
+  },
+  {
+    "id": 45801940713632,
+    "name": "Pure Mountain Whole White Peas - 1kg",
+    "cat": "protein",
+    "unit": "1kg",
+    "price": 199,
+    "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/files/TOP02082.jpg?v=1754661557",
+    "in_stock": true,
+    "synced_at": "2026-11-29T05:53:38.015Z"
+  },
+  {
+    "id": 48764528918688,
+    "name": "Nutie Peanut Butter - 400g",
+    "cat": "protein",
+    "unit": "400g",
+    "price": 299,
+    "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/files/WhatsApp_Image_2024-01-31_at_08.15.07-removebg-preview.jpg?v=1754662561",
+    "in_stock": true,
+    "synced_at": "2026-11-29T05:53:38.015Z"
+  },
+  {
+    "id": 31198369349770,
+    "name": "VP Food Zucchini African Cook (Packed) - 300g",
+    "cat": "produce",
+    "unit": "300g",
+    "price": 199,
+    "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/products/39_e76cd153-ef67-4bb1-95b7-dee8c9206317.jpg?v=1754659032",
+    "in_stock": true,
+    "synced_at": "2026-11-29T05:53:38.015Z"
+  },
+  {
+    "id": 13896043692093,
+    "name": "Terere (Amaranthus) per Bunch",
+    "cat": "produce",
+    "unit": "1 bunch",
+    "price": 39,
+    "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/products/ZUCCHINIWEBIMAGES-2023-02-12T114437.153.jpg?v=1754658411",
+    "in_stock": true,
+    "synced_at": "2026-11-29T05:53:38.015Z"
+  },
+  {
+    "id": 31018906386570,
+    "name": "Arrowroots/Nduma (appx. 2 pieces) per Kg",
+    "cat": "produce",
+    "unit": "1kg",
+    "price": 199,
+    "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/products/166.jpg?v=1754659510",
+    "in_stock": true,
+    "synced_at": "2026-11-29T05:53:38.015Z"
+  },
+  {
+    "id": 9018567360573,
+    "name": "Mango - Ngowe (appx. 2 pieces) per Kg",
+    "cat": "produce",
+    "unit": "1kg",
+    "price": 99,
+    "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/products/31.jpg?v=1754658210",
+    "in_stock": true,
+    "synced_at": "2026-11-29T05:53:38.015Z"
+  },
+  {
+    "id": 7419229962301,
+    "name": "Banana - Sweet (Appx 12 Pieces) Per Kg",
+    "cat": "produce",
+    "unit": "1kg",
+    "price": 229,
+    "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/products/77.jpg?v=1754659482",
+    "in_stock": true,
+    "synced_at": "2026-11-29T05:53:38.015Z"
+  },
+  {
+    "id": 13932019286077,
+    "name": "Baby Corn (Packed) - 250g",
+    "cat": "produce",
+    "unit": "250g",
+    "price": 99,
+    "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/products/144.jpg?v=1754658425",
+    "in_stock": true,
+    "synced_at": "2026-11-29T05:53:38.015Z"
+  },
+  {
+    "id": 7419223441469,
+    "name": "Pineapple - (Appx 1 piece) per Kg - 1kg",
+    "cat": "produce",
+    "unit": "1kg",
+    "price": 127,
+    "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/products/Pineapple22.jpg?v=1754658111",
+    "in_stock": true,
+    "synced_at": "2026-11-29T05:53:38.015Z"
+  },
+  {
+    "id": 47710743691424,
+    "name": "Passion Fruit - Yellow (appx. 20 pieces) per Kg - 500g",
+    "cat": "produce",
+    "unit": "500g",
+    "price": 200,
+    "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/files/yellow_passion-removebg-preview.jpg?v=1754662464",
+    "in_stock": true,
+    "synced_at": "2026-11-29T05:53:38.015Z"
+  },
+  {
+    "id": 33954278047882,
+    "name": "Imama's gifted hands Greek style set natural Yoghurt 500ml (Sugar FREE)",
+    "cat": "dairy",
+    "unit": "500ml",
+    "price": 385,
+    "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/products/ZUCCHINIWEBIMAGES_15.jpg?v=1754659802",
+    "in_stock": true,
+    "synced_at": "2026-11-29T05:53:38.015Z"
+  },
+  {
+    "id": 52644193730720,
+    "name": "Parmigiano Reggiano",
+    "cat": "dairy",
+    "unit": "1 pack",
+    "price": 1076,
+    "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/files/Parmigiano.jpg?v=1754662911",
+    "in_stock": true,
+    "synced_at": "2026-11-29T05:53:38.015Z"
+  },
+  {
+    "id": 67808985776288,
+    "name": "Drizzl Strained Plain Yoghurt - 200g",
+    "cat": "dairy",
+    "unit": "200g",
+    "price": 290,
+    "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/files/greenspoon-12-2.webp?v=1792927256",
+    "in_stock": true,
+    "synced_at": "2026-11-29T05:53:38.015Z"
+  },
+  {
+    "id": 67814289408160,
+    "name": "Scotti Carnaroli 1kg",
+    "cat": "pantry_grains",
+    "unit": "1kg",
+    "price": 1150,
+    "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/files/12172-523740.webp?v=1792934348",
+    "in_stock": true,
+    "synced_at": "2026-11-29T05:53:38.015Z"
+  },
+  {
+    "id": 8852997111869,
+    "name": "Chia Organic Seeds - 250g",
+    "cat": "pantry_grains",
+    "unit": "250g",
+    "price": 340,
+    "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/products/ZUCCHINIWEBIMAGES-2023-02-24T133139.804.jpg?v=1754663258",
+    "in_stock": true,
+    "synced_at": "2026-11-29T05:53:38.015Z"
+  },
+  {
+    "id": 40013218218144,
+    "name": "Zucchini Original Granola 500g",
+    "cat": "pantry_grains",
+    "unit": "500g",
+    "price": 795,
+    "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/products/TOP00473.jpg?v=1754660376",
+    "in_stock": true,
+    "synced_at": "2026-11-29T05:53:38.015Z"
+  },
+  {
+    "id": 67812091166880,
+    "name": "La Molisana Lasagne Semola No. 219 500g",
+    "cat": "pantry_grains",
+    "unit": "500g",
+    "price": 705,
+    "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/files/31_xYEmgYYL._SY300_SX300_QL70_FMwebp.webp?v=1792931302",
+    "in_stock": true,
+    "synced_at": "2026-11-29T05:53:38.015Z"
+  },
+  {
+    "id": 43451059110048,
+    "name": "Zucchini Jumbo Oats - 500g",
+    "cat": "pantry_grains",
+    "unit": "500g",
+    "price": 280,
+    "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/products/TOP02564.jpg?v=1754661015",
+    "in_stock": true,
+    "synced_at": "2026-11-29T05:53:38.015Z"
+  },
+  {
+    "id": 14009921110077,
+    "name": "Tiramisu Sour Dough White",
+    "cat": "bakery",
+    "unit": "1 pack",
+    "price": 320,
+    "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/products/TOP05475.jpg?v=1754658610",
+    "in_stock": true,
+    "synced_at": "2026-11-29T05:53:38.015Z"
+  },
+  {
+    "id": 67740747694240,
+    "name": "Party Wheel Bread - Party Rolls (15pc)",
+    "cat": "bakery",
+    "unit": "Party Rolls (15pc)",
+    "price": 380,
+    "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/products/31_b749d44e-0752-4847-aa6d-3cfd65d3de77.jpg?v=1754660626",
+    "in_stock": true,
+    "synced_at": "2026-11-29T05:53:38.015Z"
+  },
+  {
+    "id": 44656163979424,
+    "name": "Tropical Heat Coriander Spice - 50g",
+    "cat": "spices_sauces",
+    "unit": "50g",
+    "price": 85,
+    "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/files/TropicalHeatcorriander.jpg?v=1785849467",
+    "in_stock": true,
+    "synced_at": "2026-11-29T05:53:38.015Z"
+  },
+  {
+    "id": 34484957708448,
+    "name": "Zucchini Homemade Sweet Tamarind Sauce 200g",
+    "cat": "spices_sauces",
+    "unit": "200g",
+    "price": 295,
+    "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/products/TOP00258.jpg?v=1754659855",
+    "in_stock": true,
+    "synced_at": "2026-11-29T05:53:38.015Z"
   }
 ]

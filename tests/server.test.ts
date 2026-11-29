@@ -5,7 +5,8 @@ import type http from 'node:http';
 import type { AddressInfo } from 'node:net';
 import { createApp } from '../server.ts';
 import { createDatabase } from '../server/db.ts';
-import type { Meal } from '../src/types.ts';
+import { syncCatalogFromZucchini } from '../server/retailerSync.ts';
+import type { CatalogItem, Meal } from '../src/types.ts';
 
 let server: http.Server;
 let baseUrl = '';
@@ -481,4 +482,84 @@ test('security hardening: headers, cross-user plan isolation, input bounds, and 
   });
   assert.equal(goodPhRes.status, 200);
 });
+
+test('live catalog sync applies price overrides and filters out-of-stock SKUs from checkout', async () => {
+  const isoDb = createDatabase(':memory:');
+  const { app: isoApp } = createApp({ db: isoDb });
+  let isoServer: http.Server;
+  const isoUrl = await new Promise<string>((resolve) => {
+    isoServer = isoApp.listen(0, '127.0.0.1', () => {
+      const addr = isoServer.address() as AddressInfo;
+      resolve(`http://127.0.0.1:${addr.port}`);
+    });
+  });
+
+  try {
+    const initialRes = await fetch(`${isoUrl}/api/catalog`);
+    assert.equal(initialRes.status, 200);
+    const initialData = (await initialRes.json()) as { items: CatalogItem[] };
+    const first = initialData.items[0];
+    const second = initialData.items[1];
+
+    const result = await syncCatalogFromZucchini(initialData.items, isoDb, async () => {
+      return new Map([
+        [
+          first.id,
+          {
+            id: first.id,
+            name: first.name,
+            unit: first.unit,
+            price: first.price + 55,
+            inStock: true,
+            img: first.img,
+            handle: 'first',
+          },
+        ],
+        [
+          second.id,
+          {
+            id: second.id,
+            name: second.name,
+            unit: second.unit,
+            price: second.price,
+            inStock: false,
+            img: second.img,
+            handle: 'second',
+          },
+        ],
+      ]);
+    });
+
+    assert.equal(result.source, 'zucchini_live');
+    assert.equal(result.updatedPriceCount, 1);
+
+    const updatedRes = await fetch(`${isoUrl}/api/catalog`);
+    const updatedData = (await updatedRes.json()) as { items: CatalogItem[] };
+    const updatedFirst = updatedData.items.find((i) => i.id === first.id)!;
+    const updatedSecond = updatedData.items.find((i) => i.id === second.id)!;
+    assert.equal(updatedFirst.price, first.price + 55);
+    assert.equal(updatedSecond.in_stock, false);
+
+    const checkoutRes = await fetch(`${isoUrl}/api/referrals/checkout`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        basketTotalKes: updatedFirst.price,
+        itemsCount: 1,
+        deliveryZone: 'westlands',
+        lineItems: [
+          { id: first.id, qty: 2 },
+          { id: second.id, qty: 1 },
+        ],
+      }),
+    });
+    assert.equal(checkoutRes.status, 200);
+    const checkoutData = (await checkoutRes.json()) as { checkoutUrl: string };
+    assert.ok(checkoutData.checkoutUrl.includes(`${first.id}:2`));
+    assert.ok(!checkoutData.checkoutUrl.includes(`${second.id}:`));
+  } finally {
+    await new Promise<void>((resolve) => isoServer.close(() => resolve()));
+  }
+});
+
 

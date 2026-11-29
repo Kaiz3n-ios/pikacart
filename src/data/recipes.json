@@ -21,19 +21,19 @@
     "photo": "/dishes/avocado-chicken-burger.jpg",
     "ingredients": [
       {
-        "catalog_id": 810000101,
+        "catalog_id": 68625784832160,
         "qty_base": 0.65,
         "display": "320g diced chicken breast",
         "is_pantry": false
       },
       {
-        "catalog_id": 820000103,
+        "catalog_id": 7419227144253,
         "qty_base": 0.5,
         "display": "1 ripe avocado",
         "is_pantry": false
       },
       {
-        "catalog_id": 850000107,
+        "catalog_id": 67709013131424,
         "qty_base": 0.5,
         "display": "2 burger buns",
         "is_pantry": false
@@ -93,13 +93,13 @@
         "is_pantry": false
       },
       {
-        "catalog_id": 820000103,
+        "catalog_id": 7419227144253,
         "qty_base": 0.5,
         "display": "1 ripe avocado",
         "is_pantry": false
       },
       {
-        "catalog_id": 850000102,
+        "catalog_id": 41957164941472,
         "qty_base": 0.35,
         "display": "4 slices rye bread",
         "is_pantry": false
@@ -161,13 +161,13 @@
         "is_pantry": false
       },
       {
-        "catalog_id": 820000103,
+        "catalog_id": 7419227144253,
         "qty_base": 0.5,
         "display": "1 ripe avocado",
         "is_pantry": false
       },
       {
-        "catalog_id": 850000101,
+        "catalog_id": 43586449309856,
         "qty_base": 0.35,
         "display": "4 slices wholemeal bread",
         "is_pantry": false
@@ -214,19 +214,19 @@
     "photo": "/dishes/avocado-feta-pita.jpg",
     "ingredients": [
       {
-        "catalog_id": 820000103,
+        "catalog_id": 7419227144253,
         "qty_base": 0.5,
         "display": "1 ripe avocado",
         "is_pantry": false
       },
       {
-        "catalog_id": 830000103,
+        "catalog_id": 48001216086176,
         "qty_base": 0.6,
         "display": "90g crumbled feta",
         "is_pantry": false
       },
       {
-        "catalog_id": 850000103,
+        "catalog_id": 34086315557002,
         "qty_base": 0.5,
         "display": "2 Greek pita pockets",
         "is_pantry": false
@@ -282,19 +282,19 @@
     "photo": "/dishes/baked-bean-cheddar-toast.jpg",
     "ingredients": [
       {
-        "catalog_id": 810000113,
+        "catalog_id": 34946063499424,
         "qty_base": 1,
         "display": "1 can baked beans",
         "is_pantry": false
       },
       {
-        "catalog_id": 830000101,
+        "catalog_id": 51494879428768,
         "qty_base": 0.4,
         "display": "80g grated cheddar",
         "is_pantry": false
       },
       {
-        "catalog_id": 850000101,
+        "catalog_id": 43586449309856,
         "qty_base": 0.35,
         "display": "4 slices brown toast",
         "is_pantry": false
@@ -343,19 +343,19 @@
     "photo": "/dishes/butternut-feta-risotto.jpg",
     "ingredients": [
       {
-        "catalog_id": 820000105,
+        "catalog_id": 34554511818912,
         "qty_base": 0.5,
         "display": "500g cubed butternut",
         "is_pantry": false
       },
       {
-        "catalog_id": 830000103,
+        "catalog_id": 48001216086176,
         "qty_base": 0.6,
         "display": "90g crumbled feta",
         "is_pantry": false
       },
       {
-        "catalog_id": 840000108,
+        "catalog_id": 67814265618592,
         "qty_base": 0.45,
         "display": "220g arborio rice",
         "is_pantry": false
@@ -413,13 +413,13 @@
     "photo": "/dishes/butternut-green-gram-curry.jpg",
     "ingredients": [
       {
-        "catalog_id": 810000110,
+        "catalog_id": 13930210099261,
         "qty_base": 0.5,
         "display": "250g green grams",
         "is_pantry": false
       },
       {
-        "catalog_id": 820000105,
+        "catalog_id": 34554511818912,
         "qty_base": 0.5,
         "display": "500g cubed butternut",
         "is_pantry": false
@@ -482,19 +482,19 @@
     "photo": "/dishes/cabbage-chickpea-stew.jpg",
     "ingredients": [
       {
-        "catalog_id": 810000111,
+        "catalog_id": 39813626232992,
         "qty_base": 1,
         "display": "1 can chickpeas",
         "is_pantry": false
       },
       {
-        "catalog_id": 810000114,
+        "catalog_id": 45801989537952,
         "qty_base": 0.5,
         "display": "200g green peas",
         "is_pantry": false
       },
       {
-        "catalog_id": 820000104,
+        "catalog_id": 7419230879805,
         "qty_base": 0.5,
         "display": "½ head cabbage",
         "is_pantry": false
@@ -550,7 +550,7 @@
     "photo": "/dishes/cheesy-tomato-pita-melt.jpg",
     "ingredients": [
       {
-        "catalog_id": 850000103,
+        "catalog_id": 34086315557002,
         "qty_base": 0.5,
         "display": "2 Greek pita pockets",
         "is_pantry": false
@@ -605,19 +605,19 @@
     "photo": "/dishes/chicken-matoke-sukuma-pot.jpg",
     "ingredients": [
       {
-        "catalog_id": 810000101,
+        "catalog_id": 68625784832160,
         "qty_base": 0.65,
         "display": "320g diced chicken breast",
         "is_pantry": false
       },
       {
-        "catalog_id": 820000101,
+        "catalog_id": 7419230945341,
         "qty_base": 1,
         "display": "1 bunch sukuma wiki",
         "is_pantry": false
       },
       {
-        "catalog_id": 820000106,
+        "catalog_id": 31018896687242,
         "qty_base": 0.6,
         "display": "600g peeled matoke",
         "is_pantry": false
@@ -671,13 +671,13 @@
     "photo": "/dishes/chicken-mince-cabbage-skillet.jpg",
     "ingredients": [
       {
-        "catalog_id": 810000105,
+        "catalog_id": 68625914658976,
         "qty_base": 0.8,
         "display": "320g chicken mince",
         "is_pantry": false
       },
       {
-        "catalog_id": 820000104,
+        "catalog_id": 7419230879805,
         "qty_base": 0.5,
         "display": "½ head cabbage",
         "is_pantry": false
@@ -732,13 +732,13 @@
     "photo": "/dishes/chicken-mince-ndengu-pot.jpg",
     "ingredients": [
       {
-        "catalog_id": 810000105,
+        "catalog_id": 68625914658976,
         "qty_base": 0.8,
         "display": "320g chicken mince",
         "is_pantry": false
       },
       {
-        "catalog_id": 810000110,
+        "catalog_id": 13930210099261,
         "qty_base": 0.5,
         "display": "250g ndengu (green grams)",
         "is_pantry": false
@@ -791,13 +791,13 @@
     "photo": "/dishes/chicken-mince-stuffed-peppers.jpg",
     "ingredients": [
       {
-        "catalog_id": 810000105,
+        "catalog_id": 68625914658976,
         "qty_base": 0.8,
         "display": "320g chicken mince",
         "is_pantry": false
       },
       {
-        "catalog_id": 820000112,
+        "catalog_id": 34584885100704,
         "qty_base": 0.67,
         "display": "2 bell peppers",
         "is_pantry": false
@@ -851,19 +851,19 @@
     "photo": "/dishes/chicken-pesto-pita-melt.jpg",
     "ingredients": [
       {
-        "catalog_id": 810000101,
+        "catalog_id": 68625784832160,
         "qty_base": 0.65,
         "display": "320g diced chicken breast",
         "is_pantry": false
       },
       {
-        "catalog_id": 850000103,
+        "catalog_id": 34086315557002,
         "qty_base": 0.5,
         "display": "2 Greek pita pockets",
         "is_pantry": false
       },
       {
-        "catalog_id": 860000101,
+        "catalog_id": 30916704239754,
         "qty_base": 0.3,
         "display": "3 tbsp basil pesto",
         "is_pantry": true
@@ -916,19 +916,19 @@
     "photo": "/dishes/chicken-quinoa-avocado-bowl.jpg",
     "ingredients": [
       {
-        "catalog_id": 810000101,
+        "catalog_id": 68625784832160,
         "qty_base": 0.65,
         "display": "320g diced chicken breast",
         "is_pantry": false
       },
       {
-        "catalog_id": 820000103,
+        "catalog_id": 7419227144253,
         "qty_base": 0.5,
         "display": "1 ripe avocado",
         "is_pantry": false
       },
       {
-        "catalog_id": 840000107,
+        "catalog_id": 42392919605408,
         "qty_base": 0.45,
         "display": "180g quinoa",
         "is_pantry": false
@@ -982,13 +982,13 @@
     "photo": "/dishes/chicken-sausage-sukuma-hash.jpg",
     "ingredients": [
       {
-        "catalog_id": 810000106,
+        "catalog_id": 58800270737568,
         "qty_base": 0.75,
         "display": "300g chicken sausages",
         "is_pantry": false
       },
       {
-        "catalog_id": 820000101,
+        "catalog_id": 7419230945341,
         "qty_base": 1,
         "display": "1 bunch sukuma wiki",
         "is_pantry": false
@@ -1039,13 +1039,13 @@
     "photo": "/dishes/chicken-sausage-tomato-penne.jpg",
     "ingredients": [
       {
-        "catalog_id": 810000106,
+        "catalog_id": 58800270737568,
         "qty_base": 0.75,
         "display": "300g chicken sausages",
         "is_pantry": false
       },
       {
-        "catalog_id": 840000102,
+        "catalog_id": 67812094345376,
         "qty_base": 0.5,
         "display": "250g penne pasta",
         "is_pantry": false
@@ -1100,19 +1100,19 @@
     "photo": "/dishes/chicken-sukuma-potato-pot.jpg",
     "ingredients": [
       {
-        "catalog_id": 810000101,
+        "catalog_id": 68625784832160,
         "qty_base": 0.65,
         "display": "320g diced chicken breast",
         "is_pantry": false
       },
       {
-        "catalog_id": 820000101,
+        "catalog_id": 7419230945341,
         "qty_base": 1,
         "display": "1 bunch sukuma wiki",
         "is_pantry": false
       },
       {
-        "catalog_id": 820000108,
+        "catalog_id": 35245324861600,
         "qty_base": 0.5,
         "display": "500g potatoes",
         "is_pantry": false
@@ -1156,8 +1156,7 @@
       "oven"
     ],
     "dietary": [
-      "dairy_free",
-      "gluten_free"
+      "dairy_free"
     ],
     "prep_mins": 22,
     "protein_g": 34,
@@ -1166,13 +1165,13 @@
     "photo": "/dishes/chicken-tomato-flatbread.jpg",
     "ingredients": [
       {
-        "catalog_id": 810000101,
+        "catalog_id": 68625784832160,
         "qty_base": 0.65,
         "display": "320g diced chicken breast",
         "is_pantry": false
       },
       {
-        "catalog_id": 850000105,
+        "catalog_id": 42816299303072,
         "qty_base": 0.5,
         "display": "2 herb flatbreads",
         "is_pantry": false
@@ -1225,25 +1224,25 @@
     "photo": "/dishes/chickpea-avocado-wraps.jpg",
     "ingredients": [
       {
-        "catalog_id": 810000111,
+        "catalog_id": 39813626232992,
         "qty_base": 1,
         "display": "1 can chickpeas",
         "is_pantry": false
       },
       {
-        "catalog_id": 810000114,
+        "catalog_id": 45801989537952,
         "qty_base": 0.5,
         "display": "200g green peas",
         "is_pantry": false
       },
       {
-        "catalog_id": 820000103,
+        "catalog_id": 7419227144253,
         "qty_base": 0.5,
         "display": "1 ripe avocado",
         "is_pantry": false
       },
       {
-        "catalog_id": 850000104,
+        "catalog_id": 43634719686816,
         "qty_base": 0.35,
         "display": "2 tortilla wraps",
         "is_pantry": false
@@ -1299,25 +1298,25 @@
     "photo": "/dishes/chickpea-butternut-coconut-curry.jpg",
     "ingredients": [
       {
-        "catalog_id": 810000111,
+        "catalog_id": 39813626232992,
         "qty_base": 1,
         "display": "1 can chickpeas",
         "is_pantry": false
       },
       {
-        "catalog_id": 810000114,
+        "catalog_id": 45801989537952,
         "qty_base": 0.5,
         "display": "200g green peas",
         "is_pantry": false
       },
       {
-        "catalog_id": 820000105,
+        "catalog_id": 34554511818912,
         "qty_base": 0.5,
         "display": "500g cubed butternut",
         "is_pantry": false
       },
       {
-        "catalog_id": 840000101,
+        "catalog_id": 35036154724512,
         "qty_base": 0.5,
         "display": "200ml coconut milk",
         "is_pantry": false
@@ -1377,25 +1376,25 @@
     "photo": "/dishes/chickpea-cauliflower-masala.jpg",
     "ingredients": [
       {
-        "catalog_id": 810000111,
+        "catalog_id": 39813626232992,
         "qty_base": 1,
         "display": "1 can chickpeas",
         "is_pantry": false
       },
       {
-        "catalog_id": 810000114,
+        "catalog_id": 45801989537952,
         "qty_base": 0.5,
         "display": "200g green peas",
         "is_pantry": false
       },
       {
-        "catalog_id": 820000115,
+        "catalog_id": 34584849973408,
         "qty_base": 0.75,
         "display": "350g cauliflower florets",
         "is_pantry": false
       },
       {
-        "catalog_id": 860000107,
+        "catalog_id": 42993204297888,
         "qty_base": 0.05,
         "display": "1 tsp garam masala",
         "is_pantry": true
@@ -1451,13 +1450,13 @@
     "photo": "/dishes/chickpea-egg-salad-pita.jpg",
     "ingredients": [
       {
-        "catalog_id": 810000111,
+        "catalog_id": 39813626232992,
         "qty_base": 1,
         "display": "1 can chickpeas",
         "is_pantry": false
       },
       {
-        "catalog_id": 810000114,
+        "catalog_id": 45801989537952,
         "qty_base": 0.5,
         "display": "200g green peas",
         "is_pantry": false
@@ -1469,7 +1468,7 @@
         "is_pantry": false
       },
       {
-        "catalog_id": 850000103,
+        "catalog_id": 34086315557002,
         "qty_base": 0.5,
         "display": "2 Greek pita pockets",
         "is_pantry": false
@@ -1525,19 +1524,19 @@
     "photo": "/dishes/chickpea-spinach-tomato-stew.jpg",
     "ingredients": [
       {
-        "catalog_id": 810000111,
+        "catalog_id": 39813626232992,
         "qty_base": 1,
         "display": "1 can chickpeas",
         "is_pantry": false
       },
       {
-        "catalog_id": 810000114,
+        "catalog_id": 45801989537952,
         "qty_base": 0.5,
         "display": "200g green peas",
         "is_pantry": false
       },
       {
-        "catalog_id": 820000102,
+        "catalog_id": 31198357422218,
         "qty_base": 1,
         "display": "250g fresh spinach",
         "is_pantry": false
@@ -1592,25 +1591,25 @@
     "photo": "/dishes/chickpea-tahini-pita.jpg",
     "ingredients": [
       {
-        "catalog_id": 810000111,
+        "catalog_id": 39813626232992,
         "qty_base": 1,
         "display": "1 can chickpeas",
         "is_pantry": false
       },
       {
-        "catalog_id": 810000114,
+        "catalog_id": 45801989537952,
         "qty_base": 0.5,
         "display": "200g green peas",
         "is_pantry": false
       },
       {
-        "catalog_id": 840000114,
+        "catalog_id": 30916771479690,
         "qty_base": 0.2,
         "display": "3 tbsp tahini",
         "is_pantry": false
       },
       {
-        "catalog_id": 850000103,
+        "catalog_id": 34086315557002,
         "qty_base": 0.5,
         "display": "2 Greek pita pockets",
         "is_pantry": false
@@ -1665,13 +1664,13 @@
     "photo": "/dishes/coconut-carrot-savory-oats.jpg",
     "ingredients": [
       {
-        "catalog_id": 820000113,
+        "catalog_id": 34584837619872,
         "qty_base": 0.5,
         "display": "250g carrots",
         "is_pantry": false
       },
       {
-        "catalog_id": 840000101,
+        "catalog_id": 35036154724512,
         "qty_base": 0.5,
         "display": "200ml coconut milk",
         "is_pantry": false
@@ -1725,19 +1724,19 @@
     "photo": "/dishes/coconut-chicken-butternut-curry.jpg",
     "ingredients": [
       {
-        "catalog_id": 810000101,
+        "catalog_id": 68625784832160,
         "qty_base": 0.65,
         "display": "320g diced chicken breast",
         "is_pantry": false
       },
       {
-        "catalog_id": 820000105,
+        "catalog_id": 34554511818912,
         "qty_base": 0.5,
         "display": "500g cubed butternut",
         "is_pantry": false
       },
       {
-        "catalog_id": 840000101,
+        "catalog_id": 35036154724512,
         "qty_base": 0.5,
         "display": "200ml coconut milk",
         "is_pantry": false
@@ -1794,19 +1793,19 @@
     "photo": "/dishes/coconut-lime-chicken-thighs.jpg",
     "ingredients": [
       {
-        "catalog_id": 810000102,
+        "catalog_id": 68626179817632,
         "qty_base": 0.8,
         "display": "400g chicken thighs",
         "is_pantry": false
       },
       {
-        "catalog_id": 820000120,
+        "catalog_id": 34585034850464,
         "qty_base": 0.25,
         "display": "1 fresh lime",
         "is_pantry": false
       },
       {
-        "catalog_id": 840000101,
+        "catalog_id": 35036154724512,
         "qty_base": 0.5,
         "display": "200ml coconut milk",
         "is_pantry": false
@@ -1861,25 +1860,25 @@
     "photo": "/dishes/coconut-matoke-chickpea-curry.jpg",
     "ingredients": [
       {
-        "catalog_id": 810000111,
+        "catalog_id": 39813626232992,
         "qty_base": 1,
         "display": "1 can chickpeas",
         "is_pantry": false
       },
       {
-        "catalog_id": 810000114,
+        "catalog_id": 45801989537952,
         "qty_base": 0.5,
         "display": "200g green peas",
         "is_pantry": false
       },
       {
-        "catalog_id": 820000106,
+        "catalog_id": 31018896687242,
         "qty_base": 0.6,
         "display": "600g peeled matoke",
         "is_pantry": false
       },
       {
-        "catalog_id": 840000101,
+        "catalog_id": 35036154724512,
         "qty_base": 0.5,
         "display": "200ml coconut milk",
         "is_pantry": false
@@ -1941,19 +1940,19 @@
     "photo": "/dishes/coconut-pea-carrot-stew.jpg",
     "ingredients": [
       {
-        "catalog_id": 810000114,
+        "catalog_id": 45801989537952,
         "qty_base": 0.5,
         "display": "200g green peas",
         "is_pantry": false
       },
       {
-        "catalog_id": 820000113,
+        "catalog_id": 34584837619872,
         "qty_base": 0.5,
         "display": "250g carrots",
         "is_pantry": false
       },
       {
-        "catalog_id": 840000101,
+        "catalog_id": 35036154724512,
         "qty_base": 0.5,
         "display": "200ml coconut milk",
         "is_pantry": false
@@ -2008,25 +2007,25 @@
     "photo": "/dishes/coconut-soya-matoke.jpg",
     "ingredients": [
       {
-        "catalog_id": 810000112,
+        "catalog_id": 44623913418912,
         "qty_base": 0.5,
         "display": "200g soya beans/chunks",
         "is_pantry": false
       },
       {
-        "catalog_id": 820000106,
+        "catalog_id": 31018896687242,
         "qty_base": 0.6,
         "display": "600g peeled matoke",
         "is_pantry": false
       },
       {
-        "catalog_id": 840000101,
+        "catalog_id": 35036154724512,
         "qty_base": 0.5,
         "display": "200ml coconut milk",
         "is_pantry": false
       },
       {
-        "catalog_id": 860000104,
+        "catalog_id": 34915057533088,
         "qty_base": 0.1,
         "display": "2 tbsp soy sauce",
         "is_pantry": true
@@ -2082,19 +2081,19 @@
     "photo": "/dishes/coconut-sweet-potato-spinach-curry.jpg",
     "ingredients": [
       {
-        "catalog_id": 820000102,
+        "catalog_id": 31198357422218,
         "qty_base": 1,
         "display": "250g fresh spinach",
         "is_pantry": false
       },
       {
-        "catalog_id": 820000109,
+        "catalog_id": 8723260244029,
         "qty_base": 0.5,
         "display": "500g sweet potatoes",
         "is_pantry": false
       },
       {
-        "catalog_id": 840000101,
+        "catalog_id": 35036154724512,
         "qty_base": 0.5,
         "display": "200ml coconut milk",
         "is_pantry": false
@@ -2157,19 +2156,19 @@
     "photo": "/dishes/coconut-tofu-butternut-curry.jpg",
     "ingredients": [
       {
-        "catalog_id": 810000108,
+        "catalog_id": 51744615858336,
         "qty_base": 1,
         "display": "300g firm tofu",
         "is_pantry": false
       },
       {
-        "catalog_id": 820000105,
+        "catalog_id": 34554511818912,
         "qty_base": 0.5,
         "display": "500g cubed butternut",
         "is_pantry": false
       },
       {
-        "catalog_id": 840000101,
+        "catalog_id": 35036154724512,
         "qty_base": 0.5,
         "display": "200ml coconut milk",
         "is_pantry": false
@@ -2228,25 +2227,25 @@
     "photo": "/dishes/courgette-cashew-pesto-fusilli.jpg",
     "ingredients": [
       {
-        "catalog_id": 810000121,
+        "catalog_id": 37782659432608,
         "qty_base": 0.35,
         "display": "70g cashew nuts",
         "is_pantry": false
       },
       {
-        "catalog_id": 820000111,
+        "catalog_id": 34519761682592,
         "qty_base": 0.8,
         "display": "400g courgettes",
         "is_pantry": false
       },
       {
-        "catalog_id": 840000103,
+        "catalog_id": 43623191773344,
         "qty_base": 0.5,
         "display": "250g fusilli pasta",
         "is_pantry": false
       },
       {
-        "catalog_id": 860000101,
+        "catalog_id": 30916704239754,
         "qty_base": 0.3,
         "display": "3 tbsp basil pesto",
         "is_pantry": true
@@ -2301,19 +2300,19 @@
     "photo": "/dishes/courgette-chickpea-skillet.jpg",
     "ingredients": [
       {
-        "catalog_id": 810000111,
+        "catalog_id": 39813626232992,
         "qty_base": 1,
         "display": "1 can chickpeas",
         "is_pantry": false
       },
       {
-        "catalog_id": 810000114,
+        "catalog_id": 45801989537952,
         "qty_base": 0.5,
         "display": "200g green peas",
         "is_pantry": false
       },
       {
-        "catalog_id": 820000111,
+        "catalog_id": 34519761682592,
         "qty_base": 0.8,
         "display": "400g courgettes",
         "is_pantry": false
@@ -2369,13 +2368,13 @@
     "photo": "/dishes/creamy-coconut-ndengu.jpg",
     "ingredients": [
       {
-        "catalog_id": 810000110,
+        "catalog_id": 13930210099261,
         "qty_base": 0.5,
         "display": "250g ndengu (green grams)",
         "is_pantry": false
       },
       {
-        "catalog_id": 840000101,
+        "catalog_id": 35036154724512,
         "qty_base": 0.5,
         "display": "200ml coconut milk",
         "is_pantry": false
@@ -2428,13 +2427,13 @@
     "photo": "/dishes/creamy-mushroom-chicken-skillet.jpg",
     "ingredients": [
       {
-        "catalog_id": 810000101,
+        "catalog_id": 68625784832160,
         "qty_base": 0.65,
         "display": "320g diced chicken breast",
         "is_pantry": false
       },
       {
-        "catalog_id": 820000110,
+        "catalog_id": 40961591050400,
         "qty_base": 1,
         "display": "250g sliced mushrooms",
         "is_pantry": false
@@ -2486,13 +2485,13 @@
     "photo": "/dishes/creamy-mushroom-linguine.jpg",
     "ingredients": [
       {
-        "catalog_id": 820000110,
+        "catalog_id": 40961591050400,
         "qty_base": 1,
         "display": "250g sliced mushrooms",
         "is_pantry": false
       },
       {
-        "catalog_id": 840000104,
+        "catalog_id": 43623334019232,
         "qty_base": 0.5,
         "display": "250g linguine",
         "is_pantry": false
@@ -2549,13 +2548,13 @@
     "photo": "/dishes/creamy-mushroom-potato-stew.jpg",
     "ingredients": [
       {
-        "catalog_id": 820000108,
+        "catalog_id": 35245324861600,
         "qty_base": 0.5,
         "display": "500g potatoes",
         "is_pantry": false
       },
       {
-        "catalog_id": 820000110,
+        "catalog_id": 40961591050400,
         "qty_base": 1,
         "display": "250g sliced mushrooms",
         "is_pantry": false
@@ -2610,13 +2609,13 @@
     "photo": "/dishes/creamy-mushroom-risotto.jpg",
     "ingredients": [
       {
-        "catalog_id": 820000110,
+        "catalog_id": 40961591050400,
         "qty_base": 1,
         "display": "250g sliced mushrooms",
         "is_pantry": false
       },
       {
-        "catalog_id": 840000108,
+        "catalog_id": 67814265618592,
         "qty_base": 0.45,
         "display": "220g arborio rice",
         "is_pantry": false
@@ -2669,13 +2668,13 @@
     "photo": "/dishes/creamy-pesto-penne.jpg",
     "ingredients": [
       {
-        "catalog_id": 840000102,
+        "catalog_id": 67812094345376,
         "qty_base": 0.5,
         "display": "250g penne pasta",
         "is_pantry": false
       },
       {
-        "catalog_id": 860000101,
+        "catalog_id": 30916704239754,
         "qty_base": 0.3,
         "display": "3 tbsp basil pesto",
         "is_pantry": true
@@ -2727,13 +2726,13 @@
     "photo": "/dishes/creamy-spinach-chicken.jpg",
     "ingredients": [
       {
-        "catalog_id": 810000101,
+        "catalog_id": 68625784832160,
         "qty_base": 0.65,
         "display": "320g diced chicken breast",
         "is_pantry": false
       },
       {
-        "catalog_id": 820000102,
+        "catalog_id": 31198357422218,
         "qty_base": 1,
         "display": "250g fresh spinach",
         "is_pantry": false
@@ -2789,13 +2788,13 @@
     "photo": "/dishes/crispy-gochujang-tofu-bowl.jpg",
     "ingredients": [
       {
-        "catalog_id": 810000108,
+        "catalog_id": 51744615858336,
         "qty_base": 1,
         "display": "300g firm tofu",
         "is_pantry": false
       },
       {
-        "catalog_id": 860000103,
+        "catalog_id": 47589955666080,
         "qty_base": 0.15,
         "display": "2 tbsp gochujang",
         "is_pantry": true
@@ -2850,13 +2849,13 @@
     "photo": "/dishes/crispy-tofu-groundnut-sauce.jpg",
     "ingredients": [
       {
-        "catalog_id": 810000108,
+        "catalog_id": 51744615858336,
         "qty_base": 1,
         "display": "300g firm tofu",
         "is_pantry": false
       },
       {
-        "catalog_id": 810000120,
+        "catalog_id": 7419227209789,
         "qty_base": 0.3,
         "display": "75g roasted peanuts",
         "is_pantry": false
@@ -2909,19 +2908,19 @@
     "photo": "/dishes/cumin-chicken-chickpea-bowl.jpg",
     "ingredients": [
       {
-        "catalog_id": 810000101,
+        "catalog_id": 68625784832160,
         "qty_base": 0.65,
         "display": "320g diced chicken breast",
         "is_pantry": false
       },
       {
-        "catalog_id": 810000111,
+        "catalog_id": 39813626232992,
         "qty_base": 1,
         "display": "1 can chickpeas",
         "is_pantry": false
       },
       {
-        "catalog_id": 810000114,
+        "catalog_id": 45801989537952,
         "qty_base": 0.5,
         "display": "200g green peas",
         "is_pantry": false
@@ -2979,25 +2978,25 @@
     "photo": "/dishes/dill-tuna-cucumber-wrap.jpg",
     "ingredients": [
       {
-        "catalog_id": 810000107,
+        "catalog_id": 46149588549792,
         "qty_base": 1,
         "display": "1 can (170g) tuna",
         "is_pantry": false
       },
       {
-        "catalog_id": 820000119,
+        "catalog_id": 58575660613792,
         "qty_base": 1,
         "display": "1 crisp cucumber",
         "is_pantry": false
       },
       {
-        "catalog_id": 820000125,
+        "catalog_id": 7419232288829,
         "qty_base": 0.5,
         "display": "½ bunch fresh dill",
         "is_pantry": false
       },
       {
-        "catalog_id": 850000104,
+        "catalog_id": 43634719686816,
         "qty_base": 0.35,
         "display": "2 tortilla wraps",
         "is_pantry": false
@@ -3051,13 +3050,13 @@
     "photo": "/dishes/drumstick-cabbage-soup.jpg",
     "ingredients": [
       {
-        "catalog_id": 810000103,
+        "catalog_id": 68626209144992,
         "qty_base": 1,
         "display": "500g chicken drumsticks",
         "is_pantry": false
       },
       {
-        "catalog_id": 820000104,
+        "catalog_id": 7419230879805,
         "qty_base": 0.5,
         "display": "½ head cabbage",
         "is_pantry": false
@@ -3118,7 +3117,7 @@
         "is_pantry": false
       },
       {
-        "catalog_id": 840000105,
+        "catalog_id": 42389754839200,
         "qty_base": 1,
         "display": "300g udon noodles",
         "is_pantry": false
@@ -3180,13 +3179,13 @@
         "is_pantry": false
       },
       {
-        "catalog_id": 820000102,
+        "catalog_id": 31198357422218,
         "qty_base": 1,
         "display": "250g fresh spinach",
         "is_pantry": false
       },
       {
-        "catalog_id": 850000103,
+        "catalog_id": 34086315557002,
         "qty_base": 0.5,
         "display": "2 Greek pita pockets",
         "is_pantry": false
@@ -3243,7 +3242,7 @@
     "photo": "/dishes/eggplant-tomato-stew.jpg",
     "ingredients": [
       {
-        "catalog_id": 820000116,
+        "catalog_id": 34584944410784,
         "qty_base": 0.8,
         "display": "400g eggplant",
         "is_pantry": false
@@ -3302,19 +3301,19 @@
     "photo": "/dishes/feta-beet-quinoa-bowl.jpg",
     "ingredients": [
       {
-        "catalog_id": 820000128,
+        "catalog_id": 34554452476064,
         "qty_base": 0.6,
         "display": "300g diced beetroot",
         "is_pantry": false
       },
       {
-        "catalog_id": 830000103,
+        "catalog_id": 48001216086176,
         "qty_base": 0.6,
         "display": "90g crumbled feta",
         "is_pantry": false
       },
       {
-        "catalog_id": 840000107,
+        "catalog_id": 42392919605408,
         "qty_base": 0.45,
         "display": "180g quinoa",
         "is_pantry": false
@@ -3366,25 +3365,25 @@
     "photo": "/dishes/feta-chickpea-couscous.jpg",
     "ingredients": [
       {
-        "catalog_id": 810000111,
+        "catalog_id": 39813626232992,
         "qty_base": 1,
         "display": "1 can chickpeas",
         "is_pantry": false
       },
       {
-        "catalog_id": 810000114,
+        "catalog_id": 45801989537952,
         "qty_base": 0.5,
         "display": "200g green peas",
         "is_pantry": false
       },
       {
-        "catalog_id": 830000103,
+        "catalog_id": 48001216086176,
         "qty_base": 0.6,
         "display": "90g crumbled feta",
         "is_pantry": false
       },
       {
-        "catalog_id": 840000106,
+        "catalog_id": 35554517254304,
         "qty_base": 0.4,
         "display": "200g couscous",
         "is_pantry": false
@@ -3435,19 +3434,19 @@
     "photo": "/dishes/feta-spinach-tomato-fusilli.jpg",
     "ingredients": [
       {
-        "catalog_id": 820000102,
+        "catalog_id": 31198357422218,
         "qty_base": 1,
         "display": "250g fresh spinach",
         "is_pantry": false
       },
       {
-        "catalog_id": 830000103,
+        "catalog_id": 48001216086176,
         "qty_base": 0.6,
         "display": "90g crumbled feta",
         "is_pantry": false
       },
       {
-        "catalog_id": 840000103,
+        "catalog_id": 43623191773344,
         "qty_base": 0.5,
         "display": "250g fusilli pasta",
         "is_pantry": false
@@ -3499,19 +3498,19 @@
     "photo": "/dishes/garam-masala-chicken-spinach.jpg",
     "ingredients": [
       {
-        "catalog_id": 810000101,
+        "catalog_id": 68625784832160,
         "qty_base": 0.65,
         "display": "320g diced chicken breast",
         "is_pantry": false
       },
       {
-        "catalog_id": 820000102,
+        "catalog_id": 31198357422218,
         "qty_base": 1,
         "display": "250g fresh spinach",
         "is_pantry": false
       },
       {
-        "catalog_id": 860000107,
+        "catalog_id": 42993204297888,
         "qty_base": 0.05,
         "display": "1 tsp garam masala",
         "is_pantry": true
@@ -3564,13 +3563,13 @@
     "photo": "/dishes/garlic-ginger-chicken-stir-fry.jpg",
     "ingredients": [
       {
-        "catalog_id": 810000101,
+        "catalog_id": 68625784832160,
         "qty_base": 0.65,
         "display": "320g diced chicken breast",
         "is_pantry": false
       },
       {
-        "catalog_id": 820000121,
+        "catalog_id": 34584972755104,
         "qty_base": 0.25,
         "display": "1 tbsp grated ginger",
         "is_pantry": false
@@ -3623,13 +3622,13 @@
     "photo": "/dishes/garlic-spinach-penne.jpg",
     "ingredients": [
       {
-        "catalog_id": 820000102,
+        "catalog_id": 31198357422218,
         "qty_base": 1,
         "display": "250g fresh spinach",
         "is_pantry": false
       },
       {
-        "catalog_id": 840000102,
+        "catalog_id": 67812094345376,
         "qty_base": 0.5,
         "display": "250g penne pasta",
         "is_pantry": false
@@ -3681,19 +3680,19 @@
     "photo": "/dishes/gochujang-chicken-sticky-rice.jpg",
     "ingredients": [
       {
-        "catalog_id": 810000101,
+        "catalog_id": 68625784832160,
         "qty_base": 0.65,
         "display": "320g diced chicken breast",
         "is_pantry": false
       },
       {
-        "catalog_id": 840000109,
+        "catalog_id": 45745165795488,
         "qty_base": 0.5,
         "display": "250g sticky rice",
         "is_pantry": false
       },
       {
-        "catalog_id": 860000103,
+        "catalog_id": 47589955666080,
         "qty_base": 0.15,
         "display": "2 tbsp gochujang",
         "is_pantry": true
@@ -3751,13 +3750,13 @@
     "photo": "/dishes/green-gram-sweet-potato-curry.jpg",
     "ingredients": [
       {
-        "catalog_id": 810000110,
+        "catalog_id": 13930210099261,
         "qty_base": 0.5,
         "display": "250g green grams",
         "is_pantry": false
       },
       {
-        "catalog_id": 820000109,
+        "catalog_id": 8723260244029,
         "qty_base": 0.5,
         "display": "500g sweet potatoes",
         "is_pantry": false
@@ -3819,19 +3818,19 @@
     "photo": "/dishes/green-pea-potato-masala.jpg",
     "ingredients": [
       {
-        "catalog_id": 810000114,
+        "catalog_id": 45801989537952,
         "qty_base": 0.5,
         "display": "200g green peas",
         "is_pantry": false
       },
       {
-        "catalog_id": 820000108,
+        "catalog_id": 35245324861600,
         "qty_base": 0.5,
         "display": "500g potatoes",
         "is_pantry": false
       },
       {
-        "catalog_id": 860000107,
+        "catalog_id": 42993204297888,
         "qty_base": 0.05,
         "display": "1 tsp garam masala",
         "is_pantry": true
@@ -3885,19 +3884,19 @@
     "photo": "/dishes/halloumi-chickpea-salad.jpg",
     "ingredients": [
       {
-        "catalog_id": 810000111,
+        "catalog_id": 39813626232992,
         "qty_base": 1,
         "display": "1 can chickpeas",
         "is_pantry": false
       },
       {
-        "catalog_id": 810000114,
+        "catalog_id": 45801989537952,
         "qty_base": 0.5,
         "display": "200g green peas",
         "is_pantry": false
       },
       {
-        "catalog_id": 830000104,
+        "catalog_id": 48001209106592,
         "qty_base": 0.75,
         "display": "170g sliced halloumi",
         "is_pantry": false
@@ -3951,19 +3950,19 @@
     "photo": "/dishes/halloumi-mushroom-pita.jpg",
     "ingredients": [
       {
-        "catalog_id": 820000110,
+        "catalog_id": 40961591050400,
         "qty_base": 1,
         "display": "250g sliced mushrooms",
         "is_pantry": false
       },
       {
-        "catalog_id": 830000104,
+        "catalog_id": 48001209106592,
         "qty_base": 0.75,
         "display": "170g sliced halloumi",
         "is_pantry": false
       },
       {
-        "catalog_id": 850000103,
+        "catalog_id": 34086315557002,
         "qty_base": 0.5,
         "display": "2 Greek pita pockets",
         "is_pantry": false
@@ -4019,13 +4018,13 @@
     "photo": "/dishes/halloumi-sweet-potato-skillet.jpg",
     "ingredients": [
       {
-        "catalog_id": 820000109,
+        "catalog_id": 8723260244029,
         "qty_base": 0.5,
         "display": "500g sweet potatoes",
         "is_pantry": false
       },
       {
-        "catalog_id": 830000104,
+        "catalog_id": 48001209106592,
         "qty_base": 0.75,
         "display": "170g sliced halloumi",
         "is_pantry": false
@@ -4077,13 +4076,13 @@
     "photo": "/dishes/halloumi-tomato-couscous.jpg",
     "ingredients": [
       {
-        "catalog_id": 830000104,
+        "catalog_id": 48001209106592,
         "qty_base": 0.75,
         "display": "170g sliced halloumi",
         "is_pantry": false
       },
       {
-        "catalog_id": 840000106,
+        "catalog_id": 35554517254304,
         "qty_base": 0.4,
         "display": "200g couscous",
         "is_pantry": false
@@ -4134,25 +4133,25 @@
     "photo": "/dishes/honey-mustard-chicken-couscous.jpg",
     "ingredients": [
       {
-        "catalog_id": 810000101,
+        "catalog_id": 68625784832160,
         "qty_base": 0.65,
         "display": "320g diced chicken breast",
         "is_pantry": false
       },
       {
-        "catalog_id": 840000106,
+        "catalog_id": 35554517254304,
         "qty_base": 0.4,
         "display": "200g couscous",
         "is_pantry": false
       },
       {
-        "catalog_id": 840000116,
+        "catalog_id": 44549595988128,
         "qty_base": 0.1,
         "display": "2 tbsp honey",
         "is_pantry": false
       },
       {
-        "catalog_id": 860000106,
+        "catalog_id": 32737247494282,
         "qty_base": 0.1,
         "display": "1 tbsp wholegrain mustard",
         "is_pantry": true
@@ -4206,19 +4205,19 @@
     "photo": "/dishes/honey-soy-vegetable-udon.jpg",
     "ingredients": [
       {
-        "catalog_id": 840000105,
+        "catalog_id": 42389754839200,
         "qty_base": 1,
         "display": "300g udon noodles",
         "is_pantry": false
       },
       {
-        "catalog_id": 840000116,
+        "catalog_id": 44549595988128,
         "qty_base": 0.1,
         "display": "2 tbsp honey",
         "is_pantry": false
       },
       {
-        "catalog_id": 860000104,
+        "catalog_id": 34915057533088,
         "qty_base": 0.1,
         "display": "2 tbsp soy sauce",
         "is_pantry": true
@@ -4270,19 +4269,19 @@
     "photo": "/dishes/honey-sriracha-drumsticks.jpg",
     "ingredients": [
       {
-        "catalog_id": 810000103,
+        "catalog_id": 68626209144992,
         "qty_base": 1,
         "display": "500g chicken drumsticks",
         "is_pantry": false
       },
       {
-        "catalog_id": 840000116,
+        "catalog_id": 44549595988128,
         "qty_base": 0.1,
         "display": "2 tbsp honey",
         "is_pantry": false
       },
       {
-        "catalog_id": 860000102,
+        "catalog_id": 46822869467296,
         "qty_base": 0.1,
         "display": "2 tbsp sriracha",
         "is_pantry": true
@@ -4334,19 +4333,19 @@
     "photo": "/dishes/kenyan-chicken-chapati-flatbreads.jpg",
     "ingredients": [
       {
-        "catalog_id": 810000101,
+        "catalog_id": 68625784832160,
         "qty_base": 0.65,
         "display": "320g diced chicken breast",
         "is_pantry": false
       },
       {
-        "catalog_id": 850000106,
+        "catalog_id": 42653864624288,
         "qty_base": 0.5,
         "display": "2 Kenyan chapatis",
         "is_pantry": false
       },
       {
-        "catalog_id": 850000105,
+        "catalog_id": 42816299303072,
         "qty_base": 0.5,
         "display": "2 herb flatbreads",
         "is_pantry": false
@@ -4402,7 +4401,7 @@
     "photo": "/dishes/kenyan-matoke-tomato-stew.jpg",
     "ingredients": [
       {
-        "catalog_id": 820000106,
+        "catalog_id": 31018896687242,
         "qty_base": 0.6,
         "display": "600g peeled matoke",
         "is_pantry": false
@@ -4459,25 +4458,25 @@
     "photo": "/dishes/kenyan-soya-beans-on-toast.jpg",
     "ingredients": [
       {
-        "catalog_id": 810000112,
+        "catalog_id": 44623913418912,
         "qty_base": 0.5,
         "display": "200g soya beans/chunks",
         "is_pantry": false
       },
       {
-        "catalog_id": 810000113,
+        "catalog_id": 34946063499424,
         "qty_base": 1,
         "display": "1 can red kidney beans",
         "is_pantry": false
       },
       {
-        "catalog_id": 850000101,
+        "catalog_id": 43586449309856,
         "qty_base": 0.35,
         "display": "4 slices brown toast",
         "is_pantry": false
       },
       {
-        "catalog_id": 860000104,
+        "catalog_id": 34915057533088,
         "qty_base": 0.1,
         "display": "2 tbsp soy sauce",
         "is_pantry": true
@@ -4525,7 +4524,7 @@
     "photo": "/dishes/kenyan-tomato-chicken-stew.jpg",
     "ingredients": [
       {
-        "catalog_id": 810000101,
+        "catalog_id": 68625784832160,
         "qty_base": 0.65,
         "display": "320g diced chicken breast",
         "is_pantry": false
@@ -4634,19 +4633,19 @@
     "photo": "/dishes/lemon-herb-chicken-couscous-salad.jpg",
     "ingredients": [
       {
-        "catalog_id": 810000101,
+        "catalog_id": 68625784832160,
         "qty_base": 0.65,
         "display": "320g diced chicken breast",
         "is_pantry": false
       },
       {
-        "catalog_id": 820000120,
+        "catalog_id": 34585034850464,
         "qty_base": 0.25,
         "display": "1 fresh lemon",
         "is_pantry": false
       },
       {
-        "catalog_id": 840000106,
+        "catalog_id": 35554517254304,
         "qty_base": 0.4,
         "display": "200g couscous",
         "is_pantry": false
@@ -4698,31 +4697,31 @@
     "photo": "/dishes/lemon-mint-halloumi-avocado-wraps.jpg",
     "ingredients": [
       {
-        "catalog_id": 820000103,
+        "catalog_id": 7419227144253,
         "qty_base": 0.5,
         "display": "1 ripe avocado",
         "is_pantry": false
       },
       {
-        "catalog_id": 820000120,
+        "catalog_id": 34585034850464,
         "qty_base": 0.25,
         "display": "1 fresh lemon",
         "is_pantry": false
       },
       {
-        "catalog_id": 820000124,
+        "catalog_id": 8701962420285,
         "qty_base": 0.5,
         "display": "½ bunch fresh mint",
         "is_pantry": false
       },
       {
-        "catalog_id": 830000104,
+        "catalog_id": 48001209106592,
         "qty_base": 0.75,
         "display": "170g sliced halloumi",
         "is_pantry": false
       },
       {
-        "catalog_id": 850000104,
+        "catalog_id": 43634719686816,
         "qty_base": 0.35,
         "display": "2 tortilla wraps",
         "is_pantry": false
@@ -4777,25 +4776,25 @@
     "photo": "/dishes/lemon-pepper-chicken-sweet-potato-skillet.jpg",
     "ingredients": [
       {
-        "catalog_id": 810000101,
+        "catalog_id": 68625784832160,
         "qty_base": 0.65,
         "display": "320g diced chicken breast",
         "is_pantry": false
       },
       {
-        "catalog_id": 820000109,
+        "catalog_id": 8723260244029,
         "qty_base": 0.5,
         "display": "500g sweet potatoes",
         "is_pantry": false
       },
       {
-        "catalog_id": 820000112,
+        "catalog_id": 34584885100704,
         "qty_base": 0.67,
         "display": "2 bell peppers",
         "is_pantry": false
       },
       {
-        "catalog_id": 820000120,
+        "catalog_id": 34585034850464,
         "qty_base": 0.25,
         "display": "1 fresh lemon",
         "is_pantry": false
@@ -4850,25 +4849,25 @@
     "photo": "/dishes/lemon-pepper-tofu-quinoa.jpg",
     "ingredients": [
       {
-        "catalog_id": 810000108,
+        "catalog_id": 51744615858336,
         "qty_base": 1,
         "display": "300g firm tofu",
         "is_pantry": false
       },
       {
-        "catalog_id": 820000112,
+        "catalog_id": 34584885100704,
         "qty_base": 0.67,
         "display": "2 bell peppers",
         "is_pantry": false
       },
       {
-        "catalog_id": 820000120,
+        "catalog_id": 34585034850464,
         "qty_base": 0.25,
         "display": "1 fresh lemon",
         "is_pantry": false
       },
       {
-        "catalog_id": 840000107,
+        "catalog_id": 42392919605408,
         "qty_base": 0.45,
         "display": "180g quinoa",
         "is_pantry": false
@@ -4921,25 +4920,25 @@
     "photo": "/dishes/lemon-tuna-chickpea-salad.jpg",
     "ingredients": [
       {
-        "catalog_id": 810000107,
+        "catalog_id": 46149588549792,
         "qty_base": 1,
         "display": "1 can (170g) tuna",
         "is_pantry": false
       },
       {
-        "catalog_id": 810000111,
+        "catalog_id": 39813626232992,
         "qty_base": 1,
         "display": "1 can chickpeas",
         "is_pantry": false
       },
       {
-        "catalog_id": 810000114,
+        "catalog_id": 45801989537952,
         "qty_base": 0.5,
         "display": "200g green peas",
         "is_pantry": false
       },
       {
-        "catalog_id": 820000120,
+        "catalog_id": 34585034850464,
         "qty_base": 0.25,
         "display": "1 fresh lemon",
         "is_pantry": false
@@ -4995,15 +4994,15 @@
     "photo": "/dishes/maize-sukuma-skillet.jpg",
     "ingredients": [
       {
-        "catalog_id": 820000101,
+        "catalog_id": 7419230945341,
         "qty_base": 1,
         "display": "1 bunch sukuma wiki",
         "is_pantry": false
       },
       {
-        "catalog_id": 840000111,
+        "catalog_id": 7419218395197,
         "qty_base": 0.25,
-        "display": "250g maize meal",
+        "display": "2 fresh white maize cobs (kernels cut off)",
         "is_pantry": false
       },
       {
@@ -5055,19 +5054,19 @@
     "photo": "/dishes/masala-drumsticks-matoke.jpg",
     "ingredients": [
       {
-        "catalog_id": 810000103,
+        "catalog_id": 68626209144992,
         "qty_base": 1,
         "display": "500g chicken drumsticks",
         "is_pantry": false
       },
       {
-        "catalog_id": 820000106,
+        "catalog_id": 31018896687242,
         "qty_base": 0.6,
         "display": "600g peeled matoke",
         "is_pantry": false
       },
       {
-        "catalog_id": 860000107,
+        "catalog_id": 42993204297888,
         "qty_base": 0.05,
         "display": "1 tsp garam masala",
         "is_pantry": true
@@ -5129,13 +5128,13 @@
         "is_pantry": false
       },
       {
-        "catalog_id": 820000108,
+        "catalog_id": 35245324861600,
         "qty_base": 0.5,
         "display": "500g potatoes",
         "is_pantry": false
       },
       {
-        "catalog_id": 860000107,
+        "catalog_id": 42993204297888,
         "qty_base": 0.05,
         "display": "1 tsp garam masala",
         "is_pantry": true
@@ -5186,31 +5185,31 @@
     "photo": "/dishes/mint-yogurt-chicken-avocado-pita.jpg",
     "ingredients": [
       {
-        "catalog_id": 810000101,
+        "catalog_id": 68625784832160,
         "qty_base": 0.65,
         "display": "320g diced chicken breast",
         "is_pantry": false
       },
       {
-        "catalog_id": 820000103,
+        "catalog_id": 7419227144253,
         "qty_base": 0.5,
         "display": "1 ripe avocado",
         "is_pantry": false
       },
       {
-        "catalog_id": 820000124,
+        "catalog_id": 8701962420285,
         "qty_base": 0.5,
         "display": "½ bunch fresh mint",
         "is_pantry": false
       },
       {
-        "catalog_id": 830000106,
+        "catalog_id": 34545437606048,
         "qty_base": 0.4,
         "display": "150g Greek yogurt",
         "is_pantry": false
       },
       {
-        "catalog_id": 850000103,
+        "catalog_id": 34086315557002,
         "qty_base": 0.5,
         "display": "2 Greek pita pockets",
         "is_pantry": false
@@ -5264,7 +5263,7 @@
     "photo": "/dishes/mozzarella-eggplant-skillet.jpg",
     "ingredients": [
       {
-        "catalog_id": 820000116,
+        "catalog_id": 34584944410784,
         "qty_base": 0.8,
         "display": "400g eggplant",
         "is_pantry": false
@@ -5276,7 +5275,7 @@
         "is_pantry": false
       },
       {
-        "catalog_id": 830000102,
+        "catalog_id": 8842431103037,
         "qty_base": 0.5,
         "display": "100g mozzarella",
         "is_pantry": false
@@ -5330,19 +5329,19 @@
     "photo": "/dishes/mushroom-mozzarella-toast.jpg",
     "ingredients": [
       {
-        "catalog_id": 820000110,
+        "catalog_id": 40961591050400,
         "qty_base": 1,
         "display": "250g sliced mushrooms",
         "is_pantry": false
       },
       {
-        "catalog_id": 830000102,
+        "catalog_id": 8842431103037,
         "qty_base": 0.5,
         "display": "100g mozzarella",
         "is_pantry": false
       },
       {
-        "catalog_id": 850000101,
+        "catalog_id": 43586449309856,
         "qty_base": 0.35,
         "display": "4 slices brown toast",
         "is_pantry": false
@@ -5390,13 +5389,13 @@
     "photo": "/dishes/mushroom-spinach-stovetop-frittata.jpg",
     "ingredients": [
       {
-        "catalog_id": 820000102,
+        "catalog_id": 31198357422218,
         "qty_base": 1,
         "display": "250g fresh spinach",
         "is_pantry": false
       },
       {
-        "catalog_id": 820000110,
+        "catalog_id": 40961591050400,
         "qty_base": 1,
         "display": "250g sliced mushrooms",
         "is_pantry": false
@@ -5448,25 +5447,25 @@
     "photo": "/dishes/mustard-chicken-avocado-wrap.jpg",
     "ingredients": [
       {
-        "catalog_id": 810000101,
+        "catalog_id": 68625784832160,
         "qty_base": 0.65,
         "display": "320g diced chicken breast",
         "is_pantry": false
       },
       {
-        "catalog_id": 820000103,
+        "catalog_id": 7419227144253,
         "qty_base": 0.5,
         "display": "1 ripe avocado",
         "is_pantry": false
       },
       {
-        "catalog_id": 850000104,
+        "catalog_id": 43634719686816,
         "qty_base": 0.35,
         "display": "2 tortilla wraps",
         "is_pantry": false
       },
       {
-        "catalog_id": 860000106,
+        "catalog_id": 32737247494282,
         "qty_base": 0.1,
         "display": "1 tbsp wholegrain mustard",
         "is_pantry": true
@@ -5520,13 +5519,13 @@
     "photo": "/dishes/okra-tomato-masala.jpg",
     "ingredients": [
       {
-        "catalog_id": 820000118,
+        "catalog_id": 41378197209248,
         "qty_base": 1,
         "display": "300g fresh okra",
         "is_pantry": false
       },
       {
-        "catalog_id": 860000107,
+        "catalog_id": 42993204297888,
         "qty_base": 0.05,
         "display": "1 tsp garam masala",
         "is_pantry": true
@@ -5579,13 +5578,13 @@
     "photo": "/dishes/palak-paneer.jpg",
     "ingredients": [
       {
-        "catalog_id": 830000105,
+        "catalog_id": 48841904062624,
         "qty_base": 1,
         "display": "200g paneer cubes",
         "is_pantry": false
       },
       {
-        "catalog_id": 820000102,
+        "catalog_id": 31198357422218,
         "qty_base": 1,
         "display": "250g fresh spinach",
         "is_pantry": false
@@ -5641,13 +5640,13 @@
     "photo": "/dishes/paneer-butternut-curry.jpg",
     "ingredients": [
       {
-        "catalog_id": 820000105,
+        "catalog_id": 34554511818912,
         "qty_base": 0.5,
         "display": "500g cubed butternut",
         "is_pantry": false
       },
       {
-        "catalog_id": 830000105,
+        "catalog_id": 48841904062624,
         "qty_base": 1,
         "display": "200g paneer cubes",
         "is_pantry": false
@@ -5706,19 +5705,19 @@
     "photo": "/dishes/paneer-masala-wrap.jpg",
     "ingredients": [
       {
-        "catalog_id": 830000105,
+        "catalog_id": 48841904062624,
         "qty_base": 1,
         "display": "200g paneer cubes",
         "is_pantry": false
       },
       {
-        "catalog_id": 850000104,
+        "catalog_id": 43634719686816,
         "qty_base": 0.35,
         "display": "2 tortilla wraps",
         "is_pantry": false
       },
       {
-        "catalog_id": 860000107,
+        "catalog_id": 42993204297888,
         "qty_base": 0.05,
         "display": "1 tsp garam masala",
         "is_pantry": true
@@ -5772,19 +5771,19 @@
     "photo": "/dishes/paneer-pepper-masala.jpg",
     "ingredients": [
       {
-        "catalog_id": 820000112,
+        "catalog_id": 34584885100704,
         "qty_base": 0.67,
         "display": "2 bell peppers",
         "is_pantry": false
       },
       {
-        "catalog_id": 830000105,
+        "catalog_id": 48841904062624,
         "qty_base": 1,
         "display": "200g paneer cubes",
         "is_pantry": false
       },
       {
-        "catalog_id": 860000107,
+        "catalog_id": 42993204297888,
         "qty_base": 0.05,
         "display": "1 tsp garam masala",
         "is_pantry": true
@@ -5836,13 +5835,13 @@
     "photo": "/dishes/paneer-tomato-couscous.jpg",
     "ingredients": [
       {
-        "catalog_id": 830000105,
+        "catalog_id": 48841904062624,
         "qty_base": 1,
         "display": "200g paneer cubes",
         "is_pantry": false
       },
       {
-        "catalog_id": 840000106,
+        "catalog_id": 35554517254304,
         "qty_base": 0.4,
         "display": "200g couscous",
         "is_pantry": false
@@ -5895,13 +5894,13 @@
     "photo": "/dishes/paprika-chicken-quinoa-bowl.jpg",
     "ingredients": [
       {
-        "catalog_id": 810000101,
+        "catalog_id": 68625784832160,
         "qty_base": 0.65,
         "display": "320g diced chicken breast",
         "is_pantry": false
       },
       {
-        "catalog_id": 840000107,
+        "catalog_id": 42392919605408,
         "qty_base": 0.45,
         "display": "180g quinoa",
         "is_pantry": false
@@ -5962,19 +5961,19 @@
     "photo": "/dishes/paprika-chickpea-mushroom-skillet.jpg",
     "ingredients": [
       {
-        "catalog_id": 810000111,
+        "catalog_id": 39813626232992,
         "qty_base": 1,
         "display": "1 can chickpeas",
         "is_pantry": false
       },
       {
-        "catalog_id": 810000114,
+        "catalog_id": 45801989537952,
         "qty_base": 0.5,
         "display": "200g green peas",
         "is_pantry": false
       },
       {
-        "catalog_id": 820000110,
+        "catalog_id": 40961591050400,
         "qty_base": 1,
         "display": "250g sliced mushrooms",
         "is_pantry": false
@@ -6036,13 +6035,13 @@
     "photo": "/dishes/paprika-drumstick-potato-stew.jpg",
     "ingredients": [
       {
-        "catalog_id": 810000103,
+        "catalog_id": 68626209144992,
         "qty_base": 1,
         "display": "500g chicken drumsticks",
         "is_pantry": false
       },
       {
-        "catalog_id": 820000108,
+        "catalog_id": 35245324861600,
         "qty_base": 0.5,
         "display": "500g potatoes",
         "is_pantry": false
@@ -6102,13 +6101,13 @@
     "photo": "/dishes/pepper-feta-omelette.jpg",
     "ingredients": [
       {
-        "catalog_id": 820000112,
+        "catalog_id": 34584885100704,
         "qty_base": 0.67,
         "display": "2 bell peppers",
         "is_pantry": false
       },
       {
-        "catalog_id": 830000103,
+        "catalog_id": 48001216086176,
         "qty_base": 0.6,
         "display": "90g crumbled feta",
         "is_pantry": false
@@ -6159,19 +6158,19 @@
     "photo": "/dishes/pesto-chicken-fusilli.jpg",
     "ingredients": [
       {
-        "catalog_id": 810000101,
+        "catalog_id": 68625784832160,
         "qty_base": 0.65,
         "display": "320g diced chicken breast",
         "is_pantry": false
       },
       {
-        "catalog_id": 840000103,
+        "catalog_id": 43623191773344,
         "qty_base": 0.5,
         "display": "250g fusilli pasta",
         "is_pantry": false
       },
       {
-        "catalog_id": 860000101,
+        "catalog_id": 30916704239754,
         "qty_base": 0.3,
         "display": "3 tbsp basil pesto",
         "is_pantry": true
@@ -6225,25 +6224,25 @@
     "photo": "/dishes/pesto-halloumi-pepper-wrap.jpg",
     "ingredients": [
       {
-        "catalog_id": 820000112,
+        "catalog_id": 34584885100704,
         "qty_base": 0.67,
         "display": "2 bell peppers",
         "is_pantry": false
       },
       {
-        "catalog_id": 830000104,
+        "catalog_id": 48001209106592,
         "qty_base": 0.75,
         "display": "170g sliced halloumi",
         "is_pantry": false
       },
       {
-        "catalog_id": 850000104,
+        "catalog_id": 43634719686816,
         "qty_base": 0.35,
         "display": "2 tortilla wraps",
         "is_pantry": false
       },
       {
-        "catalog_id": 860000101,
+        "catalog_id": 30916704239754,
         "qty_base": 0.3,
         "display": "3 tbsp basil pesto",
         "is_pantry": true
@@ -6289,8 +6288,7 @@
     ],
     "dietary": [
       "vegetarian",
-      "dairy_free",
-      "gluten_free"
+      "dairy_free"
     ],
     "prep_mins": 22,
     "protein_g": 14,
@@ -6299,13 +6297,13 @@
     "photo": "/dishes/pesto-tomato-flatbread.jpg",
     "ingredients": [
       {
-        "catalog_id": 850000105,
+        "catalog_id": 42816299303072,
         "qty_base": 0.5,
         "display": "2 herb flatbreads",
         "is_pantry": false
       },
       {
-        "catalog_id": 860000101,
+        "catalog_id": 30916704239754,
         "qty_base": 0.3,
         "display": "3 tbsp basil pesto",
         "is_pantry": true
@@ -6363,13 +6361,13 @@
     "photo": "/dishes/plantain-bean-tomato-pan.jpg",
     "ingredients": [
       {
-        "catalog_id": 810000113,
+        "catalog_id": 34946063499424,
         "qty_base": 1,
         "display": "1 can red kidney beans",
         "is_pantry": false
       },
       {
-        "catalog_id": 820000107,
+        "catalog_id": 67630008828064,
         "qty_base": 1,
         "display": "2 ripe plantains",
         "is_pantry": false
@@ -6425,25 +6423,25 @@
     "photo": "/dishes/pumpkin-chickpea-rosemary-stew.jpg",
     "ingredients": [
       {
-        "catalog_id": 810000111,
+        "catalog_id": 39813626232992,
         "qty_base": 1,
         "display": "1 can chickpeas",
         "is_pantry": false
       },
       {
-        "catalog_id": 810000114,
+        "catalog_id": 45801989537952,
         "qty_base": 0.5,
         "display": "200g green peas",
         "is_pantry": false
       },
       {
-        "catalog_id": 820000129,
+        "catalog_id": 41436307292320,
         "qty_base": 0.6,
         "display": "450g cubed pumpkin",
         "is_pantry": false
       },
       {
-        "catalog_id": 820000126,
+        "catalog_id": 7419231797309,
         "qty_base": 0.5,
         "display": "2 sprigs rosemary",
         "is_pantry": false
@@ -6505,7 +6503,7 @@
         "is_pantry": false
       },
       {
-        "catalog_id": 840000107,
+        "catalog_id": 42392919605408,
         "qty_base": 0.45,
         "display": "180g quinoa",
         "is_pantry": false
@@ -6558,13 +6556,13 @@
     "photo": "/dishes/rosemary-whole-chicken-root-veg.jpg",
     "ingredients": [
       {
-        "catalog_id": 810000104,
+        "catalog_id": 68626333794464,
         "qty_base": 1,
         "display": "1 whole broiler chicken",
         "is_pantry": false
       },
       {
-        "catalog_id": 820000126,
+        "catalog_id": 7419231797309,
         "qty_base": 0.5,
         "display": "2 sprigs rosemary",
         "is_pantry": false
@@ -6627,7 +6625,7 @@
         "is_pantry": false
       },
       {
-        "catalog_id": 820000102,
+        "catalog_id": 31198357422218,
         "qty_base": 1,
         "display": "250g fresh spinach",
         "is_pantry": false
@@ -6738,19 +6736,19 @@
     "photo": "/dishes/sesame-cabbage-udon.jpg",
     "ingredients": [
       {
-        "catalog_id": 820000104,
+        "catalog_id": 7419230879805,
         "qty_base": 0.5,
         "display": "½ head cabbage",
         "is_pantry": false
       },
       {
-        "catalog_id": 840000105,
+        "catalog_id": 42389754839200,
         "qty_base": 1,
         "display": "300g udon noodles",
         "is_pantry": false
       },
       {
-        "catalog_id": 840000115,
+        "catalog_id": 8882903842877,
         "qty_base": 0.1,
         "display": "1 tbsp sesame oil",
         "is_pantry": true
@@ -6806,31 +6804,31 @@
     "photo": "/dishes/sesame-chicken-french-bean-udon.jpg",
     "ingredients": [
       {
-        "catalog_id": 810000101,
+        "catalog_id": 68625784832160,
         "qty_base": 0.65,
         "display": "320g diced chicken breast",
         "is_pantry": false
       },
       {
-        "catalog_id": 810000113,
+        "catalog_id": 34946063499424,
         "qty_base": 1,
         "display": "1 can red kidney beans",
         "is_pantry": false
       },
       {
-        "catalog_id": 820000117,
+        "catalog_id": 42650279674016,
         "qty_base": 0.75,
         "display": "300g french beans",
         "is_pantry": false
       },
       {
-        "catalog_id": 840000105,
+        "catalog_id": 42389754839200,
         "qty_base": 1,
         "display": "300g udon noodles",
         "is_pantry": false
       },
       {
-        "catalog_id": 840000115,
+        "catalog_id": 8882903842877,
         "qty_base": 0.1,
         "display": "1 tbsp sesame oil",
         "is_pantry": true
@@ -6886,19 +6884,19 @@
     "photo": "/dishes/sesame-tofu-udon.jpg",
     "ingredients": [
       {
-        "catalog_id": 810000108,
+        "catalog_id": 51744615858336,
         "qty_base": 1,
         "display": "300g firm tofu",
         "is_pantry": false
       },
       {
-        "catalog_id": 840000105,
+        "catalog_id": 42389754839200,
         "qty_base": 1,
         "display": "300g udon noodles",
         "is_pantry": false
       },
       {
-        "catalog_id": 840000115,
+        "catalog_id": 8882903842877,
         "qty_base": 0.1,
         "display": "1 tbsp sesame oil",
         "is_pantry": true
@@ -6954,25 +6952,25 @@
     "photo": "/dishes/smashed-chickpea-avocado-toast.jpg",
     "ingredients": [
       {
-        "catalog_id": 810000111,
+        "catalog_id": 39813626232992,
         "qty_base": 1,
         "display": "1 can chickpeas",
         "is_pantry": false
       },
       {
-        "catalog_id": 810000114,
+        "catalog_id": 45801989537952,
         "qty_base": 0.5,
         "display": "200g green peas",
         "is_pantry": false
       },
       {
-        "catalog_id": 820000103,
+        "catalog_id": 7419227144253,
         "qty_base": 0.5,
         "display": "1 ripe avocado",
         "is_pantry": false
       },
       {
-        "catalog_id": 850000101,
+        "catalog_id": 43586449309856,
         "qty_base": 0.35,
         "display": "4 slices brown toast",
         "is_pantry": false
@@ -7022,25 +7020,25 @@
     "photo": "/dishes/soya-bean-coconut-curry.jpg",
     "ingredients": [
       {
-        "catalog_id": 810000112,
+        "catalog_id": 44623913418912,
         "qty_base": 0.5,
         "display": "200g soya beans/chunks",
         "is_pantry": false
       },
       {
-        "catalog_id": 810000113,
+        "catalog_id": 34946063499424,
         "qty_base": 1,
         "display": "1 can red kidney beans",
         "is_pantry": false
       },
       {
-        "catalog_id": 840000101,
+        "catalog_id": 35036154724512,
         "qty_base": 0.5,
         "display": "200ml coconut milk",
         "is_pantry": false
       },
       {
-        "catalog_id": 860000104,
+        "catalog_id": 34915057533088,
         "qty_base": 0.1,
         "display": "2 tbsp soy sauce",
         "is_pantry": true
@@ -7103,19 +7101,19 @@
     "photo": "/dishes/soya-bean-tomato-stew.jpg",
     "ingredients": [
       {
-        "catalog_id": 810000112,
+        "catalog_id": 44623913418912,
         "qty_base": 0.5,
         "display": "200g soya beans/chunks",
         "is_pantry": false
       },
       {
-        "catalog_id": 810000113,
+        "catalog_id": 34946063499424,
         "qty_base": 1,
         "display": "1 can red kidney beans",
         "is_pantry": false
       },
       {
-        "catalog_id": 860000104,
+        "catalog_id": 34915057533088,
         "qty_base": 0.1,
         "display": "2 tbsp soy sauce",
         "is_pantry": true
@@ -7172,7 +7170,7 @@
     "photo": "/dishes/spiced-potato-tomato-stew.jpg",
     "ingredients": [
       {
-        "catalog_id": 820000108,
+        "catalog_id": 35245324861600,
         "qty_base": 0.5,
         "display": "500g potatoes",
         "is_pantry": false
@@ -7227,7 +7225,7 @@
     "photo": "/dishes/spicy-beans-and-eggs.jpg",
     "ingredients": [
       {
-        "catalog_id": 810000113,
+        "catalog_id": 34946063499424,
         "qty_base": 1,
         "display": "1 can red kidney beans",
         "is_pantry": false
@@ -7289,19 +7287,19 @@
     "photo": "/dishes/spicy-plantain-chickpea-skillet.jpg",
     "ingredients": [
       {
-        "catalog_id": 810000111,
+        "catalog_id": 39813626232992,
         "qty_base": 1,
         "display": "1 can chickpeas",
         "is_pantry": false
       },
       {
-        "catalog_id": 810000114,
+        "catalog_id": 45801989537952,
         "qty_base": 0.5,
         "display": "200g green peas",
         "is_pantry": false
       },
       {
-        "catalog_id": 820000107,
+        "catalog_id": 67630008828064,
         "qty_base": 1,
         "display": "2 ripe plantains",
         "is_pantry": false
@@ -7356,7 +7354,7 @@
     "photo": "/dishes/spicy-tomato-udon.jpg",
     "ingredients": [
       {
-        "catalog_id": 840000105,
+        "catalog_id": 42389754839200,
         "qty_base": 1,
         "display": "300g udon noodles",
         "is_pantry": false
@@ -7409,13 +7407,13 @@
     "photo": "/dishes/spicy-tuna-pita-pockets.jpg",
     "ingredients": [
       {
-        "catalog_id": 810000107,
+        "catalog_id": 46149588549792,
         "qty_base": 1,
         "display": "1 can (170g) tuna",
         "is_pantry": false
       },
       {
-        "catalog_id": 850000103,
+        "catalog_id": 34086315557002,
         "qty_base": 0.5,
         "display": "2 Greek pita pockets",
         "is_pantry": false
@@ -7469,19 +7467,19 @@
     "photo": "/dishes/sriracha-chicken-cabbage-stir-fry.jpg",
     "ingredients": [
       {
-        "catalog_id": 810000101,
+        "catalog_id": 68625784832160,
         "qty_base": 0.65,
         "display": "320g diced chicken breast",
         "is_pantry": false
       },
       {
-        "catalog_id": 820000104,
+        "catalog_id": 7419230879805,
         "qty_base": 0.5,
         "display": "½ head cabbage",
         "is_pantry": false
       },
       {
-        "catalog_id": 860000102,
+        "catalog_id": 46822869467296,
         "qty_base": 0.1,
         "display": "2 tbsp sriracha",
         "is_pantry": true
@@ -7533,19 +7531,19 @@
     "photo": "/dishes/sriracha-chicken-slaw-wrap.jpg",
     "ingredients": [
       {
-        "catalog_id": 810000101,
+        "catalog_id": 68625784832160,
         "qty_base": 0.65,
         "display": "320g diced chicken breast",
         "is_pantry": false
       },
       {
-        "catalog_id": 850000104,
+        "catalog_id": 43634719686816,
         "qty_base": 0.35,
         "display": "2 tortilla wraps",
         "is_pantry": false
       },
       {
-        "catalog_id": 860000102,
+        "catalog_id": 46822869467296,
         "qty_base": 0.1,
         "display": "2 tbsp sriracha",
         "is_pantry": true
@@ -7600,19 +7598,19 @@
     "photo": "/dishes/sriracha-tofu-lettuce-cups.jpg",
     "ingredients": [
       {
-        "catalog_id": 810000108,
+        "catalog_id": 51744615858336,
         "qty_base": 1,
         "display": "300g firm tofu",
         "is_pantry": false
       },
       {
-        "catalog_id": 820000127,
+        "catalog_id": 68647857979552,
         "qty_base": 0.5,
         "display": "½ head crisp lettuce",
         "is_pantry": false
       },
       {
-        "catalog_id": 860000102,
+        "catalog_id": 46822869467296,
         "qty_base": 0.1,
         "display": "2 tbsp sriracha",
         "is_pantry": true
@@ -7665,19 +7663,19 @@
     "photo": "/dishes/sriracha-tuna-udon.jpg",
     "ingredients": [
       {
-        "catalog_id": 810000107,
+        "catalog_id": 46149588549792,
         "qty_base": 1,
         "display": "1 can (170g) tuna",
         "is_pantry": false
       },
       {
-        "catalog_id": 840000105,
+        "catalog_id": 42389754839200,
         "qty_base": 1,
         "display": "300g udon noodles",
         "is_pantry": false
       },
       {
-        "catalog_id": 860000102,
+        "catalog_id": 46822869467296,
         "qty_base": 0.1,
         "display": "2 tbsp sriracha",
         "is_pantry": true
@@ -7740,7 +7738,7 @@
         "is_pantry": false
       },
       {
-        "catalog_id": 820000101,
+        "catalog_id": 7419230945341,
         "qty_base": 1,
         "display": "1 bunch sukuma wiki",
         "is_pantry": false
@@ -7796,13 +7794,13 @@
     "photo": "/dishes/sukuma-green-gram-pot.jpg",
     "ingredients": [
       {
-        "catalog_id": 810000110,
+        "catalog_id": 13930210099261,
         "qty_base": 0.5,
         "display": "250g green grams",
         "is_pantry": false
       },
       {
-        "catalog_id": 820000101,
+        "catalog_id": 7419230945341,
         "qty_base": 1,
         "display": "1 bunch sukuma wiki",
         "is_pantry": false
@@ -7858,13 +7856,13 @@
     "photo": "/dishes/sukuma-potato-hash.jpg",
     "ingredients": [
       {
-        "catalog_id": 820000101,
+        "catalog_id": 7419230945341,
         "qty_base": 1,
         "display": "1 bunch sukuma wiki",
         "is_pantry": false
       },
       {
-        "catalog_id": 820000108,
+        "catalog_id": 35245324861600,
         "qty_base": 0.5,
         "display": "500g potatoes",
         "is_pantry": false
@@ -7919,7 +7917,7 @@
     "photo": "/dishes/sukuma-tomato-braise.jpg",
     "ingredients": [
       {
-        "catalog_id": 820000101,
+        "catalog_id": 7419230945341,
         "qty_base": 1,
         "display": "1 bunch sukuma wiki",
         "is_pantry": false
@@ -7976,7 +7974,7 @@
     "photo": "/dishes/sweet-potato-cinnamon-oats.jpg",
     "ingredients": [
       {
-        "catalog_id": 820000109,
+        "catalog_id": 8723260244029,
         "qty_base": 0.5,
         "display": "500g sweet potatoes",
         "is_pantry": false
@@ -7988,7 +7986,7 @@
         "is_pantry": false
       },
       {
-        "catalog_id": 860000108,
+        "catalog_id": 42993198923936,
         "qty_base": 0.05,
         "display": "½ tsp ground cinnamon",
         "is_pantry": true
@@ -8029,19 +8027,19 @@
     "photo": "/dishes/teriyaki-chicken-udon.jpg",
     "ingredients": [
       {
-        "catalog_id": 810000101,
+        "catalog_id": 68625784832160,
         "qty_base": 0.65,
         "display": "320g diced chicken breast",
         "is_pantry": false
       },
       {
-        "catalog_id": 840000105,
+        "catalog_id": 42389754839200,
         "qty_base": 1,
         "display": "300g udon noodles",
         "is_pantry": false
       },
       {
-        "catalog_id": 860000105,
+        "catalog_id": 56994846834848,
         "qty_base": 0.15,
         "display": "3 tbsp teriyaki glaze",
         "is_pantry": true
@@ -8095,19 +8093,19 @@
     "photo": "/dishes/teriyaki-tofu-broccoli.jpg",
     "ingredients": [
       {
-        "catalog_id": 810000108,
+        "catalog_id": 51744615858336,
         "qty_base": 1,
         "display": "300g firm tofu",
         "is_pantry": false
       },
       {
-        "catalog_id": 820000114,
+        "catalog_id": 34554505592992,
         "qty_base": 0.75,
         "display": "300g broccoli florets",
         "is_pantry": false
       },
       {
-        "catalog_id": 860000105,
+        "catalog_id": 56994846834848,
         "qty_base": 0.15,
         "display": "3 tbsp teriyaki glaze",
         "is_pantry": true
@@ -8162,19 +8160,19 @@
     "photo": "/dishes/tofu-avocado-sticky-rice.jpg",
     "ingredients": [
       {
-        "catalog_id": 810000108,
+        "catalog_id": 51744615858336,
         "qty_base": 1,
         "display": "300g firm tofu",
         "is_pantry": false
       },
       {
-        "catalog_id": 820000103,
+        "catalog_id": 7419227144253,
         "qty_base": 0.5,
         "display": "1 ripe avocado",
         "is_pantry": false
       },
       {
-        "catalog_id": 840000109,
+        "catalog_id": 45745165795488,
         "qty_base": 0.5,
         "display": "250g sticky rice",
         "is_pantry": false
@@ -8229,25 +8227,25 @@
     "photo": "/dishes/tofu-avocado-tahini-wrap.jpg",
     "ingredients": [
       {
-        "catalog_id": 810000108,
+        "catalog_id": 51744615858336,
         "qty_base": 1,
         "display": "300g firm tofu",
         "is_pantry": false
       },
       {
-        "catalog_id": 820000103,
+        "catalog_id": 7419227144253,
         "qty_base": 0.5,
         "display": "1 ripe avocado",
         "is_pantry": false
       },
       {
-        "catalog_id": 840000114,
+        "catalog_id": 30916771479690,
         "qty_base": 0.2,
         "display": "3 tbsp tahini",
         "is_pantry": false
       },
       {
-        "catalog_id": 850000104,
+        "catalog_id": 43634719686816,
         "qty_base": 0.35,
         "display": "2 tortilla wraps",
         "is_pantry": false
@@ -8304,13 +8302,13 @@
     "photo": "/dishes/tofu-cabbage-skillet.jpg",
     "ingredients": [
       {
-        "catalog_id": 810000108,
+        "catalog_id": 51744615858336,
         "qty_base": 1,
         "display": "300g firm tofu",
         "is_pantry": false
       },
       {
-        "catalog_id": 820000104,
+        "catalog_id": 7419230879805,
         "qty_base": 0.5,
         "display": "½ head cabbage",
         "is_pantry": false
@@ -8367,13 +8365,13 @@
     "photo": "/dishes/tofu-cashew-vegetable-curry.jpg",
     "ingredients": [
       {
-        "catalog_id": 810000108,
+        "catalog_id": 51744615858336,
         "qty_base": 1,
         "display": "300g firm tofu",
         "is_pantry": false
       },
       {
-        "catalog_id": 810000121,
+        "catalog_id": 37782659432608,
         "qty_base": 0.35,
         "display": "70g cashew nuts",
         "is_pantry": false
@@ -8434,25 +8432,25 @@
     "photo": "/dishes/tofu-chickpea-masala.jpg",
     "ingredients": [
       {
-        "catalog_id": 810000108,
+        "catalog_id": 51744615858336,
         "qty_base": 1,
         "display": "300g firm tofu",
         "is_pantry": false
       },
       {
-        "catalog_id": 810000111,
+        "catalog_id": 39813626232992,
         "qty_base": 1,
         "display": "1 can chickpeas",
         "is_pantry": false
       },
       {
-        "catalog_id": 810000114,
+        "catalog_id": 45801989537952,
         "qty_base": 0.5,
         "display": "200g green peas",
         "is_pantry": false
       },
       {
-        "catalog_id": 860000107,
+        "catalog_id": 42993204297888,
         "qty_base": 0.05,
         "display": "1 tsp garam masala",
         "is_pantry": true
@@ -8508,13 +8506,13 @@
     "photo": "/dishes/tofu-mushroom-stir-fry.jpg",
     "ingredients": [
       {
-        "catalog_id": 810000108,
+        "catalog_id": 51744615858336,
         "qty_base": 1,
         "display": "300g firm tofu",
         "is_pantry": false
       },
       {
-        "catalog_id": 820000110,
+        "catalog_id": 40961591050400,
         "qty_base": 1,
         "display": "250g sliced mushrooms",
         "is_pantry": false
@@ -8570,13 +8568,13 @@
     "photo": "/dishes/tofu-sweet-potato-hash.jpg",
     "ingredients": [
       {
-        "catalog_id": 810000108,
+        "catalog_id": 51744615858336,
         "qty_base": 1,
         "display": "300g firm tofu",
         "is_pantry": false
       },
       {
-        "catalog_id": 820000109,
+        "catalog_id": 8723260244029,
         "qty_base": 0.5,
         "display": "500g sweet potatoes",
         "is_pantry": false
@@ -8630,19 +8628,19 @@
     "photo": "/dishes/tofu-tomato-basil-penne.jpg",
     "ingredients": [
       {
-        "catalog_id": 810000108,
+        "catalog_id": 51744615858336,
         "qty_base": 1,
         "display": "300g firm tofu",
         "is_pantry": false
       },
       {
-        "catalog_id": 820000123,
+        "catalog_id": 36652917686432,
         "qty_base": 0.5,
         "display": "½ bunch sweet basil",
         "is_pantry": false
       },
       {
-        "catalog_id": 840000102,
+        "catalog_id": 67812094345376,
         "qty_base": 0.5,
         "display": "250g penne pasta",
         "is_pantry": false
@@ -8693,19 +8691,19 @@
     "photo": "/dishes/tomato-basil-chicken-linguine.jpg",
     "ingredients": [
       {
-        "catalog_id": 810000101,
+        "catalog_id": 68625784832160,
         "qty_base": 0.65,
         "display": "320g diced chicken breast",
         "is_pantry": false
       },
       {
-        "catalog_id": 820000123,
+        "catalog_id": 36652917686432,
         "qty_base": 0.5,
         "display": "½ bunch sweet basil",
         "is_pantry": false
       },
       {
-        "catalog_id": 840000104,
+        "catalog_id": 43623334019232,
         "qty_base": 0.5,
         "display": "250g linguine",
         "is_pantry": false
@@ -8761,13 +8759,13 @@
     "photo": "/dishes/tomato-basil-risotto.jpg",
     "ingredients": [
       {
-        "catalog_id": 820000123,
+        "catalog_id": 36652917686432,
         "qty_base": 0.5,
         "display": "½ bunch sweet basil",
         "is_pantry": false
       },
       {
-        "catalog_id": 840000108,
+        "catalog_id": 67814265618592,
         "qty_base": 0.45,
         "display": "220g arborio rice",
         "is_pantry": false
@@ -8829,7 +8827,7 @@
         "is_pantry": false
       },
       {
-        "catalog_id": 820000104,
+        "catalog_id": 7419230879805,
         "qty_base": 0.5,
         "display": "½ head cabbage",
         "is_pantry": false
@@ -8886,7 +8884,7 @@
     "photo": "/dishes/tomato-cumin-ndengu.jpg",
     "ingredients": [
       {
-        "catalog_id": 810000110,
+        "catalog_id": 13930210099261,
         "qty_base": 0.5,
         "display": "250g ndengu (green grams)",
         "is_pantry": false
@@ -8953,7 +8951,7 @@
         "is_pantry": false
       },
       {
-        "catalog_id": 830000102,
+        "catalog_id": 8842431103037,
         "qty_base": 0.5,
         "display": "100g mozzarella",
         "is_pantry": false
@@ -9006,19 +9004,19 @@
     "photo": "/dishes/tuna-avocado-cucumber-bowl.jpg",
     "ingredients": [
       {
-        "catalog_id": 810000107,
+        "catalog_id": 46149588549792,
         "qty_base": 1,
         "display": "1 can (170g) tuna",
         "is_pantry": false
       },
       {
-        "catalog_id": 820000103,
+        "catalog_id": 7419227144253,
         "qty_base": 0.5,
         "display": "1 ripe avocado",
         "is_pantry": false
       },
       {
-        "catalog_id": 820000119,
+        "catalog_id": 58575660613792,
         "qty_base": 1,
         "display": "1 crisp cucumber",
         "is_pantry": false
@@ -9069,19 +9067,19 @@
     "photo": "/dishes/tuna-pesto-fusilli.jpg",
     "ingredients": [
       {
-        "catalog_id": 810000107,
+        "catalog_id": 46149588549792,
         "qty_base": 1,
         "display": "1 can (170g) tuna",
         "is_pantry": false
       },
       {
-        "catalog_id": 840000103,
+        "catalog_id": 43623191773344,
         "qty_base": 0.5,
         "display": "250g fusilli pasta",
         "is_pantry": false
       },
       {
-        "catalog_id": 860000101,
+        "catalog_id": 30916704239754,
         "qty_base": 0.3,
         "display": "3 tbsp basil pesto",
         "is_pantry": true
@@ -9135,13 +9133,13 @@
     "photo": "/dishes/tuna-potato-cakes.jpg",
     "ingredients": [
       {
-        "catalog_id": 810000107,
+        "catalog_id": 46149588549792,
         "qty_base": 1,
         "display": "1 can (170g) tuna",
         "is_pantry": false
       },
       {
-        "catalog_id": 820000108,
+        "catalog_id": 35245324861600,
         "qty_base": 0.5,
         "display": "500g potatoes",
         "is_pantry": false
@@ -9192,13 +9190,13 @@
     "photo": "/dishes/tuna-tomato-linguine.jpg",
     "ingredients": [
       {
-        "catalog_id": 810000107,
+        "catalog_id": 46149588549792,
         "qty_base": 1,
         "display": "1 can (170g) tuna",
         "is_pantry": false
       },
       {
-        "catalog_id": 840000104,
+        "catalog_id": 43623334019232,
         "qty_base": 0.5,
         "display": "250g linguine",
         "is_pantry": false
@@ -9252,13 +9250,13 @@
     "photo": "/dishes/turmeric-cabbage-carrot-fry.jpg",
     "ingredients": [
       {
-        "catalog_id": 820000104,
+        "catalog_id": 7419230879805,
         "qty_base": 0.5,
         "display": "½ head cabbage",
         "is_pantry": false
       },
       {
-        "catalog_id": 820000113,
+        "catalog_id": 34584837619872,
         "qty_base": 0.5,
         "display": "250g carrots",
         "is_pantry": false
@@ -9320,13 +9318,13 @@
     "photo": "/dishes/turmeric-tofu-spinach-scramble.jpg",
     "ingredients": [
       {
-        "catalog_id": 810000108,
+        "catalog_id": 51744615858336,
         "qty_base": 1,
         "display": "300g firm tofu",
         "is_pantry": false
       },
       {
-        "catalog_id": 820000102,
+        "catalog_id": 31198357422218,
         "qty_base": 1,
         "display": "250g fresh spinach",
         "is_pantry": false
@@ -9388,13 +9386,13 @@
     "photo": "/dishes/vegan-mince-stuffed-cabbage.jpg",
     "ingredients": [
       {
-        "catalog_id": 810000109,
+        "catalog_id": 68185201049760,
         "qty_base": 0.75,
         "display": "300g plant mince",
         "is_pantry": false
       },
       {
-        "catalog_id": 820000104,
+        "catalog_id": 7419230879805,
         "qty_base": 0.5,
         "display": "½ head cabbage",
         "is_pantry": false
@@ -9447,21 +9445,21 @@
     "photo": "/dishes/vegan-mince-taco-wraps.jpg",
     "ingredients": [
       {
-        "catalog_id": 810000109,
+        "catalog_id": 68185201049760,
         "qty_base": 0.75,
         "display": "300g plant mince",
         "is_pantry": false
       },
       {
-        "catalog_id": 850000104,
+        "catalog_id": 43634719686816,
         "qty_base": 0.35,
         "display": "2 tortilla wraps",
         "is_pantry": false
       },
       {
-        "catalog_id": 850000108,
+        "catalog_id": 43634719719584,
         "qty_base": 0.35,
-        "display": "4 taco shells",
+        "display": "4 small flour tortilla wraps",
         "is_pantry": false
       },
       {
@@ -9512,13 +9510,13 @@
     "photo": "/dishes/vegan-mince-tomato-penne.jpg",
     "ingredients": [
       {
-        "catalog_id": 810000109,
+        "catalog_id": 68185201049760,
         "qty_base": 0.75,
         "display": "300g plant mince",
         "is_pantry": false
       },
       {
-        "catalog_id": 840000102,
+        "catalog_id": 67812094345376,
         "qty_base": 0.5,
         "display": "250g penne pasta",
         "is_pantry": false
@@ -9578,7 +9576,7 @@
         "is_pantry": false
       },
       {
-        "catalog_id": 840000106,
+        "catalog_id": 35554517254304,
         "qty_base": 0.4,
         "display": "200g couscous",
         "is_pantry": false
@@ -9633,19 +9631,19 @@
     "photo": "/dishes/warm-chickpea-spinach-skillet.jpg",
     "ingredients": [
       {
-        "catalog_id": 810000111,
+        "catalog_id": 39813626232992,
         "qty_base": 1,
         "display": "1 can chickpeas",
         "is_pantry": false
       },
       {
-        "catalog_id": 810000114,
+        "catalog_id": 45801989537952,
         "qty_base": 0.5,
         "display": "200g green peas",
         "is_pantry": false
       },
       {
-        "catalog_id": 820000102,
+        "catalog_id": 31198357422218,
         "qty_base": 1,
         "display": "250g fresh spinach",
         "is_pantry": false
@@ -9699,13 +9697,13 @@
     "photo": "/dishes/whole-chicken-coconut-stew.jpg",
     "ingredients": [
       {
-        "catalog_id": 810000104,
+        "catalog_id": 68626333794464,
         "qty_base": 1,
         "display": "1 whole broiler chicken",
         "is_pantry": false
       },
       {
-        "catalog_id": 840000101,
+        "catalog_id": 35036154724512,
         "qty_base": 0.5,
         "display": "200ml coconut milk",
         "is_pantry": false

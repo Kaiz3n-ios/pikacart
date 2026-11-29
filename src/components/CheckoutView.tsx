@@ -73,6 +73,9 @@ export function CheckoutView({
   const activeItems = items.filter(
     (i) => i.included && i.qty > 0 && i.in_stock !== false
   );
+  const outOfStockIncluded = items.filter(
+    (i) => i.included && i.qty > 0 && i.in_stock === false
+  );
   const excludedItems = items.filter((i) => !i.included);
 
   const totalKes = activeItems.reduce((sum, i) => sum + i.price * i.qty, 0);
@@ -330,6 +333,14 @@ export function CheckoutView({
 
         {/* Primary & Secondary Actions */}
         <div className="pt-1 space-y-3">
+          {outOfStockIncluded.length > 0 && (
+            <p className="text-xs text-[var(--accent-ember)]">
+              {outOfStockIncluded.length}{' '}
+              {outOfStockIncluded.length === 1 ? 'item is' : 'items are'}{' '}
+              currently out of stock on Zucchini and skipped from the checkout
+              link. Go back to cart to swap.
+            </p>
+          )}
           {canCheckout ? (
             <a
               href={shopifyUrl}

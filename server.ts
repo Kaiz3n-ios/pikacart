@@ -384,7 +384,9 @@ function isIngredientCompatibleWithDietary(
 ): boolean {
   if (dietaryFilters.includes('vegetarian')) {
     if (
-      /\b(chicken|tuna|sausage|sausages|beef|meat|knorrox)\b/i.test(item.name)
+      /\b(chicken|tuna|sausage|sausages|beef|meat|skippers|brisling|fish|knorrox)\b/i.test(
+        item.name
+      )
     ) {
       return false;
     }
@@ -392,7 +394,7 @@ function isIngredientCompatibleWithDietary(
   if (dietaryFilters.includes('dairy_free')) {
     if (
       item.cat === 'dairy' ||
-      /\b(cheese|cheddar|mozzarella|feta|gouda|halloumi|paneer|yoghurt|yogurt|butter|cream)\b/i.test(
+      /\b(cheese|cheddar|mozzarella|feta|gouda|halloumi|paneer|parmigiano|yoghurt|yogurt|lala|butter|cream)\b/i.test(
         item.name
       )
     ) {
@@ -401,7 +403,7 @@ function isIngredientCompatibleWithDietary(
   }
   if (dietaryFilters.includes('gluten_free')) {
     if (
-      /\b(penne|fusilli|linguine|lasagna|udon|couscous|bread|buns|tortilla|pita|flatbread|crumbs|soy sauce|teriyaki)\b/i.test(
+      /\b(penne|fusilli|linguine|lasagne|lasagna|udon|cous\s*cous|couscous|bread|buns|rolls|tortilla|pita|flatbread|paratha|crumbs|soy sauce|teriyaki)\b/i.test(
         item.name
       )
     ) {
@@ -1072,7 +1074,7 @@ export function createApp(options?: { db?: PikaCartDb }): {
     '/api/catalog',
     asyncHandler(async (_req, res) => {
       const db = await getDb();
-      const items = getEffectiveCatalog(baseCatalog, db);
+      const items = await getEffectiveCatalog(baseCatalog, db);
       res.json({
         items,
         syncedAt: await db.getSetting('last_catalog_sync'),
@@ -1093,7 +1095,7 @@ export function createApp(options?: { db?: PikaCartDb }): {
       }
 
       const db = await getDb();
-      const effectiveCatalog = getEffectiveCatalog(baseCatalog, db);
+      const effectiveCatalog = await getEffectiveCatalog(baseCatalog, db);
     const effectiveCatalogMap = new Map<number, CatalogItem>(
       effectiveCatalog.map((item) => [item.id, item])
     );
@@ -1518,7 +1520,7 @@ export function createApp(options?: { db?: PikaCartDb }): {
         : config.mealTypes[0] || 'dinner';
 
     const db = await getDb();
-    const effectiveCatalog = getEffectiveCatalog(baseCatalog, db);
+    const effectiveCatalog = await getEffectiveCatalog(baseCatalog, db);
     const effectiveCatalogMap = new Map<number, CatalogItem>(
       effectiveCatalog.map((item) => [item.id, item])
     );
@@ -1719,7 +1721,7 @@ export function createApp(options?: { db?: PikaCartDb }): {
     }
 
     const db = await getDb();
-    const effectiveCatalog = getEffectiveCatalog(baseCatalog, db);
+    const effectiveCatalog = await getEffectiveCatalog(baseCatalog, db);
     const effectiveCatalogMap = new Map<number, CatalogItem>(
       effectiveCatalog.map((item) => [item.id, item])
     );
@@ -1779,6 +1781,12 @@ export function createApp(options?: { db?: PikaCartDb }): {
       ? providedRef
       : `pk_${crypto.randomBytes(6).toString('hex')}`;
 
+    const db = await getDb();
+    const effectiveCatalog = await getEffectiveCatalog(baseCatalog, db);
+    const effectiveCatalogMap = new Map<number, CatalogItem>(
+      effectiveCatalog.map((item) => [item.id, item])
+    );
+
     const linePairs: string[] = [];
     if (Array.isArray(body.lineItems)) {
       for (const li of body.lineItems) {
@@ -1788,7 +1796,8 @@ export function createApp(options?: { db?: PikaCartDb }): {
           20,
           Math.max(1, Math.trunc(Number((li as { qty?: unknown }).qty) || 1))
         );
-        if (Number.isSafeInteger(id) && validCatalogIds.has(id)) {
+        const item = effectiveCatalogMap.get(id);
+        if (Number.isSafeInteger(id) && item && item.in_stock !== false) {
           linePairs.push(`${id}:${qty}`);
         }
       }
@@ -1805,7 +1814,6 @@ export function createApp(options?: { db?: PikaCartDb }): {
         ? `https://zucchini.co.ke/cart/${linePairs.join(',')}?${params.toString()}`
         : '';
 
-    const db = await getDb();
     try {
       await db.recordReferralClick({
         id: crypto.randomUUID(),

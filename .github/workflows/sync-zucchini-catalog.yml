@@ -1,0 +1,75 @@
+name: Daily Zucchini Catalog Sync
+
+on:
+  schedule:
+    # 03:00 UTC (06:00 AM EAT) daily live check & catalog refresh
+    - cron: '0 3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync-catalog:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Sync live Zucchini Nairobi catalog
+        run: node scripts/sync-zucchini-catalog.mjs
+
+      - name: Check for catalog changes
+        id: diff
+        run: |
+          if git diff --quiet src/data/catalog.json; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Run test suite on updated catalog
+        if: steps.diff.outputs.changed == 'true'
+        run: npm test
+
+      - name: Commit and push updated catalog.json
+        if: steps.diff.outputs.changed == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/data/catalog.json
+          git commit -m "chore(catalog): sync live Zucchini Nairobi catalog"
+          git pull --rebase origin main
+          git push
+
+      - name: Build production bundle
+        if: steps.diff.outputs.changed == 'true'
+        run: npm run build
+        env:
+          VITE_POSTHOG_KEY: ${{ secrets.VITE_POSTHOG_KEY }}
+          VITE_POSTHOG_HOST: ${{ secrets.VITE_POSTHOG_HOST || 'https://app.posthog.com' }}
+
+      - name: Deploy updated catalog to Netlify
+        if: steps.diff.outputs.changed == 'true'
+        run: |
+          if [ -z "$NETLIFY_AUTH_TOKEN" ] || [ -z "$NETLIFY_SITE_ID" ]; then
+            echo "Skipping Netlify deploy: NETLIFY_AUTH_TOKEN or NETLIFY_SITE_ID is not set."
+            exit 0
+          fi
+          npx --yes netlify-cli@latest deploy --prod --dir=dist --functions=netlify/functions
+        env:
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+          NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}

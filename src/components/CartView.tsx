@@ -282,6 +282,11 @@ export function CartView({
                                 Added extra
                               </span>
                             )}
+                            {item.in_stock === false && (
+                              <span className="inline-flex items-center rounded-md bg-[var(--accent-ember-tint)] px-1.5 py-0.5 text-xs font-medium text-[var(--accent-ember)]">
+                                Out of stock on Zucchini
+                              </span>
+                            )}
                           </div>
                         </div>
                       </div>
@@ -471,10 +476,13 @@ export function CartView({
               ) : (
                 browseResults.map((catItem) => {
                   const alreadyInCart = cartIdSet.has(catItem.id);
+                  const outOfStock = catItem.in_stock === false;
                   return (
                     <div
                       key={catItem.id}
-                      className="p-3 flex items-center justify-between gap-3"
+                      className={`p-3 flex items-center justify-between gap-3 ${
+                        outOfStock ? 'opacity-60' : ''
+                      }`}
                     >
                       <div className="flex items-center gap-3 min-w-0 flex-1">
                         <ProductThumb src={catItem.img} alt={catItem.name} />
@@ -484,6 +492,11 @@ export function CartView({
                           </div>
                           <div className="text-xs text-[var(--text-muted)] tabular-nums">
                             {catItem.unit} · {formatKes(catItem.price)}
+                            {outOfStock && (
+                              <span className="ml-1.5 text-[var(--accent-ember)] font-medium">
+                                · Out of stock
+                              </span>
+                            )}
                           </div>
                         </div>
                       </div>
@@ -491,19 +504,21 @@ export function CartView({
                       {swapTarget ? (
                         <button
                           type="button"
+                          disabled={outOfStock}
                           onClick={() => {
                             onSwapCartItem(swapTarget.id, catItem);
                             closeCatalogModal();
                           }}
-                          className="h-11 sm:h-9 px-3.5 rounded-xl bg-[var(--accent-basil-solid)] hover:bg-[var(--accent-basil-solid-hover)] text-white text-xs font-semibold whitespace-nowrap shrink-0 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-basil)]"
+                          className="h-11 sm:h-9 px-3.5 rounded-xl bg-[var(--accent-basil-solid)] hover:bg-[var(--accent-basil-solid-hover)] disabled:opacity-45 disabled:cursor-not-allowed text-white text-xs font-semibold whitespace-nowrap shrink-0 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-basil)]"
                         >
                           Use this
                         </button>
                       ) : (
                         <button
                           type="button"
+                          disabled={outOfStock}
                           onClick={() => onAddExtraItem(catItem)}
-                          className={`h-11 sm:h-9 px-3.5 rounded-xl text-xs font-semibold whitespace-nowrap shrink-0 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-basil)] ${
+                          className={`h-11 sm:h-9 px-3.5 rounded-xl text-xs font-semibold whitespace-nowrap shrink-0 transition-colors duration-150 disabled:opacity-45 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-basil)] ${
                             alreadyInCart
                               ? 'border border-[var(--accent-basil-border)] bg-[var(--accent-basil-tint)] text-[var(--accent-basil)]'
                               : 'bg-[var(--accent-basil-solid)] hover:bg-[var(--accent-basil-solid-hover)] text-white'
