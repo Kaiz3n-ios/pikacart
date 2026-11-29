@@ -31,11 +31,14 @@ import {
   syncCatalogFromZucchini,
 } from './server/retailerSync.ts';
 import {
+  buildSharedSavingsSummary,
   classifyRecipeMealTypes,
   COMPATIBLE_SECONDARY_GOALS,
   estimateConsolidatedBasketKes,
   estimateRecipeRawCostKes,
   getBudgetTargetKes,
+  getShortIngredientLabel,
+  sanitizeSavingsSummary,
 } from './src/utils/plannerShared.ts';
 import type {
   ApplianceId,
@@ -413,34 +416,11 @@ function isIngredientCompatibleWithDietary(
   return true;
 }
 
-function buildSavingsSummaryFromMeals(meals: Meal[]): string {
-  const usageCounts = new Map<number, number>();
-  for (const meal of meals) {
-    const seen = new Set<number>();
-    for (const ing of meal.ingredients) {
-      if (!seen.has(ing.catalog_id) && validCatalogIds.has(ing.catalog_id)) {
-        seen.add(ing.catalog_id);
-        usageCounts.set(
-          ing.catalog_id,
-          (usageCounts.get(ing.catalog_id) || 0) + 1
-        );
-      }
-    }
-  }
-
-  const sharedNames = Array.from(usageCounts.entries())
-    .filter(([, count]) => count >= 2)
-    .sort((a, b) => b[1] - a[1])
-    .slice(0, 3)
-    .map(([id]) =>
-      baseCatalogMap.get(id)?.name.split(' - ')[0].split('(')[0].trim()
-    )
-    .filter((n): n is string => Boolean(n));
-
-  if (sharedNames.length >= 2) {
-    return `Shared-ingredient plan: your menu reuses ${sharedNames.join(', ')} across multiple meals to cut cost and waste.`;
-  }
-  return `Your ${meals.length}-meal menu reuses core Zucchini pantry staples and fresh produce across the week.`;
+function buildSavingsSummaryFromMeals(
+  meals: Meal[],
+  catalogMap: Map<number, CatalogItem> = baseCatalogMap
+): string {
+  return buildSharedSavingsSummary(meals, catalogMap);
 }
 
 function adaptVaultRecipeToAppliances(
@@ -853,7 +833,7 @@ function buildHybridSystemPrompt(): string {
     '3. APPLIANCE LOCK: Only use cooking methods compatible with the user-selected appliances.',
     '4. DIETARY LOCK: Strictly obey all selected dietary filters (Vegetarian excludes meat, chicken, tuna, sausages, and Knorrox stock cubes; Dairy-Free excludes dairy, butter, cheese, yoghurt, cream; Gluten-Free excludes pasta, udon, couscous, bread, pita, wraps, breadcrumbs, regular soy sauce).',
     '5. Reuse catalog_ids from surviving meals or across generated dishes to cut waste and cost.',
-    '6. Keep JSON concise: 3-4 short steps (under 20 words each) and a single-sentence savings_summary (under 25 words).',
+    '6. Keep JSON concise: 3-4 short steps (under 20 words each) and a single-sentence savings_summary (under 25 words) using plain ingredient names only (never numeric IDs).',
   ].join('\n');
 }
 
@@ -1045,7 +1025,6 @@ export function createApp(options?: { db?: PikaCartDb }): {
       res.json({
         status: dbOk ? 'ok' : 'degraded',
         db: dbOk ? 'ok' : 'error',
-        dbEngine,
         recipes: recipes.length,
         catalog: baseCatalog.length,
       });
@@ -1150,13 +1129,31 @@ export function createApp(options?: { db?: PikaCartDb }): {
           effectiveCatalogMap,
           ownedPantrySet
         ),
-        ingredient_ids: Array.from(
-          new Set(r.ingredients.map((i) => i.catalog_id))
+        ingredients: Array.from(
+          new Set(
+            r.ingredients
+              .map((i) =>
+                getShortIngredientLabel(
+                  effectiveCatalogMap.get(i.catalog_id)?.name || ''
+                )
+              )
+              .filter(Boolean)
+          )
         ),
       }));
 
+      const ownedPantryNames = Array.from(
+        new Set(
+          config.pantryInventory
+            .map((id) =>
+              getShortIngredientLabel(effectiveCatalogMap.get(id)?.name || '')
+            )
+            .filter(Boolean)
+        )
+      );
+
       const selectorSystem =
-        'You are PikaCart, an expert Kenyan meal-plan optimizer. Select unique recipe_ids strictly from the provided eligible recipe index to cover the requested meal slots (breakfast/lunch/dinner/snacks), maximize goal fit, stay within the weekly budget cap (prioritizing low est_plate_kes and solo_basket_kes when Budget Saver or a tight budget is set), and share ingredient_ids across meals to cut grocery waste. Keep savings_summary to 1 concise sentence under 25 words and return only valid JSON.';
+        'You are PikaCart, an expert Kenyan meal-plan optimizer. Select unique recipe_ids strictly from the provided eligible recipe index to cover the requested meal slots (breakfast/lunch/dinner/snacks), maximize goal fit, stay within the weekly budget cap (prioritizing low est_plate_kes and solo_basket_kes when Budget Saver or a tight budget is set), and share ingredients across meals to cut grocery waste. In savings_summary, write 1 concise sentence under 25 words naming real food ingredients in plain English — NEVER output numeric catalog IDs. Return only valid JSON.';
 
       const selectorPrompt = [
         `Select exactly ${slots.length} unique recipe_ids for ${config.householdSize} across ${config.days} days.`,
@@ -1166,12 +1163,12 @@ export function createApp(options?: { db?: PikaCartDb }): {
           ? `Secondary Goal: ${GOAL_LABELS[config.secondaryGoal]}`
           : '',
         `Target Weekly Budget Cap: KES ${budgetTargetKes}`,
-        config.pantryInventory.length > 0
-          ? `Owned Pantry Catalog IDs (prefer recipes reusing these): ${config.pantryInventory.join(', ')}`
+        ownedPantryNames.length > 0
+          ? `Owned Pantry Items (prefer recipes reusing these): ${ownedPantryNames.join(', ')}`
           : '',
         `Eligible Recipes Index (${compactIndex.length} recipes):`,
         JSON.stringify(compactIndex),
-        `Return JSON with "recipe_ids" (length ${slots.length}, all unique IDs from the index above) and a concise 1-sentence "savings_summary" naming key shared ingredients.`,
+        `Return JSON with "recipe_ids" (length ${slots.length}, all unique IDs from the index above) and a concise 1-sentence "savings_summary" naming shared ingredients by food name only.`,
       ]
         .filter(Boolean)
         .join('\n');
@@ -1229,11 +1226,11 @@ export function createApp(options?: { db?: PikaCartDb }): {
             }
           }
 
-          const summary =
-            typeof aiRes.data.savings_summary === 'string' &&
-            aiRes.data.savings_summary.trim()
-              ? aiRes.data.savings_summary.trim()
-              : buildSavingsSummaryFromMeals(meals);
+          const summary = sanitizeSavingsSummary(
+            aiRes.data.savings_summary,
+            meals,
+            effectiveCatalogMap
+          );
 
           await db.recordAnalyticsEvent({
             id: crypto.randomUUID(),
@@ -1250,9 +1247,6 @@ export function createApp(options?: { db?: PikaCartDb }): {
           const responsePayload: GeneratedMenuResponse = {
             savings_summary: summary,
             meals,
-            model_used: aiRes.modelUsed,
-            usedFallback: false,
-            hasDynamicFallback: false,
             estimatedBasketKes,
             budgetTargetKes,
             overBudgetKes: Math.max(0, estimatedBasketKes - budgetTargetKes),
@@ -1302,11 +1296,8 @@ export function createApp(options?: { db?: PikaCartDb }): {
       });
 
       const responsePayload: GeneratedMenuResponse = {
-        savings_summary: buildSavingsSummaryFromMeals(meals),
+        savings_summary: buildSavingsSummaryFromMeals(meals, effectiveCatalogMap),
         meals,
-        model_used: 'vault-local-optimizer',
-        usedFallback: true,
-        hasDynamicFallback: false,
         estimatedBasketKes,
         budgetTargetKes,
         overBudgetKes: Math.max(0, estimatedBasketKes - budgetTargetKes),
@@ -1368,7 +1359,6 @@ export function createApp(options?: { db?: PikaCartDb }): {
 
     const dynamicMeals: Meal[] = [];
     let modelUsed = 'vault-hybrid-local';
-    let usedFallback = false;
 
     const hybridAiRes = await generateWithFallback<{
       savings_summary?: unknown;
@@ -1395,7 +1385,6 @@ export function createApp(options?: { db?: PikaCartDb }): {
     }
 
     if (dynamicMeals.length < neededCount) {
-      usedFallback = true;
       const dietaryCompatibleVault = recipes.filter(
         (r) =>
           !eligibleMap.has(r.id) &&
@@ -1443,10 +1432,11 @@ export function createApp(options?: { db?: PikaCartDb }): {
       effectiveCatalogMap,
       ownedPantrySet
     );
-    const aiSummary =
-      hybridAiRes && typeof hybridAiRes.data?.savings_summary === 'string'
-        ? hybridAiRes.data.savings_summary.trim()
-        : '';
+    const aiSummary = sanitizeSavingsSummary(
+      hybridAiRes?.data?.savings_summary,
+      allMeals,
+      effectiveCatalogMap
+    );
 
     await db.recordAnalyticsEvent({
       id: crypto.randomUUID(),
@@ -1461,11 +1451,8 @@ export function createApp(options?: { db?: PikaCartDb }): {
     });
 
     const responsePayload: GeneratedMenuResponse = {
-      savings_summary: aiSummary || buildSavingsSummaryFromMeals(allMeals),
+      savings_summary: aiSummary,
       meals: allMeals,
-      model_used: modelUsed,
-      usedFallback,
-      hasDynamicFallback: dynamicMeals.length > 0,
       estimatedBasketKes,
       budgetTargetKes,
       overBudgetKes: Math.max(0, estimatedBasketKes - budgetTargetKes),
@@ -1579,8 +1566,6 @@ export function createApp(options?: { db?: PikaCartDb }): {
       if (bestMeal) {
         res.json({
           meal: bestMeal,
-          model_used: 'vault-swap-optimizer',
-          usedFallback: false,
         });
         return;
       }
@@ -1631,8 +1616,6 @@ export function createApp(options?: { db?: PikaCartDb }): {
       if (sanitized) {
         res.json({
           meal: sanitized,
-          model_used: aiSwap.modelUsed,
-          usedFallback: false,
         });
         return;
       }
@@ -1652,8 +1635,6 @@ export function createApp(options?: { db?: PikaCartDb }): {
         dayToReplace,
         targetMealType
       ),
-      model_used: 'vault-local-optimizer',
-      usedFallback: true,
     });
   })
   );
@@ -1745,7 +1726,10 @@ export function createApp(options?: { db?: PikaCartDb }): {
       afterCostKes: result.afterCostKes,
       budgetTargetKes: result.budgetTargetKes,
       swappedCount: result.swappedCount,
-      savings_summary: buildSavingsSummaryFromMeals(result.optimizedMeals),
+      savings_summary: buildSavingsSummaryFromMeals(
+        result.optimizedMeals,
+        effectiveCatalogMap
+      ),
     });
   })
   );

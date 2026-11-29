@@ -104,9 +104,6 @@ export interface Meal {
 export interface GeneratedMenuResponse {
   savings_summary: string;
   meals: Meal[];
-  model_used?: string;
-  usedFallback?: boolean;
-  hasDynamicFallback?: boolean;
   estimatedBasketKes?: number;
   budgetTargetKes?: number;
   overBudgetKes?: number;
@@ -114,8 +111,6 @@ export interface GeneratedMenuResponse {
 
 export interface SwapMealResponse {
   meal: Meal;
-  model_used?: string;
-  usedFallback?: boolean;
 }
 
 export interface CartItem extends CatalogItem {

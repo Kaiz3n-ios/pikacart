@@ -30,7 +30,6 @@ import {
   DIETARY_LABELS,
   formatKes,
   GOAL_LABELS,
-  RECIPES,
 } from '../utils/catalogHelper';
 import {
   BUDGET_TIERS,
@@ -120,9 +119,9 @@ const APPLIANCE_OPTIONS: ApplianceId[] = [
 ];
 
 const LOADING_MESSAGES = [
-  'Checking Zucchini shelves...',
-  `Scanning ${RECIPES.length}-recipe vault...`,
-  'Preparing your basket...',
+  'Matching meals to your preferences...',
+  'Balancing ingredients and budget...',
+  'Preparing your weekly menu...',
 ];
 
 export function ConfiguratorView({

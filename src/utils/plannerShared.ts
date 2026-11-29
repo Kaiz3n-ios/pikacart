@@ -290,3 +290,69 @@ export function estimateConsolidatedBasketKes(
   }
   return Math.round(total);
 }
+
+export function getShortIngredientLabel(name: string): string {
+  return String(name || '')
+    .split(' - ')[0]
+    .split('(')[0]
+    .replace(/\s+\d+(?:\.\d+)?\s*(?:kg|g|ml|l|pcs|pieces|pack)\b/gi, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+export function buildSharedSavingsSummary(
+  meals: Pick<Meal, 'ingredients'>[],
+  catalogLookup: Map<number, CatalogItem>
+): string {
+  const usageCounts = new Map<number, number>();
+  for (const meal of meals) {
+    const seen = new Set<number>();
+    for (const ing of meal.ingredients || []) {
+      const id = Number(ing.catalog_id);
+      if (catalogLookup.has(id) && !seen.has(id)) {
+        seen.add(id);
+        usageCounts.set(id, (usageCounts.get(id) || 0) + 1);
+      }
+    }
+  }
+
+  const sharedNames = Array.from(usageCounts.entries())
+    .filter(([, count]) => count >= 2)
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 3)
+    .map(([id]) => getShortIngredientLabel(catalogLookup.get(id)?.name || ''))
+    .filter(Boolean);
+
+  if (sharedNames.length >= 2) {
+    return `Shared-ingredient plan: your menu reuses ${sharedNames.join(', ')} across multiple meals to cut cost and waste.`;
+  }
+  return `Your ${meals.length}-meal menu reuses core Zucchini pantry staples and fresh produce across the week.`;
+}
+
+export function sanitizeSavingsSummary(
+  rawSummary: unknown,
+  meals: Pick<Meal, 'ingredients'>[],
+  catalogLookup: Map<number, CatalogItem>
+): string {
+  const trimmed = typeof rawSummary === 'string' ? rawSummary.trim() : '';
+  if (!trimmed) {
+    return buildSharedSavingsSummary(meals, catalogLookup);
+  }
+
+  const resolved = trimmed.replace(
+    /(\s*)(?:ingredients?|items?|skus?|catalog(?:\s*ids?)?|#)?\s*\b(\d{7,18})\b/gi,
+    (fullMatch, leadingSpace: string, rawDigits: string) => {
+      const item = catalogLookup.get(Number(rawDigits));
+      if (!item) return fullMatch;
+      const label = getShortIngredientLabel(item.name);
+      if (!label) return fullMatch;
+      return `${leadingSpace || ''}${label}`;
+    }
+  ).replace(/\s{2,}/g, ' ').trim();
+
+  if (!resolved || /\b\d{7,18}\b/.test(resolved)) {
+    return buildSharedSavingsSummary(meals, catalogLookup);
+  }
+  return resolved;
+}
+

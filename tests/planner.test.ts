@@ -1,18 +1,20 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
 import {
   buildCartFromMenu,
   buildShopifyCartUrl,
   CATALOG,
   CATALOG_MAP,
   computeMealCostPerServing,
-  RECIPES,
   scaleIngredientDisplay,
 } from '../src/utils/catalogHelper.ts';
 import {
   classifyRecipeMealTypes,
   estimateConsolidatedBasketKes,
   PANTRY_PRESET_ITEMS,
+  sanitizeSavingsSummary,
 } from '../src/utils/plannerShared.ts';
 import {
   buildMenuSlots,
@@ -20,7 +22,12 @@ import {
   pickMealsForSlots,
   vaultRecipeToMeal,
 } from '../server/menuEngine.ts';
-import type { UserConfig } from '../src/types.ts';
+import { calculateRecipeMacros } from '../server/usdaNutrition.mjs';
+import type { UserConfig, VaultRecipe } from '../src/types.ts';
+
+const RECIPES: VaultRecipe[] = JSON.parse(
+  fs.readFileSync(path.resolve(process.cwd(), 'src/data/recipes.json'), 'utf8')
+) as VaultRecipe[];
 
 test('recipe vault and catalog integrity', () => {
   assert.ok(RECIPES.length >= 145, `Expected ~150 recipes, got ${RECIPES.length}`);
@@ -187,6 +194,53 @@ test('budget_saver for 1 Person picks affordable per-plate meals and fits tight 
     assert.ok(
       perPlate > 0 && perPlate <= 400,
       `Expected budget meal ${m.title} per-plate <= KES 400, got KES ${perPlate}`
+    );
+  }
+});
+
+test('sanitizeSavingsSummary replaces raw catalog IDs with readable ingredient names', () => {
+  const sampleMeals = RECIPES.slice(0, 3).map((r, idx) =>
+    vaultRecipeToMeal(r, idx + 1, 'dinner')
+  );
+  const raw =
+    'By selecting recipes that share pantry staples like ingredient 7419222818877 and 7419219640381, you minimize grocery waste and stay well within your KES 10000 budget.';
+  const cleaned = sanitizeSavingsSummary(raw, sampleMeals, CATALOG_MAP);
+
+  assert.equal(cleaned.includes('7419222818877'), false);
+  assert.equal(cleaned.includes('7419219640381'), false);
+  assert.ok(cleaned.includes('Red Onions'), `Expected Red Onions in: ${cleaned}`);
+  assert.ok(cleaned.includes('Round Tomatoes'), `Expected Round Tomatoes in: ${cleaned}`);
+  assert.ok(cleaned.includes('KES 10000'), `Expected budget figure preserved in: ${cleaned}`);
+});
+
+test('all catalog SKUs have USDA nutrition data and recipe macros match USDA calculations', () => {
+  const usdaRaw = JSON.parse(
+    fs.readFileSync(path.resolve(process.cwd(), 'src/data/usda-nutrition.json'), 'utf8')
+  );
+  const usdaMap = new Map<number, any>(
+    Object.entries(usdaRaw).map(([k, v]) => [Number(k), v])
+  );
+
+  for (const item of CATALOG) {
+    const entry = usdaMap.get(item.id);
+    assert.ok(entry, `Missing USDA nutrition entry for catalog item ${item.id} (${item.name})`);
+    assert.equal(entry.source, 'usda_fdc');
+    assert.ok(Number.isFinite(entry.fdcId) && entry.fdcId > 0);
+    assert.ok(Number.isFinite(entry.kcalPer100g) && entry.kcalPer100g >= 0);
+    assert.ok(Number.isFinite(entry.proteinPer100g) && entry.proteinPer100g >= 0);
+  }
+
+  for (const r of RECIPES) {
+    const expected = calculateRecipeMacros(r, CATALOG_MAP, usdaMap);
+    assert.equal(
+      r.calories,
+      expected.calories,
+      `Recipe ${r.id} calories (${r.calories}) should match USDA calculation (${expected.calories})`
+    );
+    assert.equal(
+      r.protein_g,
+      expected.protein_g,
+      `Recipe ${r.id} protein_g (${r.protein_g}) should match USDA calculation (${expected.protein_g})`
     );
   }
 });

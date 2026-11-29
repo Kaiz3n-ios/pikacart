@@ -1,5 +1,5 @@
-const CACHE_NAME = 'pikacart-static-v1';
-const CORE_ASSETS = ['/', '/manifest.webmanifest', '/icon.svg'];
+const CACHE_NAME = 'pikacart-static-v2';
+const CORE_ASSETS = ['/', '/manifest.webmanifest', '/logo-square.png', '/favicon-32x32.png'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(

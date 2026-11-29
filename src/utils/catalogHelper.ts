@@ -1,5 +1,4 @@
 import catalogData from '../data/catalog.json';
-import recipesData from '../data/recipes.json';
 import type {
   ApplianceId,
   CartItem,
@@ -9,18 +8,16 @@ import type {
   GoalId,
   HouseholdSize,
   Meal,
-  VaultRecipe,
 } from '../types';
+import {
+  buildSharedSavingsSummary,
+  sanitizeSavingsSummary,
+} from './plannerShared';
 
 export const CATALOG: CatalogItem[] = catalogData as CatalogItem[];
-export const RECIPES: VaultRecipe[] = recipesData as VaultRecipe[];
 
 export const CATALOG_MAP: Map<number, CatalogItem> = new Map(
   CATALOG.map((item) => [item.id, item])
-);
-
-export const RECIPE_MAP: Map<string, VaultRecipe> = new Map(
-  RECIPES.map((recipe) => [recipe.id, recipe])
 );
 
 export const CATEGORY_ORDER: CatalogCategory[] = [
@@ -190,29 +187,14 @@ export function computeMealCostPerServing(
 }
 
 export function computeSavingsSummary(meals: Meal[]): string {
-  const usageCounts = new Map<number, number>();
-  for (const meal of meals) {
-    const seen = new Set<number>();
-    for (const ing of meal.ingredients || []) {
-      const id = Number(ing.catalog_id);
-      if (CATALOG_MAP.has(id) && !seen.has(id)) {
-        seen.add(id);
-        usageCounts.set(id, (usageCounts.get(id) || 0) + 1);
-      }
-    }
-  }
+  return buildSharedSavingsSummary(meals, CATALOG_MAP);
+}
 
-  const sharedNames = Array.from(usageCounts.entries())
-    .filter(([, count]) => count >= 2)
-    .sort((a, b) => b[1] - a[1])
-    .slice(0, 3)
-    .map(([id]) => CATALOG_MAP.get(id)?.name.split(' - ')[0].split('(')[0].trim())
-    .filter((n): n is string => Boolean(n));
-
-  if (sharedNames.length >= 2) {
-    return `Shared-ingredient plan: your ${meals.length}-day menu reuses ${sharedNames.join(', ')} across multiple days to cut cost and waste.`;
-  }
-  return `Your ${meals.length}-day menu reuses core Zucchini pantry staples and fresh produce across multiple meals.`;
+export function sanitizeSavingsSummaryDisplay(
+  rawSummary: unknown,
+  meals: Meal[]
+): string {
+  return sanitizeSavingsSummary(rawSummary, meals, CATALOG_MAP);
 }
 
 export function buildCartFromMenu(

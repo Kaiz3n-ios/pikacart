@@ -46,7 +46,6 @@ interface MenuViewProps {
   householdSize: HouseholdSize;
   budgetTargetKes: number;
   savingsSummary: string;
-  usedFallback: boolean;
   cartItems: CartItem[];
   swappingSlot: { day: number; mealType?: MealType } | null;
   isOptimizingBudget: boolean;
@@ -58,7 +57,6 @@ interface MenuViewProps {
   onOptimizeBudget: () => void;
   onReviewCart: () => void;
   onBackToConfig: () => void;
-  onRetryAi?: () => void;
 }
 
 const WEEKDAY_NAMES = [
@@ -337,7 +335,6 @@ export function MenuView({
   householdSize,
   budgetTargetKes,
   savingsSummary,
-  usedFallback,
   cartItems,
   swappingSlot,
   isOptimizingBudget,
@@ -349,7 +346,6 @@ export function MenuView({
   onOptimizeBudget,
   onReviewCart,
   onBackToConfig,
-  onRetryAi,
 }: MenuViewProps) {
   const [selectedDay, setSelectedDay] = useState<number | 'all'>('all');
   const [expandedKeys, setExpandedKeys] = useState<Record<string, boolean>>({});
@@ -521,24 +517,10 @@ export function MenuView({
       )}
 
       {/* Smart Pantry Savings Banner */}
-      <div className="rounded-2xl border border-[var(--accent-basil-border)] bg-[var(--surface)] p-4 space-y-1.5">
+      <div className="rounded-2xl border border-[var(--accent-basil-border)] bg-[var(--surface)] p-4">
         <p className="text-sm font-medium text-[var(--text)] leading-relaxed">
           {savingsSummary}
         </p>
-        {usedFallback && (
-          <div className="flex flex-wrap items-center gap-3 text-xs text-[var(--text-muted)]">
-            <span>Selected locally from your recipe vault</span>
-            {onRetryAi && (
-              <button
-                type="button"
-                onClick={onRetryAi}
-                className="font-semibold text-[var(--accent-basil)] hover:underline py-1 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-basil)]"
-              >
-                Retry AI selection
-              </button>
-            )}
-          </div>
-        )}
       </div>
 
       {/* Horizontal Day Selector */}

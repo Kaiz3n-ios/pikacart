@@ -52,7 +52,7 @@ import {
   computeSavingsSummary,
   GOAL_LABELS,
   isPantryStapleItem,
-  RECIPE_MAP,
+  sanitizeSavingsSummaryDisplay,
 } from './utils/catalogHelper';
 
 type AppView = 'config' | 'menu' | 'cart' | 'checkout';
@@ -119,7 +119,6 @@ interface PersistedState {
   config: UserConfig;
   meals: Meal[];
   savingsSummary: string;
-  usedFallback: boolean;
   cartItems: CartItem[];
   ownedPantryIds: number[];
   manualQtyIds: number[];
@@ -223,55 +222,47 @@ function validateAndHydrateMeals(rawMeals: unknown): Meal[] {
         ? (obj.mealType as MealType)
         : undefined;
 
-    if (obj.is_dynamic_fallback) {
-      const validIngredients = Array.isArray(obj.ingredients)
-        ? obj.ingredients.filter(
-            (ing) =>
-              ing &&
-              Number.isSafeInteger(Number(ing.catalog_id)) &&
-              CATALOG_MAP.has(Number(ing.catalog_id))
-          )
-        : [];
-      if (validIngredients.length === 0 || typeof obj.title !== 'string') continue;
+    const validIngredients = Array.isArray(obj.ingredients)
+      ? obj.ingredients.filter(
+          (ing) =>
+            ing &&
+            Number.isSafeInteger(Number(ing.catalog_id)) &&
+            CATALOG_MAP.has(Number(ing.catalog_id))
+        )
+      : [];
+    if (validIngredients.length === 0 || typeof obj.title !== 'string') continue;
 
-      hydrated.push({
-        day: typeof obj.day === 'number' && obj.day > 0 ? obj.day : hydrated.length + 1,
-        mealType,
-        id: typeof obj.id === 'string' ? obj.id : `dynamic-${hydrated.length + 1}`,
-        title: obj.title,
-        tagline: typeof obj.tagline === 'string' ? obj.tagline : '',
-        prep_mins: Number(obj.prep_mins) || 20,
-        protein_g: Number(obj.protein_g) || 24,
-        calories: Number(obj.calories) || 520,
-        base_servings: Number(obj.base_servings) || 2,
-        appliances: Array.isArray(obj.appliances) ? obj.appliances : ['stove'],
-        photo: '',
-        is_dynamic_fallback: true,
-        ingredients: validIngredients,
-        steps: Array.isArray(obj.steps) ? obj.steps.map(String) : [],
-      });
-      continue;
-    }
+    const appliances = Array.isArray(obj.appliances)
+      ? obj.appliances.filter(
+          (a): a is ApplianceId =>
+            typeof a === 'string' && VALID_APPLIANCES.has(a as ApplianceId)
+        )
+      : [];
+    const isDynamic = Boolean(obj.is_dynamic_fallback);
+    const safePhoto =
+      !isDynamic && typeof obj.photo === 'string' && obj.photo.startsWith('/dishes/')
+        ? obj.photo
+        : '';
 
-    if (typeof obj.id === 'string' && RECIPE_MAP.has(obj.id)) {
-      const vaultRecipe = RECIPE_MAP.get(obj.id)!;
-      hydrated.push({
-        day: typeof obj.day === 'number' && obj.day > 0 ? obj.day : hydrated.length + 1,
-        mealType,
-        id: vaultRecipe.id,
-        title: vaultRecipe.title,
-        tagline: vaultRecipe.tagline,
-        prep_mins: vaultRecipe.prep_mins,
-        protein_g: vaultRecipe.protein_g,
-        calories: vaultRecipe.calories,
-        base_servings: vaultRecipe.base_servings || 2,
-        appliances: vaultRecipe.appliances,
-        photo: vaultRecipe.photo,
-        is_dynamic_fallback: false,
-        ingredients: vaultRecipe.ingredients,
-        steps: vaultRecipe.steps,
-      });
-    }
+    hydrated.push({
+      day: typeof obj.day === 'number' && obj.day > 0 ? obj.day : hydrated.length + 1,
+      mealType,
+      id:
+        typeof obj.id === 'string' && obj.id.trim()
+          ? obj.id
+          : `meal-${hydrated.length + 1}`,
+      title: obj.title,
+      tagline: typeof obj.tagline === 'string' ? obj.tagline : '',
+      prep_mins: Number(obj.prep_mins) || 20,
+      protein_g: Number(obj.protein_g) || 24,
+      calories: Number(obj.calories) || 520,
+      base_servings: Number(obj.base_servings) || 2,
+      appliances: appliances.length > 0 ? appliances : ['stove'],
+      photo: safePhoto,
+      is_dynamic_fallback: isDynamic,
+      ingredients: validIngredients,
+      steps: Array.isArray(obj.steps) ? obj.steps.map(String) : [],
+    });
   }
 
   return hydrated;
@@ -317,8 +308,8 @@ function loadFavorites(): SavedWeeklyFavorite[] {
         config: sanitizeConfig(f.config),
         meals: validMeals,
         savingsSummary:
-          typeof f.savingsSummary === 'string'
-            ? f.savingsSummary
+          typeof f.savingsSummary === 'string' && f.savingsSummary.trim()
+            ? sanitizeSavingsSummaryDisplay(f.savingsSummary, validMeals)
             : computeSavingsSummary(validMeals),
         cartItems: validCart,
         manualQtyIds: Array.isArray(f.manualQtyIds)
@@ -347,7 +338,6 @@ function loadPersistedState(): PersistedState {
         config: DEFAULT_CONFIG,
         meals: [],
         savingsSummary: '',
-        usedFallback: false,
         cartItems: [],
         ownedPantryIds: [],
         manualQtyIds: [],
@@ -376,8 +366,11 @@ function loadPersistedState(): PersistedState {
       config,
       meals,
       savingsSummary:
-        typeof parsed.savingsSummary === 'string' ? parsed.savingsSummary : '',
-      usedFallback: Boolean(parsed.usedFallback),
+        typeof parsed.savingsSummary === 'string' && parsed.savingsSummary.trim()
+          ? sanitizeSavingsSummaryDisplay(parsed.savingsSummary, meals)
+          : meals.length > 0
+            ? computeSavingsSummary(meals)
+            : '',
       cartItems:
         cartItems.length > 0
           ? cartItems
@@ -399,7 +392,6 @@ function loadPersistedState(): PersistedState {
       config: DEFAULT_CONFIG,
       meals: [],
       savingsSummary: '',
-      usedFallback: false,
       cartItems: [],
       ownedPantryIds: [],
       manualQtyIds: [],
@@ -416,9 +408,6 @@ export default function App() {
   const [meals, setMeals] = useState<Meal[]>(initial.meals);
   const [savingsSummary, setSavingsSummary] = useState<string>(
     initial.savingsSummary
-  );
-  const [usedFallback, setUsedFallback] = useState<boolean>(
-    initial.usedFallback
   );
   const [cartItems, setCartItems] = useState<CartItem[]>(initial.cartItems);
   const [ownedPantryIds, setOwnedPantryIds] = useState<number[]>(
@@ -530,7 +519,6 @@ export default function App() {
         config,
         meals,
         savingsSummary,
-        usedFallback,
         cartItems,
         ownedPantryIds,
         manualQtyIds,
@@ -544,7 +532,6 @@ export default function App() {
     config,
     meals,
     savingsSummary,
-    usedFallback,
     cartItems,
     ownedPantryIds,
     manualQtyIds,
@@ -687,8 +674,9 @@ export default function App() {
             savedAt: f.savedAt,
             config: sanitizeConfig(f.config),
             meals: validMeals,
-            savingsSummary:
-              f.savingsSummary || computeSavingsSummary(validMeals),
+            savingsSummary: f.savingsSummary
+              ? sanitizeSavingsSummaryDisplay(f.savingsSummary, validMeals)
+              : computeSavingsSummary(validMeals),
             cartItems: hydrateCartItems(f.cartItems),
             manualQtyIds: Array.isArray(f.manualQtyIds) ? f.manualQtyIds : [],
           });
@@ -766,8 +754,9 @@ export default function App() {
       );
 
       setMeals(data.meals);
-      setSavingsSummary(data.savings_summary);
-      setUsedFallback(Boolean(data.usedFallback));
+      setSavingsSummary(
+        sanitizeSavingsSummaryDisplay(data.savings_summary, data.meals)
+      );
       setCartItems(hydratedCart);
       setManualQtyIds([]);
       captureEvent('menu_generated', {
@@ -782,8 +771,6 @@ export default function App() {
         budget_target_kes: data.budgetTargetKes ?? budgetTargetKes,
         over_budget_kes:
           data.overBudgetKes ?? Math.max(0, estimatedBasketKes - budgetTargetKes),
-        model_used: data.model_used,
-        used_fallback: Boolean(data.usedFallback),
       });
       navigateToView('menu');
     } catch (err) {
@@ -852,9 +839,6 @@ export default function App() {
       setSavingsSummary(computeSavingsSummary(updatedMeals));
       setCartItems(updatedCart);
       setManualQtyIds((prev) => prev.filter((id) => activeIds.has(id)));
-      if (data.usedFallback) {
-        setUsedFallback(true);
-      }
       const replacedMeal = meals.find(
         (m) =>
           m.day === dayToReplace &&
@@ -865,7 +849,6 @@ export default function App() {
         meal_type: mealType || 'dinner',
         old_recipe_id: replacedMeal?.id,
         new_recipe_id: data.meal.id,
-        used_fallback: Boolean(data.usedFallback),
       });
     } catch (err) {
       captureEvent('planner_error', {
@@ -928,7 +911,7 @@ export default function App() {
 
       setMeals(data.meals);
       setSavingsSummary(
-        data.savings_summary || computeSavingsSummary(data.meals)
+        sanitizeSavingsSummaryDisplay(data.savings_summary, data.meals)
       );
       setCartItems(updatedCart);
 
@@ -1290,8 +1273,9 @@ export default function App() {
 
     setConfig(fav.config);
     setMeals(fav.meals);
-    setSavingsSummary(fav.savingsSummary);
-    setUsedFallback(false);
+    setSavingsSummary(
+      sanitizeSavingsSummaryDisplay(fav.savingsSummary, fav.meals)
+    );
     setCartItems(hydratedFavoriteCart);
     setManualQtyIds(fav.manualQtyIds || []);
     setError(null);
@@ -1571,7 +1555,6 @@ export default function App() {
             householdSize={config.householdSize}
             budgetTargetKes={budgetTargetKes}
             savingsSummary={savingsSummary}
-            usedFallback={usedFallback}
             cartItems={cartItems}
             swappingSlot={swappingSlot}
             isOptimizingBudget={isOptimizingBudget}
@@ -1583,7 +1566,6 @@ export default function App() {
             onOptimizeBudget={handleOptimizeBudget}
             onReviewCart={() => handleNavigate('cart')}
             onBackToConfig={() => handleNavigate('config')}
-            onRetryAi={handleGenerateMenu}
           />
         )}
 

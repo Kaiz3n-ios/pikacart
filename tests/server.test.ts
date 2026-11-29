@@ -51,6 +51,7 @@ test('health, public config, and live catalog endpoints', async () => {
   };
   assert.equal(health.status, 'ok');
   assert.equal(health.db, 'ok');
+  assert.equal('dbEngine' in health, false);
   assert.ok(health.recipes >= 145);
   assert.ok(health.catalog >= 140);
 
@@ -104,10 +105,17 @@ test('menu generation, validation, swap, and budget optimization', async () => {
     budgetTargetKes: number;
     estimatedBasketKes: number;
   };
+  assert.equal('model_used' in gen, false);
+  assert.equal('usedFallback' in gen, false);
+  assert.equal('hasDynamicFallback' in gen, false);
   assert.equal(gen.meals.length, 6);
   assert.equal(gen.budgetTargetKes, 4000);
   assert.ok(gen.meals.some((m) => m.mealType === 'breakfast'));
   assert.ok(gen.meals.some((m) => m.mealType === 'dinner'));
+  for (const meal of gen.meals) {
+    assert.equal('source_inspiration' in meal, false);
+    assert.equal('photo_search_query' in meal, false);
+  }
 
   // Swap breakfast on day 1
   const originalDay1Breakfast = gen.meals.find(
@@ -125,6 +133,8 @@ test('menu generation, validation, swap, and budget optimization', async () => {
   });
   assert.equal(swapRes.status, 200);
   const swapData = (await swapRes.json()) as { meal: Meal };
+  assert.equal('model_used' in swapData, false);
+  assert.equal('usedFallback' in swapData, false);
   assert.equal(swapData.meal.mealType, 'breakfast');
   assert.notEqual(swapData.meal.id, originalDay1Breakfast.id);
 
