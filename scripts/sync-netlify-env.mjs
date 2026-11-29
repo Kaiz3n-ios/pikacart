@@ -39,14 +39,11 @@ function readDeclaredEnvKeys() {
   return keys;
 }
 
-function getScopesForKey(key) {
-  if (key === 'AWS_LAMBDA_JS_RUNTIME') {
-    return ['functions'];
-  }
-  if (key.startsWith('VITE_')) {
-    return ['builds', 'functions', 'runtime'];
-  }
-  return ['functions', 'builds', 'runtime'];
+function normalizeSiteIdentifier(raw) {
+  return raw
+    .trim()
+    .replace(/^https?:\/\//i, '')
+    .replace(/\/.*$/, '');
 }
 
 async function netlifyFetch(pathname, token, options = {}) {
@@ -73,9 +70,9 @@ async function netlifyFetch(pathname, token, options = {}) {
 
 async function main() {
   const token = process.env.NETLIFY_AUTH_TOKEN?.trim() || '';
-  const siteId = process.env.NETLIFY_SITE_ID?.trim() || '';
+  const rawSiteId = process.env.NETLIFY_SITE_ID?.trim() || '';
 
-  if (!token || !siteId) {
+  if (!token || !rawSiteId) {
     const msg =
       'Skipping Netlify env sync: NETLIFY_AUTH_TOKEN and NETLIFY_SITE_ID GitHub Secrets are not configured yet.';
     if (process.env.GITHUB_EVENT_NAME === 'workflow_dispatch') {
@@ -86,8 +83,13 @@ async function main() {
     return;
   }
 
-  const site = await netlifyFetch(`/sites/${encodeURIComponent(siteId)}`, token);
+  const lookupSiteId = normalizeSiteIdentifier(rawSiteId);
+  const site = await netlifyFetch(
+    `/sites/${encodeURIComponent(lookupSiteId)}`,
+    token
+  );
   const accountId = site?.account_id;
+  const siteId = site?.id || lookupSiteId;
   if (!accountId) {
     throw new Error('Could not resolve Netlify account_id from site metadata.');
   }
@@ -142,7 +144,6 @@ async function main() {
     }
 
     const isSecret = SECRET_KEYS.has(key);
-    const scopes = getScopesForKey(key);
 
     // Avoid redundant updates for non-secrets if already identical across all contexts
     if (existing && !isSecret) {
@@ -156,31 +157,34 @@ async function main() {
       }
     }
 
-    const payload = {
-      key,
-      scopes,
-      is_secret: isSecret,
-      values: [{ context: 'all', value }],
-    };
-
     try {
       if (existing) {
+        // PATCH setEnvVarValue works across all Netlify plans (Starter, Pro, Enterprise)
         await netlifyFetch(
           `/accounts/${encodeURIComponent(accountId)}/env/${encodeURIComponent(key)}?site_id=${encodeURIComponent(siteId)}`,
           token,
           {
-            method: 'PUT',
-            body: JSON.stringify(payload),
+            method: 'PATCH',
+            body: JSON.stringify({
+              context: 'all',
+              value,
+            }),
           }
         );
         updatedKeys.push(key);
       } else {
+        // Omit scopes and is_secret so creation succeeds on Netlify Starter/Free plans too
         await netlifyFetch(
           `/accounts/${encodeURIComponent(accountId)}/env?site_id=${encodeURIComponent(siteId)}`,
           token,
           {
             method: 'POST',
-            body: JSON.stringify([payload]),
+            body: JSON.stringify([
+              {
+                key,
+                values: [{ context: 'all', value }],
+              },
+            ]),
           }
         );
         createdKeys.push(key);
