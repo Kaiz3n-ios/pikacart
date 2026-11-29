@@ -1,4 +1,4 @@
-name: Sync Netlify Environment Variables
+name: Sync Env & Deploy to Netlify
 
 on:
   push:
@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
 
 jobs:
-  sync-netlify-env:
+  deploy:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -18,9 +18,16 @@ jobs:
         with:
           node-version: '22'
 
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Run tests
+        run: npm test
+
       - name: Sync environment variables to Netlify
         run: node scripts/sync-netlify-env.mjs
         env:
+          NETLIFY_SKIP_BUILD_TRIGGER: 'true'
           NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
           NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -32,3 +39,20 @@ jobs:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
           ZUCCHINI_WEBHOOK_SECRET: ${{ secrets.ZUCCHINI_WEBHOOK_SECRET }}
+
+      - name: Build production bundle
+        run: npm run build
+        env:
+          VITE_POSTHOG_KEY: ${{ secrets.VITE_POSTHOG_KEY }}
+          VITE_POSTHOG_HOST: ${{ secrets.VITE_POSTHOG_HOST || 'https://app.posthog.com' }}
+
+      - name: Deploy to Netlify production
+        run: |
+          if [ -z "$NETLIFY_AUTH_TOKEN" ] || [ -z "$NETLIFY_SITE_ID" ]; then
+            echo "Skipping Netlify deploy: add NETLIFY_AUTH_TOKEN and NETLIFY_SITE_ID in GitHub Repository Secrets."
+            exit 0
+          fi
+          npx --yes netlify-cli@latest deploy --prod --dir=dist --functions=netlify/functions
+        env:
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+          NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}

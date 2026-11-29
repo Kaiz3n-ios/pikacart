@@ -7,10 +7,15 @@ import type { PikaCartDb } from './dbTypes.ts';
 export type { PikaCartDb } from './dbTypes.ts';
 
 export function createDatabase(dbPath?: string): PikaCartDb {
+  const isServerless = Boolean(
+    process.env.AWS_LAMBDA_FUNCTION_NAME || process.env.NETLIFY
+  );
   const targetPath =
     dbPath ||
     process.env.PIKACART_DB_PATH ||
-    path.resolve(process.cwd(), 'data', 'pikacart.db');
+    (isServerless
+      ? path.join('/tmp', 'pikacart.db')
+      : path.resolve(process.cwd(), 'data', 'pikacart.db'));
 
   if (targetPath !== ':memory:') {
     fs.mkdirSync(path.dirname(targetPath), { recursive: true });

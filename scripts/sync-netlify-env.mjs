@@ -15,15 +15,16 @@ const SECRET_KEYS = new Set([
 const DEFAULT_NON_SECRET_VALUES = {
   SUPABASE_URL: 'https://dchlqzklznscivlsssaw.supabase.co',
   VITE_POSTHOG_HOST: 'https://app.posthog.com',
+  AWS_LAMBDA_JS_RUNTIME: 'nodejs22.x',
 };
 
 function readDeclaredEnvKeys() {
   const examplePath = path.resolve(process.cwd(), '.env.example');
+  const keys = ['AWS_LAMBDA_JS_RUNTIME'];
   if (!fs.existsSync(examplePath)) {
-    return [];
+    return keys;
   }
   const content = fs.readFileSync(examplePath, 'utf8');
-  const keys = [];
   for (const line of content.split(/\r?\n/)) {
     const trimmed = line.trim();
     if (!trimmed || trimmed.startsWith('#')) continue;
@@ -99,7 +100,16 @@ async function main() {
   );
 
   const declaredKeys = readDeclaredEnvKeys();
-  const siteUrl = site?.ssl_url || site?.url || '';
+  const siteUrl = (site?.ssl_url || site?.url || '').replace(/\/+$/, '');
+  const resolvedAppUrl =
+    process.env.APP_URL?.trim() && process.env.APP_URL?.trim() !== 'MY_APP_URL'
+      ? process.env.APP_URL.trim().replace(/\/+$/, '')
+      : siteUrl;
+
+  if (resolvedAppUrl && process.env.GITHUB_ENV) {
+    fs.appendFileSync(process.env.GITHUB_ENV, `APP_URL=${resolvedAppUrl}\n`);
+  }
+
   const createdKeys = [];
   const updatedKeys = [];
   const skippedKeys = [];
@@ -114,8 +124,8 @@ async function main() {
     }
 
     if (!value) {
-      if (key === 'APP_URL' && siteUrl) {
-        value = siteUrl;
+      if (key === 'APP_URL' && resolvedAppUrl) {
+        value = resolvedAppUrl;
       } else if (key in DEFAULT_NON_SECRET_VALUES) {
         value = DEFAULT_NON_SECRET_VALUES[key];
       } else if (key === 'AUTH_SECRET' && !existing) {
@@ -181,7 +191,10 @@ async function main() {
     })
   );
 
-  if (createdKeys.length > 0) {
+  if (
+    createdKeys.length > 0 &&
+    process.env.NETLIFY_SKIP_BUILD_TRIGGER !== 'true'
+  ) {
     try {
       await netlifyFetch(
         `/sites/${encodeURIComponent(siteId)}/builds`,
