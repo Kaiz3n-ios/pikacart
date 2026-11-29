@@ -26,7 +26,7 @@ export interface PikaCartDb {
     savingsSummary: string;
     cartJson: string;
     manualQtyIdsJson: string;
-  }) => Promise<void>;
+  }) => Promise<boolean>;
   listUserPlans: (userId: string) => Promise<
     Array<{
       id: string;

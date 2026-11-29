@@ -3,6 +3,11 @@
   publish = "dist"
   functions = "netlify/functions"
 
+[build.environment]
+  NODE_VERSION = "22"
+  SUPABASE_URL = "https://dchlqzklznscivlsssaw.supabase.co"
+  VITE_POSTHOG_HOST = "https://app.posthog.com"
+
 [functions]
   node_bundler = "esbuild"
   external_node_modules = ["node:sqlite", "vite"]
@@ -16,3 +21,12 @@
   from = "/*"
   to = "/index.html"
   status = 200
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+    Cross-Origin-Opener-Policy = "same-origin-allow-popups"
+

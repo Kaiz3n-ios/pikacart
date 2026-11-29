@@ -3,12 +3,23 @@ import type { Request, Response, NextFunction } from 'express';
 import type { PikaCartDb } from './dbTypes.ts';
 
 const EPHEMERAL_SIGNING_SECRET = crypto.randomBytes(32).toString('hex');
+let warnedMissingSecret = false;
 
 function getSigningSecret(): string {
   const configured = process.env.AUTH_SECRET?.trim();
-  return configured && configured.length >= 16
-    ? configured
-    : EPHEMERAL_SIGNING_SECRET;
+  if (configured && configured.length >= 16) {
+    return configured;
+  }
+  if (
+    !warnedMissingSecret &&
+    (process.env.NODE_ENV === 'production' || Boolean(process.env.NETLIFY))
+  ) {
+    warnedMissingSecret = true;
+    console.warn(
+      'AUTH_SECRET is unset or shorter than 16 characters; using an ephemeral signing key that will reset across serverless invocations.'
+    );
+  }
+  return EPHEMERAL_SIGNING_SECRET;
 }
 
 export function hashPassword(password: string): Promise<string> {
@@ -88,11 +99,20 @@ export function verifyAuthToken(token: string): TokenPayload | null {
   try {
     const parsed = JSON.parse(
       Buffer.from(body, 'base64url').toString('utf8')
-    ) as TokenPayload;
-    if (!parsed.sub || !parsed.exp || parsed.exp < Math.floor(Date.now() / 1000)) {
+    ) as Partial<TokenPayload>;
+    if (
+      typeof parsed.sub !== 'string' ||
+      !parsed.sub ||
+      typeof parsed.email !== 'string' ||
+      typeof parsed.name !== 'string' ||
+      (parsed.role !== 'customer' && parsed.role !== 'admin') ||
+      typeof parsed.exp !== 'number' ||
+      !Number.isFinite(parsed.exp) ||
+      parsed.exp < Math.floor(Date.now() / 1000)
+    ) {
       return null;
     }
-    return parsed;
+    return parsed as TokenPayload;
   } catch {
     return null;
   }

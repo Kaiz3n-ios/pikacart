@@ -345,3 +345,140 @@ test('admin authentication, single-claim bootstrap, and overview metrics', async
   assert.ok(overview.confirmedOrders >= 1);
   assert.ok(overview.totalCommissionKes > 0);
 });
+
+test('security hardening: headers, cross-user plan isolation, input bounds, and HTTPS URL checks', async () => {
+  // 1. Security headers and X-Powered-By removal
+  const healthRes = await fetch(`${baseUrl}/api/health`);
+  assert.equal(healthRes.headers.get('x-content-type-options'), 'nosniff');
+  assert.equal(
+    healthRes.headers.get('referrer-policy'),
+    'strict-origin-when-cross-origin'
+  );
+  assert.equal(healthRes.headers.get('x-powered-by'), null);
+
+  // 2. Cross-user saved plan overwrite prevention (IDOR fix)
+  const userARes = await fetch(`${baseUrl}/api/auth/register`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      name: 'User Alpha',
+      email: 'alpha@example.com',
+      password: 'AlphaPassword1!',
+    }),
+  });
+  assert.equal(userARes.status, 201);
+  const userA = (await userARes.json()) as { token: string };
+
+  const userBRes = await fetch(`${baseUrl}/api/auth/register`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      name: 'User Beta',
+      email: 'beta@example.com',
+      password: 'BetaPassword1!',
+    }),
+  });
+  assert.equal(userBRes.status, 201);
+  const userB = (await userBRes.json()) as { token: string };
+
+  const createPlanA = await fetch(`${baseUrl}/api/user/plans`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${userA.token}`,
+    },
+    body: JSON.stringify({
+      id: 'shared_plan_id_99',
+      name: 'Alpha Private Menu',
+      config: { goal: 'kenyan_comfort', days: 3 },
+      meals: [{ id: 'm1', day: 1 }],
+    }),
+  });
+  assert.equal(createPlanA.status, 201);
+
+  const hijackAttempt = await fetch(`${baseUrl}/api/user/plans`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${userB.token}`,
+    },
+    body: JSON.stringify({
+      id: 'shared_plan_id_99',
+      name: 'Beta Overwrite Attempt',
+      config: { goal: 'budget_saver', days: 3 },
+      meals: [{ id: 'm2', day: 1 }],
+    }),
+  });
+  assert.equal(hijackAttempt.status, 403);
+
+  const syncA = (await (
+    await fetch(`${baseUrl}/api/user/sync`, {
+      headers: { Authorization: `Bearer ${userA.token}` },
+    })
+  ).json()) as { savedFavorites: Array<{ id: string; name: string }> };
+  assert.equal(syncA.savedFavorites[0].name, 'Alpha Private Menu');
+
+  // 3. Password upper-bound check
+  const hugePwRes = await fetch(`${baseUrl}/api/auth/register`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      name: 'Long Pass User',
+      email: 'longpw@example.com',
+      password: 'A'.repeat(300),
+    }),
+  });
+  assert.equal(hugePwRes.status, 400);
+
+  // 4. Malformed optimize-budget payload check
+  const badOptRes = await fetch(`${baseUrl}/api/menu/optimize-budget`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      config: {
+        goal: 'kenyan_comfort',
+        householdSize: '2 People',
+        days: 3,
+        appliances: ['stove'],
+      },
+      currentMeals: [null, { day: 1 }],
+    }),
+  });
+  assert.equal(badOptRes.status, 400);
+
+  // 5. PostHog host URL scheme validation
+  const adminLoginRes = await fetch(`${baseUrl}/api/admin/login`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ passcode: 'AdminSecret99' }),
+  });
+  assert.equal(adminLoginRes.status, 200);
+  const { token: adminToken } = (await adminLoginRes.json()) as { token: string };
+
+  const badPhRes = await fetch(`${baseUrl}/api/admin/settings/posthog`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${adminToken}`,
+    },
+    body: JSON.stringify({
+      apiKey: 'phc_test123',
+      apiHost: 'javascript:alert(1)',
+    }),
+  });
+  assert.equal(badPhRes.status, 400);
+
+  const goodPhRes = await fetch(`${baseUrl}/api/admin/settings/posthog`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${adminToken}`,
+    },
+    body: JSON.stringify({
+      apiKey: 'phc_test123',
+      apiHost: 'https://eu.i.posthog.com',
+    }),
+  });
+  assert.equal(goodPhRes.status, 200);
+});
+

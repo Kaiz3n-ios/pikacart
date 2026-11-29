@@ -1,0 +1,207 @@
+import crypto from 'node:crypto';
+import fs from 'node:fs';
+import path from 'node:path';
+
+const NETLIFY_API = 'https://api.netlify.com/api/v1';
+
+const SECRET_KEYS = new Set([
+  'GEMINI_API_KEY',
+  'AUTH_SECRET',
+  'ADMIN_PASSCODE',
+  'SUPABASE_SERVICE_ROLE_KEY',
+  'ZUCCHINI_WEBHOOK_SECRET',
+]);
+
+const DEFAULT_NON_SECRET_VALUES = {
+  SUPABASE_URL: 'https://dchlqzklznscivlsssaw.supabase.co',
+  VITE_POSTHOG_HOST: 'https://app.posthog.com',
+};
+
+function readDeclaredEnvKeys() {
+  const examplePath = path.resolve(process.cwd(), '.env.example');
+  if (!fs.existsSync(examplePath)) {
+    return [];
+  }
+  const content = fs.readFileSync(examplePath, 'utf8');
+  const keys = [];
+  for (const line of content.split(/\r?\n/)) {
+    const trimmed = line.trim();
+    if (!trimmed || trimmed.startsWith('#')) continue;
+    const eqIdx = trimmed.indexOf('=');
+    if (eqIdx > 0) {
+      const key = trimmed.slice(0, eqIdx).trim();
+      if (key && !keys.includes(key)) {
+        keys.push(key);
+      }
+    }
+  }
+  return keys;
+}
+
+function getScopesForKey(key) {
+  if (key.startsWith('VITE_')) {
+    return ['builds', 'functions', 'runtime'];
+  }
+  return ['functions', 'builds', 'runtime'];
+}
+
+async function netlifyFetch(pathname, token, options = {}) {
+  const res = await fetch(`${NETLIFY_API}${pathname}`, {
+    ...options,
+    headers: {
+      Authorization: `Bearer ${token}`,
+      'Content-Type': 'application/json',
+      ...(options.headers || {}),
+    },
+  });
+
+  if (!res.ok) {
+    const errText = await res.text().catch(() => '');
+    throw new Error(
+      `Netlify API ${options.method || 'GET'} ${pathname} failed (${res.status}): ${errText.slice(0, 240)}`
+    );
+  }
+
+  if (res.status === 204) return null;
+  const text = await res.text();
+  return text ? JSON.parse(text) : null;
+}
+
+async function main() {
+  const token = process.env.NETLIFY_AUTH_TOKEN?.trim() || '';
+  const siteId = process.env.NETLIFY_SITE_ID?.trim() || '';
+
+  if (!token || !siteId) {
+    const msg =
+      'Skipping Netlify env sync: NETLIFY_AUTH_TOKEN and NETLIFY_SITE_ID GitHub Secrets are not configured yet.';
+    if (process.env.GITHUB_EVENT_NAME === 'workflow_dispatch') {
+      console.error(msg);
+      process.exit(1);
+    }
+    console.log(msg);
+    return;
+  }
+
+  const site = await netlifyFetch(`/sites/${encodeURIComponent(siteId)}`, token);
+  const accountId = site?.account_id;
+  if (!accountId) {
+    throw new Error('Could not resolve Netlify account_id from site metadata.');
+  }
+
+  const existingVars =
+    (await netlifyFetch(
+      `/accounts/${encodeURIComponent(accountId)}/env?site_id=${encodeURIComponent(siteId)}`,
+      token
+    )) || [];
+
+  const existingByKey = new Map(
+    Array.isArray(existingVars) ? existingVars.map((v) => [v.key, v]) : []
+  );
+
+  const declaredKeys = readDeclaredEnvKeys();
+  const siteUrl = site?.ssl_url || site?.url || '';
+  const createdKeys = [];
+  const updatedKeys = [];
+  const skippedKeys = [];
+
+  for (const key of declaredKeys) {
+    const existing = existingByKey.get(key);
+    let value = process.env[key]?.trim() || '';
+
+    // Never overwrite placeholder values from .env.example
+    if (value === 'MY_GEMINI_API_KEY' || value === 'MY_APP_URL') {
+      value = '';
+    }
+
+    if (!value) {
+      if (key === 'APP_URL' && siteUrl) {
+        value = siteUrl;
+      } else if (key in DEFAULT_NON_SECRET_VALUES) {
+        value = DEFAULT_NON_SECRET_VALUES[key];
+      } else if (key === 'AUTH_SECRET' && !existing) {
+        value = crypto.randomBytes(32).toString('hex');
+      }
+    }
+
+    if (!value) {
+      skippedKeys.push(key);
+      continue;
+    }
+
+    const isSecret = SECRET_KEYS.has(key);
+    const scopes = getScopesForKey(key);
+
+    // Avoid redundant updates for non-secrets if already identical across all contexts
+    if (existing && !isSecret) {
+      const hasSameAllValue = Array.isArray(existing.values)
+        ? existing.values.some(
+            (v) => v.context === 'all' && v.value === value
+          )
+        : false;
+      if (hasSameAllValue) {
+        continue;
+      }
+    }
+
+    const payload = {
+      key,
+      scopes,
+      is_secret: isSecret,
+      values: [{ context: 'all', value }],
+    };
+
+    if (existing) {
+      await netlifyFetch(
+        `/accounts/${encodeURIComponent(accountId)}/env/${encodeURIComponent(key)}?site_id=${encodeURIComponent(siteId)}`,
+        token,
+        {
+          method: 'PUT',
+          body: JSON.stringify(payload),
+        }
+      );
+      updatedKeys.push(key);
+    } else {
+      await netlifyFetch(
+        `/accounts/${encodeURIComponent(accountId)}/env?site_id=${encodeURIComponent(siteId)}`,
+        token,
+        {
+          method: 'POST',
+          body: JSON.stringify([payload]),
+        }
+      );
+      createdKeys.push(key);
+    }
+  }
+
+  console.log(
+    JSON.stringify({
+      created: createdKeys,
+      updated: updatedKeys,
+      skippedUnset: skippedKeys,
+    })
+  );
+
+  if (createdKeys.length > 0) {
+    try {
+      await netlifyFetch(
+        `/sites/${encodeURIComponent(siteId)}/builds`,
+        token,
+        {
+          method: 'POST',
+          body: JSON.stringify({ clear_cache: false }),
+        }
+      );
+      console.log('Triggered Netlify rebuild so newly created env vars take effect.');
+    } catch (err) {
+      console.warn(
+        'Env vars synced, but triggering a Netlify rebuild returned a warning:',
+        err instanceof Error ? err.message : String(err)
+      );
+    }
+  }
+}
+
+main().catch((err) => {
+  console.error(err instanceof Error ? err.message : String(err));
+  process.exit(1);
+});

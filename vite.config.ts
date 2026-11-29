@@ -13,6 +13,31 @@ export default defineConfig(() => {
       // "/src/assets/images/..." (e.g. generate_image output) still resolve
       // in production builds. Do not remove.
       {
+        name: 'resolve-social-meta-urls',
+        transformIndexHtml(html: string): string {
+          const rawUrl = (
+            process.env.URL ||
+            process.env.DEPLOY_PRIME_URL ||
+            process.env.APP_URL ||
+            ''
+          ).trim();
+          const isValidOrigin =
+            /^https?:\/\//i.test(rawUrl) && !rawUrl.includes('MY_APP_URL');
+          if (!isValidOrigin) {
+            return html;
+          }
+          const origin = rawUrl.replace(/\/+$/, '');
+          const absoluteImg = `${origin}/dishes/kenyan-tomato-chicken-stew.jpg`;
+          const injectedHeadTags = `    <link rel="canonical" href="${origin}/" />\n    <meta property="og:url" content="${origin}/" />\n`;
+          return html
+            .replaceAll('/dishes/kenyan-tomato-chicken-stew.jpg', absoluteImg)
+            .replace(
+              '    <!-- Open Graph (WhatsApp, Facebook, LinkedIn, Telegram) -->\n',
+              `    <!-- Open Graph (WhatsApp, Facebook, LinkedIn, Telegram) -->\n${injectedHeadTags}`
+            );
+        },
+      },
+      {
         name: 'copy-unbundled-src-assets',
         apply: 'build',
         closeBundle(error?: Error): void {

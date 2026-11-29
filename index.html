@@ -1,13 +1,49 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-KE">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>PikaCart: Nairobi Meal Planner and Zucchini Grocery Cart</title>
-    <meta name="description" content="Mobile-first Kenyan grocery and meal-planning app synced with Zucchini Food Market in Nairobi." />
-    <meta property="og:title" content="PikaCart: Nairobi Meal Planner and Zucchini Grocery Cart" />
-    <meta property="og:description" content="Mobile-first Kenyan grocery and meal-planning app synced with Zucchini Food Market in Nairobi." />
+    <meta
+      name="description"
+      content="Mobile-first Kenyan grocery and meal-planning app for Nairobi households. Plan weekly meals in KES and build a Zucchini Food Market cart."
+    />
+    <meta name="geo.region" content="KE-110" />
+    <meta name="geo.placename" content="Nairobi, Kenya" />
+
+    <!-- Open Graph (WhatsApp, Facebook, LinkedIn, Telegram) -->
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="PikaCart" />
+    <meta property="og:locale" content="en_KE" />
+    <meta property="og:locale:alternate" content="sw_KE" />
+    <meta property="og:title" content="PikaCart: Nairobi Meal Planner and Zucchini Grocery Cart" />
+    <meta
+      property="og:description"
+      content="Mobile-first Kenyan grocery and meal-planning app for Nairobi households. Plan weekly meals in KES and build a Zucchini Food Market cart."
+    />
+    <meta property="og:image" content="/dishes/kenyan-tomato-chicken-stew.jpg" />
+    <meta property="og:image:secure_url" content="/dishes/kenyan-tomato-chicken-stew.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1264" />
+    <meta property="og:image:height" content="848" />
+    <meta
+      property="og:image:alt"
+      content="Kenyan tomato chicken stew dish from PikaCart weekly meal planner in Nairobi"
+    />
+
+    <!-- Twitter / X Cards -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="PikaCart: Nairobi Meal Planner and Zucchini Grocery Cart" />
+    <meta
+      name="twitter:description"
+      content="Mobile-first Kenyan grocery and meal-planning app for Nairobi households. Plan weekly meals in KES and build a Zucchini Food Market cart."
+    />
+    <meta name="twitter:image" content="/dishes/kenyan-tomato-chicken-stew.jpg" />
+    <meta
+      name="twitter:image:alt"
+      content="Kenyan tomato chicken stew dish from PikaCart weekly meal planner in Nairobi"
+    />
+
     <meta name="theme-color" content="#12100E" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -16,13 +52,36 @@
     <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="icon" type="image/svg+xml" href="/icon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <meta name="twitter:card" content="summary_large_image" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..600;1,9..40,400..600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "PikaCart",
+        "applicationCategory": "LifestyleApplication",
+        "operatingSystem": "All",
+        "inLanguage": "en-KE",
+        "areaServed": {
+          "@type": "City",
+          "name": "Nairobi",
+          "containedInPlace": {
+            "@type": "Country",
+            "name": "Kenya"
+          }
+        },
+        "description": "Mobile-first Kenyan grocery and meal-planning app for Nairobi households. Plan weekly meals in KES and build a Zucchini Food Market cart.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "KES"
+        }
+      }
+    </script>
     <script>
       try {
         if (localStorage.getItem('pikacart_v2_theme') === 'light') {

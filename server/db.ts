@@ -166,27 +166,38 @@ export function createDatabase(dbPath?: string): PikaCartDb {
       cartJson,
       manualQtyIdsJson,
     }) => {
-      db.prepare(
-        `INSERT INTO user_saved_plans (id, user_id, name, config_json, meals_json, savings_summary, cart_json, manual_qty_ids_json, created_at)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
-         ON CONFLICT(id) DO UPDATE SET
-           name = excluded.name,
-           config_json = excluded.config_json,
-           meals_json = excluded.meals_json,
-           savings_summary = excluded.savings_summary,
-           cart_json = excluded.cart_json,
-           manual_qty_ids_json = excluded.manual_qty_ids_json`
-      ).run(
-        id,
-        userId,
-        name,
-        configJson,
-        mealsJson,
-        savingsSummary,
-        cartJson,
-        manualQtyIdsJson,
-        nowIso()
-      );
+      const existing = db
+        .prepare(`SELECT user_id FROM user_saved_plans WHERE id = ?`)
+        .get(id) as { user_id: string } | undefined;
+      if (existing && existing.user_id !== userId) {
+        return false;
+      }
+
+      const res = db
+        .prepare(
+          `INSERT INTO user_saved_plans (id, user_id, name, config_json, meals_json, savings_summary, cart_json, manual_qty_ids_json, created_at)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+           ON CONFLICT(id) DO UPDATE SET
+             name = excluded.name,
+             config_json = excluded.config_json,
+             meals_json = excluded.meals_json,
+             savings_summary = excluded.savings_summary,
+             cart_json = excluded.cart_json,
+             manual_qty_ids_json = excluded.manual_qty_ids_json
+           WHERE user_saved_plans.user_id = excluded.user_id`
+        )
+        .run(
+          id,
+          userId,
+          name,
+          configJson,
+          mealsJson,
+          savingsSummary,
+          cartJson,
+          manualQtyIdsJson,
+          nowIso()
+        );
+      return Number(res.changes) > 0;
     },
     listUserPlans: async (userId) => {
       const rows = db

@@ -3,20 +3,38 @@ import posthog from 'posthog-js';
 const POSTHOG_KEY_STORAGE = 'pikacart_posthog_key';
 const POSTHOG_HOST_STORAGE = 'pikacart_posthog_host';
 
+const DEFAULT_POSTHOG_HOST = 'https://app.posthog.com';
+
+export function sanitizePostHogHost(rawHost: string | undefined | null): string {
+  const candidate = (rawHost || '').trim();
+  if (!candidate) return DEFAULT_POSTHOG_HOST;
+  try {
+    const parsed = new URL(candidate);
+    if (parsed.protocol === 'https:') {
+      return parsed.origin + parsed.pathname.replace(/\/+$/, '');
+    }
+  } catch {
+    // Fallback to default host
+  }
+  return DEFAULT_POSTHOG_HOST;
+}
+
 let isInitialized = false;
 let activeKey = '';
-let activeHost = 'https://app.posthog.com';
+let activeHost = DEFAULT_POSTHOG_HOST;
 
 export async function initPostHog(): Promise<boolean> {
   if (isInitialized) return true;
   try {
     const envKey = (import.meta.env?.VITE_POSTHOG_KEY as string | undefined)?.trim() || '';
-    const envHost =
-      (import.meta.env?.VITE_POSTHOG_HOST as string | undefined)?.trim() ||
-      'https://app.posthog.com';
+    const envHost = sanitizePostHogHost(
+      import.meta.env?.VITE_POSTHOG_HOST as string | undefined
+    );
 
     let apiKey = envKey || localStorage.getItem(POSTHOG_KEY_STORAGE) || '';
-    let apiHost = envKey ? envHost : localStorage.getItem(POSTHOG_HOST_STORAGE) || envHost;
+    let apiHost = envKey
+      ? envHost
+      : sanitizePostHogHost(localStorage.getItem(POSTHOG_HOST_STORAGE) || envHost);
 
     if (!apiKey) {
       try {
@@ -28,7 +46,7 @@ export async function initPostHog(): Promise<boolean> {
           };
           if (data.posthogKey) {
             apiKey = data.posthogKey;
-            apiHost = data.posthogHost || 'https://app.posthog.com';
+            apiHost = sanitizePostHogHost(data.posthogHost);
           }
         }
       } catch {
@@ -63,15 +81,14 @@ export function getPostHogConfig(): {
     const envKey = (import.meta.env?.VITE_POSTHOG_KEY as string | undefined)?.trim() || '';
     const apiKey =
       activeKey || envKey || localStorage.getItem(POSTHOG_KEY_STORAGE) || '';
-    const apiHost =
-      activeHost ||
-      localStorage.getItem(POSTHOG_HOST_STORAGE) ||
-      'https://app.posthog.com';
+    const apiHost = sanitizePostHogHost(
+      activeHost || localStorage.getItem(POSTHOG_HOST_STORAGE)
+    );
     return { apiKey, apiHost, isConfigured: isInitialized || Boolean(apiKey) };
   } catch {
     return {
       apiKey: activeKey,
-      apiHost: activeHost || 'https://app.posthog.com',
+      apiHost: sanitizePostHogHost(activeHost),
       isConfigured: isInitialized || Boolean(activeKey),
     };
   }
@@ -80,7 +97,7 @@ export function getPostHogConfig(): {
 export function savePostHogConfig(apiKey: string, apiHost: string) {
   try {
     const cleanKey = apiKey.trim();
-    const cleanHost = apiHost.trim() || 'https://app.posthog.com';
+    const cleanHost = sanitizePostHogHost(apiHost);
     localStorage.setItem(POSTHOG_KEY_STORAGE, cleanKey);
     localStorage.setItem(POSTHOG_HOST_STORAGE, cleanHost);
     activeKey = cleanKey;

@@ -982,7 +982,18 @@ export function createApp(options?: { db?: PikaCartDb }): {
   };
 
   const app = express();
+  app.disable('x-powered-by');
   app.set('trust proxy', 1);
+  app.use((_req, res, next) => {
+    res.setHeader('X-Content-Type-Options', 'nosniff');
+    res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+    res.setHeader(
+      'Permissions-Policy',
+      'camera=(), microphone=(), geolocation=()'
+    );
+    res.setHeader('Cross-Origin-Opener-Policy', 'same-origin-allow-popups');
+    next();
+  });
   app.use((req, _res, next) => {
     if (req.url.startsWith('/.netlify/functions/api')) {
       req.url = `/api${req.url.slice('/.netlify/functions/api'.length)}` || '/api';
@@ -1001,8 +1012,28 @@ export function createApp(options?: { db?: PikaCartDb }): {
 
   const generateLimiter = createRateLimiter('generate', 20);
   const swapLimiter = createRateLimiter('swap', 40);
-  const authLimiter = createRateLimiter('auth', 30);
+  const authLimiter = createRateLimiter('auth', 25);
+  const referralLimiter = createRateLimiter('referral', 60);
   const hybridSystemInstruction = buildHybridSystemPrompt();
+
+  const normalizeHttpsUrl = (
+    raw: unknown,
+    fallback = 'https://app.posthog.com'
+  ): string | null => {
+    if (raw === undefined || raw === null || raw === '') return fallback;
+    if (typeof raw !== 'string') return null;
+    const trimmed = raw.trim();
+    if (!trimmed) return fallback;
+    try {
+      const parsed = new URL(trimmed);
+      if (parsed.protocol !== 'https:' || parsed.username || parsed.password) {
+        return null;
+      }
+      return `${parsed.origin}${parsed.pathname.replace(/\/+$/, '')}`;
+    } catch {
+      return null;
+    }
+  };
 
   app.get(
     '/api/health',
@@ -1027,10 +1058,12 @@ export function createApp(options?: { db?: PikaCartDb }): {
         (await db.getSetting('posthog_api_key')) ||
         process.env.VITE_POSTHOG_KEY?.trim() ||
         '';
-      const posthogHost =
+      const rawHost =
         (await db.getSetting('posthog_api_host')) ||
         process.env.VITE_POSTHOG_HOST?.trim() ||
         'https://app.posthog.com';
+      const posthogHost =
+        normalizeHttpsUrl(rawHost) || 'https://app.posthog.com';
       res.json({ posthogKey, posthogHost });
     })
   );
@@ -1645,9 +1678,44 @@ export function createApp(options?: { db?: PikaCartDb }): {
       return;
     }
 
-    if (!Array.isArray(currentMeals) || currentMeals.length === 0) {
-      res.status(400).json({ error: 'currentMeals must be a non-empty array.' });
+    if (
+      !Array.isArray(currentMeals) ||
+      currentMeals.length === 0 ||
+      currentMeals.length > 28
+    ) {
+      res
+        .status(400)
+        .json({ error: 'currentMeals must contain between 1 and 28 meals.' });
       return;
+    }
+
+    const sanitizedMeals: Meal[] = [];
+    for (const rawMeal of currentMeals) {
+      if (!rawMeal || typeof rawMeal !== 'object' || Array.isArray(rawMeal)) {
+        res.status(400).json({ error: 'Each meal entry must be an object.' });
+        return;
+      }
+      const m = rawMeal as Partial<Meal>;
+      if (
+        typeof m.id !== 'string' ||
+        typeof m.day !== 'number' ||
+        !Number.isInteger(m.day) ||
+        !Array.isArray(m.ingredients)
+      ) {
+        res
+          .status(400)
+          .json({ error: 'Each meal must include a valid id, day, and ingredients.' });
+        return;
+      }
+      sanitizedMeals.push({
+        ...(m as Meal),
+        base_servings:
+          typeof m.base_servings === 'number' &&
+          Number.isFinite(m.base_servings) &&
+          m.base_servings > 0
+            ? m.base_servings
+            : 2,
+      });
     }
 
     const db = await getDb();
@@ -1663,7 +1731,7 @@ export function createApp(options?: { db?: PikaCartDb }): {
     );
 
     const result = optimizeMenuForBudget(
-      currentMeals as Meal[],
+      sanitizedMeals,
       config,
       eligible,
       effectiveCatalogMap
@@ -1682,6 +1750,7 @@ export function createApp(options?: { db?: PikaCartDb }): {
 
   app.post(
     '/api/referrals/checkout',
+    referralLimiter,
     asyncHandler(async (req, res) => {
     if (!req.body || typeof req.body !== 'object' || Array.isArray(req.body)) {
       res.status(400).json({ error: 'Request body must be a JSON object.' });
@@ -1830,14 +1899,14 @@ export function createApp(options?: { db?: PikaCartDb }): {
       res.status(400).json({ error: 'Please enter your name.' });
       return;
     }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    if (email.length > 160 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       res.status(400).json({ error: 'Please enter a valid email address.' });
       return;
     }
-    if (password.length < 8) {
+    if (password.length < 8 || password.length > 256) {
       res
         .status(400)
-        .json({ error: 'Password must be at least 8 characters long.' });
+        .json({ error: 'Password must be between 8 and 256 characters long.' });
       return;
     }
 
@@ -1876,7 +1945,7 @@ export function createApp(options?: { db?: PikaCartDb }): {
       typeof body.email === 'string' ? body.email.trim().toLowerCase() : '';
     const password = typeof body.password === 'string' ? body.password : '';
 
-    if (!email || !password) {
+    if (!email || !password || email.length > 160 || password.length > 256) {
       res.status(400).json({ error: 'Email and password are required.' });
       return;
     }
@@ -1963,36 +2032,61 @@ export function createApp(options?: { db?: PikaCartDb }): {
       manualQtyIds?: unknown;
     };
 
-    const id =
-      typeof body.id === 'string' && body.id.trim()
-        ? body.id.trim().slice(0, 80)
-        : crypto.randomUUID();
+    const rawId = typeof body.id === 'string' ? body.id.trim() : '';
+    const id = /^[a-zA-Z0-9_-]{1,80}$/.test(rawId)
+      ? rawId
+      : crypto.randomUUID();
     const name =
       typeof body.name === 'string' && body.name.trim()
         ? body.name.trim().slice(0, 120)
         : 'Saved Weekly Plan';
 
-    if (!Array.isArray(body.meals) || body.meals.length === 0) {
-      res.status(400).json({ error: 'Plan must contain at least one meal.' });
+    if (
+      !Array.isArray(body.meals) ||
+      body.meals.length === 0 ||
+      body.meals.length > 28
+    ) {
+      res
+        .status(400)
+        .json({ error: 'Plan must contain between 1 and 28 meals.' });
       return;
     }
 
+    const configObj =
+      body.config && typeof body.config === 'object' && !Array.isArray(body.config)
+        ? body.config
+        : {};
+    const safeCartItems = Array.isArray(body.cartItems)
+      ? body.cartItems.slice(0, 150)
+      : [];
+    const safeManualQtyIds = Array.isArray(body.manualQtyIds)
+      ? body.manualQtyIds
+          .map((v) => Number(v))
+          .filter((v) => Number.isSafeInteger(v))
+          .slice(0, 150)
+      : [];
+
     const db = await getDb();
-    await db.saveUserPlan({
+    const saved = await db.saveUserPlan({
       id,
       userId: authUser.sub,
       name,
-      configJson: JSON.stringify(body.config ?? {}),
+      configJson: JSON.stringify(configObj),
       mealsJson: JSON.stringify(body.meals),
       savingsSummary:
-        typeof body.savingsSummary === 'string' ? body.savingsSummary : '',
-      cartJson: JSON.stringify(
-        Array.isArray(body.cartItems) ? body.cartItems : []
-      ),
-      manualQtyIdsJson: JSON.stringify(
-        Array.isArray(body.manualQtyIds) ? body.manualQtyIds : []
-      ),
+        typeof body.savingsSummary === 'string'
+          ? body.savingsSummary.slice(0, 400)
+          : '',
+      cartJson: JSON.stringify(safeCartItems),
+      manualQtyIdsJson: JSON.stringify(safeManualQtyIds),
     });
+
+    if (!saved) {
+      res.status(403).json({
+        error: 'You do not have permission to modify this saved plan.',
+      });
+      return;
+    }
 
     res.status(201).json({ ok: true, id });
   })
@@ -2026,6 +2120,12 @@ export function createApp(options?: { db?: PikaCartDb }): {
       typeof (req.body as { passcode?: unknown })?.passcode === 'string'
         ? (req.body as { passcode: string }).passcode
         : '';
+    if (passcode.length > 256) {
+      res
+        .status(400)
+        .json({ error: 'Admin password must be 256 characters or fewer.' });
+      return;
+    }
     const db = await getDb();
     const result = await claimFirstRunAdminPasscode(db, passcode);
     if (!result.ok) {
@@ -2050,6 +2150,10 @@ export function createApp(options?: { db?: PikaCartDb }): {
       typeof (req.body as { passcode?: unknown })?.passcode === 'string'
         ? (req.body as { passcode: string }).passcode
         : '';
+    if (!passcode || passcode.length > 256) {
+      res.status(401).json({ error: 'Invalid admin passcode.' });
+      return;
+    }
     const db = await getDb();
     const valid = await verifyAdminPasscode(db, passcode);
     if (!valid) {
@@ -2090,15 +2194,19 @@ export function createApp(options?: { db?: PikaCartDb }): {
     requireAdminAuth,
     asyncHandler(async (req, res) => {
     const body = (req.body || {}) as { apiKey?: unknown; apiHost?: unknown };
-    const apiKey = typeof body.apiKey === 'string' ? body.apiKey.trim() : '';
-    const apiHost =
-      typeof body.apiHost === 'string' && body.apiHost.trim()
-        ? body.apiHost.trim()
-        : 'https://app.posthog.com';
+    const apiKey =
+      typeof body.apiKey === 'string' ? body.apiKey.trim().slice(0, 200) : '';
+    const apiHost = normalizeHttpsUrl(body.apiHost);
+    if (!apiHost) {
+      res.status(400).json({
+        error: 'PostHog API host must be a valid https:// URL.',
+      });
+      return;
+    }
     const db = await getDb();
     await db.setSetting('posthog_api_key', apiKey);
     await db.setSetting('posthog_api_host', apiHost);
-    res.json({ ok: true });
+    res.json({ ok: true, apiHost });
   })
   );
 

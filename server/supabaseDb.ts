@@ -139,23 +139,53 @@ export function createSupabaseDatabase(
       cartJson,
       manualQtyIdsJson,
     }) => {
-      const { error } = await client.from('user_saved_plans').upsert(
-        {
-          id,
-          user_id: userId,
-          name,
-          config_json: safeJsonParse(configJson, {}),
-          meals_json: safeJsonParse(mealsJson, []),
-          savings_summary: savingsSummary,
-          cart_json: safeJsonParse(cartJson, []),
-          manual_qty_ids_json: safeJsonParse(manualQtyIdsJson, []),
-          created_at: nowIso(),
-        },
-        { onConflict: 'id' }
-      );
+      const { data: existing, error: lookupError } = await client
+        .from('user_saved_plans')
+        .select('user_id')
+        .eq('id', id)
+        .maybeSingle();
+      if (lookupError) {
+        throw new Error(`Supabase saveUserPlan lookup failed: ${lookupError.message}`);
+      }
+      if (existing && existing.user_id !== userId) {
+        return false;
+      }
+
+      const payload = {
+        name,
+        config_json: safeJsonParse(configJson, {}),
+        meals_json: safeJsonParse(mealsJson, []),
+        savings_summary: savingsSummary,
+        cart_json: safeJsonParse(cartJson, []),
+        manual_qty_ids_json: safeJsonParse(manualQtyIdsJson, []),
+      };
+
+      if (existing) {
+        const { data: updated, error } = await client
+          .from('user_saved_plans')
+          .update(payload)
+          .eq('id', id)
+          .eq('user_id', userId)
+          .select('id');
+        if (error) {
+          throw new Error(`Supabase saveUserPlan failed: ${error.message}`);
+        }
+        return Array.isArray(updated) && updated.length > 0;
+      }
+
+      const { error } = await client.from('user_saved_plans').insert({
+        id,
+        user_id: userId,
+        ...payload,
+        created_at: nowIso(),
+      });
       if (error) {
+        if (error.code === '23505') {
+          return false;
+        }
         throw new Error(`Supabase saveUserPlan failed: ${error.message}`);
       }
+      return true;
     },
     listUserPlans: async (userId) => {
       const { data, error } = await client

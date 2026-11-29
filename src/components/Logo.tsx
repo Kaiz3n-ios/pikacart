@@ -1,21 +1,21 @@
-import { ShoppingBasket } from 'lucide-react';
-
 interface LogoProps {
   className?: string;
 }
 
 export function PikaCartLogo({ className = '' }: LogoProps) {
   return (
-    <div className={`inline-flex items-center gap-2 shrink-0 ${className}`}>
-      <span
-        aria-hidden="true"
-        className="flex h-9 w-9 items-center justify-center rounded-xl bg-[var(--accent-basil-solid)] text-white shrink-0"
-      >
-        <ShoppingBasket className="h-5 w-5" strokeWidth={2.1} />
-      </span>
-      <span className="font-display text-xl font-semibold tracking-tight text-[var(--text)] whitespace-nowrap">
-        Pika<span className="text-[var(--accent-basil)]">Cart</span>
-      </span>
-    </div>
+    <span
+      className={`inline-flex items-center shrink-0 rounded-xl bg-white px-2 py-0.5 border border-[var(--border)] ${className}`}
+    >
+      <img
+        src="/assets/aistudio/file_000000005be48211ba488e4fe2591959_fbac7af7.png"
+        alt="PikaCart — Plan. Cook. Shop. Delivered."
+        width={72}
+        height={48}
+        decoding="async"
+        className="h-10 sm:h-11 w-auto object-contain select-none"
+      />
+    </span>
   );
 }
+
