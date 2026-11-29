@@ -40,6 +40,9 @@ function readDeclaredEnvKeys() {
 }
 
 function getScopesForKey(key) {
+  if (key === 'AWS_LAMBDA_JS_RUNTIME') {
+    return ['functions'];
+  }
   if (key.startsWith('VITE_')) {
     return ['builds', 'functions', 'runtime'];
   }
@@ -160,26 +163,37 @@ async function main() {
       values: [{ context: 'all', value }],
     };
 
-    if (existing) {
-      await netlifyFetch(
-        `/accounts/${encodeURIComponent(accountId)}/env/${encodeURIComponent(key)}?site_id=${encodeURIComponent(siteId)}`,
-        token,
-        {
-          method: 'PUT',
-          body: JSON.stringify(payload),
-        }
-      );
-      updatedKeys.push(key);
-    } else {
-      await netlifyFetch(
-        `/accounts/${encodeURIComponent(accountId)}/env?site_id=${encodeURIComponent(siteId)}`,
-        token,
-        {
-          method: 'POST',
-          body: JSON.stringify([payload]),
-        }
-      );
-      createdKeys.push(key);
+    try {
+      if (existing) {
+        await netlifyFetch(
+          `/accounts/${encodeURIComponent(accountId)}/env/${encodeURIComponent(key)}?site_id=${encodeURIComponent(siteId)}`,
+          token,
+          {
+            method: 'PUT',
+            body: JSON.stringify(payload),
+          }
+        );
+        updatedKeys.push(key);
+      } else {
+        await netlifyFetch(
+          `/accounts/${encodeURIComponent(accountId)}/env?site_id=${encodeURIComponent(siteId)}`,
+          token,
+          {
+            method: 'POST',
+            body: JSON.stringify([payload]),
+          }
+        );
+        createdKeys.push(key);
+      }
+    } catch (err) {
+      if (key === 'AWS_LAMBDA_JS_RUNTIME') {
+        console.warn(
+          'Optional AWS_LAMBDA_JS_RUNTIME override skipped by Netlify API:',
+          err instanceof Error ? err.message : String(err)
+        );
+        continue;
+      }
+      throw err;
     }
   }
 
