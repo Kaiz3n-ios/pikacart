@@ -158,6 +158,19 @@ test('menu generation, validation, swap, and budget optimization', async () => {
 });
 
 test('referral checkout attribution and HMAC webhook verification', async () => {
+  // Use in-stock SKUs picked from the live catalog: the nightly catalog sync
+  // marks delisted SKUs out of stock, and the checkout endpoint drops
+  // out-of-stock line items (returning an empty checkout URL).
+  const catRes = await fetch(`${baseUrl}/api/catalog`);
+  assert.equal(catRes.status, 200);
+  const { items: catItems } = (await catRes.json()) as { items: CatalogItem[] };
+  const inStockItems = catItems.filter((item) => item.in_stock !== false);
+  assert.ok(
+    inStockItems.length >= 2,
+    `Expected at least 2 in-stock catalog items, got ${inStockItems.length}`
+  );
+  const [firstInStock, secondInStock] = inStockItems;
+
   const refRes = await fetch(`${baseUrl}/api/referrals/checkout`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
@@ -166,8 +179,8 @@ test('referral checkout attribution and HMAC webhook verification', async () => 
       itemsCount: 2,
       deliveryZone: 'westlands',
       lineItems: [
-        { id: 37343312085152, qty: 1 },
-        { id: 7419222818877, qty: 2 },
+        { id: firstInStock.id, qty: 1 },
+        { id: secondInStock.id, qty: 2 },
       ],
     }),
   });
@@ -188,7 +201,7 @@ test('referral checkout attribution and HMAC webhook verification', async () => 
       itemsCount: 1,
       deliveryZone: 'kilimani',
       referralCode: clientRef,
-      lineItems: [{ id: 37343312085152, qty: 1 }],
+      lineItems: [{ id: firstInStock.id, qty: 1 }],
     }),
   });
   assert.equal(clientRefRes.status, 200);
