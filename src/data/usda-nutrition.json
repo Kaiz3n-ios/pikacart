@@ -53,7 +53,7 @@
   },
   "7419227144253": {
     "catalogId": 7419227144253,
-    "catalogName": "Hass Avocado - (appx. 2 pieces) per Kg",
+    "catalogName": "Hass Avocado (per Kg, approx. 2 pieces)",
     "fdcId": 171705,
     "usdaDescription": "Avocados, raw, all commercial varieties",
     "dataType": "SR Legacy",
@@ -62,7 +62,7 @@
     "fatPer100g": 14.7,
     "carbsPer100g": 8.5,
     "source": "usda_fdc",
-    "syncedAt": "2026-11-29T10:16:28.192Z"
+    "syncedAt": "2026-12-12T17:57:49.890Z"
   },
   "7419227209789": {
     "catalogId": 7419227209789,
@@ -157,7 +157,7 @@
   },
   "8701962420285": {
     "catalogId": 8701962420285,
-    "catalogName": "Mint Leaves per Bunch",
+    "catalogName": "Fresh Mint Leaves per Bunch",
     "fdcId": 173474,
     "usdaDescription": "Peppermint, fresh",
     "dataType": "SR Legacy",
@@ -166,7 +166,7 @@
     "fatPer100g": 0.9,
     "carbsPer100g": 14.9,
     "source": "usda_fdc",
-    "syncedAt": "2026-11-29T10:16:28.192Z"
+    "syncedAt": "2026-12-12T17:57:49.890Z"
   },
   "8723260244029": {
     "catalogId": 8723260244029,
@@ -261,7 +261,7 @@
   },
   "13896043692093": {
     "catalogId": 13896043692093,
-    "catalogName": "Terere (Amaranthus) per Bunch",
+    "catalogName": "Terere (Amaranth) per Bunch",
     "fdcId": 168385,
     "usdaDescription": "Amaranth leaves, raw",
     "dataType": "SR Legacy",
@@ -270,7 +270,7 @@
     "fatPer100g": 0.3,
     "carbsPer100g": 4,
     "source": "usda_fdc",
-    "syncedAt": "2026-11-29T10:16:28.192Z"
+    "syncedAt": "2026-12-12T17:57:49.890Z"
   },
   "13930210099261": {
     "catalogId": 13930210099261,
@@ -378,7 +378,7 @@
   },
   "31018906386570": {
     "catalogId": 31018906386570,
-    "catalogName": "Arrowroots/Nduma (appx. 2 pieces) per Kg",
+    "catalogName": "Nduma (Arrowroot) per Kg, approx. 2 pieces",
     "fdcId": 169308,
     "usdaDescription": "Taro, raw",
     "dataType": "SR Legacy",
@@ -387,7 +387,7 @@
     "fatPer100g": 0.2,
     "carbsPer100g": 26.5,
     "source": "usda_fdc",
-    "syncedAt": "2026-11-29T10:16:28.192Z"
+    "syncedAt": "2026-12-12T17:57:49.890Z"
   },
   "31185969315978": {
     "catalogId": 31185969315978,
@@ -781,7 +781,7 @@
   },
   "35886113783968": {
     "catalogId": 35886113783968,
-    "catalogName": "Cherry Tomatoes (Packed) - 250g",
+    "catalogName": "Cherry Tomatoes (250g Pack)",
     "fdcId": 170457,
     "usdaDescription": "Tomatoes, red, ripe, raw, year round average",
     "dataType": "SR Legacy",
@@ -790,7 +790,7 @@
     "fatPer100g": 0.2,
     "carbsPer100g": 3.9,
     "source": "usda_fdc",
-    "syncedAt": "2026-11-29T10:16:28.192Z"
+    "syncedAt": "2026-12-12T17:57:49.890Z"
   },
   "36652917686432": {
     "catalogId": 36652917686432,

@@ -6,8 +6,8 @@
     "unit": "750ml",
     "price": 810,
     "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/products/TOP00005.jpg?v=1754660332",
-    "in_stock": true,
-    "synced_at": "2026-11-29T05:53:38.015Z"
+    "in_stock": false,
+    "synced_at": "2026-12-12T17:57:49.835Z"
   },
   {
     "id": 46919944241312,
@@ -24,20 +24,20 @@
     "name": "Red Onions - (appx. 10 pieces) per Kg",
     "cat": "produce",
     "unit": "10pieces",
-    "price": 99,
+    "price": 139,
     "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/products/110.jpg?v=1754658099",
     "in_stock": true,
-    "synced_at": "2026-11-29T05:53:38.015Z"
+    "synced_at": "2026-12-12T17:57:49.835Z"
   },
   {
     "id": 7419219640381,
     "name": "Round Tomatoes - (appx. 6 pieces) per Kg",
     "cat": "produce",
     "unit": "6pieces",
-    "price": 143,
+    "price": 179,
     "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/files/roundtomatoes.webp?v=1754657830",
     "in_stock": true,
-    "synced_at": "2026-11-29T05:53:38.015Z"
+    "synced_at": "2026-12-12T17:57:49.835Z"
   },
   {
     "id": 41433457459360,
@@ -186,8 +186,8 @@
     "unit": "160g",
     "price": 735,
     "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/files/TOP06282.jpg?v=1754661856",
-    "in_stock": true,
-    "synced_at": "2026-11-29T05:53:38.015Z"
+    "in_stock": false,
+    "synced_at": "2026-12-12T17:57:49.835Z"
   },
   {
     "id": 51744615858336,
@@ -196,8 +196,8 @@
     "unit": "500g",
     "price": 199,
     "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/files/Vegany_Tofu_-_Plain_Tofu.jpg?v=1754660479",
-    "in_stock": true,
-    "synced_at": "2026-11-29T05:53:38.015Z"
+    "in_stock": false,
+    "synced_at": "2026-12-12T17:57:49.835Z"
   },
   {
     "id": 68185201049760,
@@ -226,8 +226,8 @@
     "unit": "400g",
     "price": 369,
     "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/products/TOP02817.jpg?v=1754660236",
-    "in_stock": true,
-    "synced_at": "2026-11-29T05:53:38.015Z"
+    "in_stock": false,
+    "synced_at": "2026-12-12T17:57:49.835Z"
   },
   {
     "id": 44623913418912,
@@ -256,8 +256,8 @@
     "unit": "1kg",
     "price": 199,
     "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/files/TOP02176.jpg?v=1754661562",
-    "in_stock": true,
-    "synced_at": "2026-11-29T05:53:38.015Z"
+    "in_stock": false,
+    "synced_at": "2026-12-12T17:57:49.835Z"
   },
   {
     "id": 51849485811872,
@@ -334,10 +334,10 @@
     "name": "Sukuma Wiki (Collard Greens) per Bunch",
     "cat": "produce",
     "unit": "1 bunch",
-    "price": 30,
+    "price": 39,
     "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/products/0000000004614-removebg-preview-removebg-preview_1.jpg?v=1754659521",
     "in_stock": true,
-    "synced_at": "2026-11-29T05:53:38.015Z"
+    "synced_at": "2026-12-12T17:57:49.835Z"
   },
   {
     "id": 31198357422218,
@@ -351,83 +351,83 @@
   },
   {
     "id": 7419227144253,
-    "name": "Hass Avocado - (appx. 2 pieces) per Kg",
+    "name": "Hass Avocado (per Kg, approx. 2 pieces)",
     "cat": "produce",
     "unit": "1kg",
-    "price": 199,
+    "price": 219,
     "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/products/21.jpg?v=1754659403",
     "in_stock": true,
-    "synced_at": "2026-11-29T05:53:38.015Z"
+    "synced_at": "2026-12-12T17:57:49.835Z"
   },
   {
     "id": 7419230879805,
     "name": "White Cabbage - (appx. 1.5 head) per Kg - 1kg",
     "cat": "produce",
     "unit": "1kg",
-    "price": 30,
+    "price": 39,
     "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/products/127.jpg?v=1754659517",
     "in_stock": true,
-    "synced_at": "2026-11-29T05:53:38.015Z"
+    "synced_at": "2026-12-12T17:57:49.835Z"
   },
   {
     "id": 34554511818912,
     "name": "Butternut Squash (appx. 1 piece) per Kg - 1kg",
     "cat": "produce",
     "unit": "1kg",
-    "price": 127,
+    "price": 159,
     "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/products/97.jpg?v=1754658301",
     "in_stock": true,
-    "synced_at": "2026-11-29T05:53:38.015Z"
+    "synced_at": "2026-12-12T17:57:49.835Z"
   },
   {
     "id": 31018896687242,
     "name": "Bananas - Matoke (appx. 6 pieces) per Kg",
     "cat": "produce",
     "unit": "1kg",
-    "price": 119,
+    "price": 149,
     "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/products/7.jpg?v=1754659484",
     "in_stock": true,
-    "synced_at": "2026-11-29T05:53:38.015Z"
+    "synced_at": "2026-12-12T17:57:49.835Z"
   },
   {
     "id": 67630008828064,
     "name": "Bananas - Plantain Ripe (Appx 5 Pieces) Per Kg",
     "cat": "produce",
     "unit": "5Pieces",
-    "price": 209,
+    "price": 259,
     "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/files/103.webp?v=1790955180",
     "in_stock": true,
-    "synced_at": "2026-11-29T05:53:38.015Z"
+    "synced_at": "2026-12-12T17:57:49.835Z"
   },
   {
     "id": 35245324861600,
     "name": "White Potatoes - (appx. 5 pieces) per Kg",
     "cat": "produce",
     "unit": "1kg",
-    "price": 99,
+    "price": 129,
     "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/products/136.jpg?v=1754659889",
     "in_stock": true,
-    "synced_at": "2026-11-29T05:53:38.015Z"
+    "synced_at": "2026-12-12T17:57:49.835Z"
   },
   {
     "id": 8723260244029,
     "name": "Sweet Potato - Local (appx. 2 pieces) per Kg - 1kg",
     "cat": "produce",
     "unit": "1kg",
-    "price": 143,
+    "price": 179,
     "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/products/140.jpg?v=1754659516",
     "in_stock": true,
-    "synced_at": "2026-11-29T05:53:38.015Z"
+    "synced_at": "2026-12-12T17:57:49.835Z"
   },
   {
     "id": 40961591050400,
     "name": "Majestic Button Mushrooms (Packed)",
     "cat": "produce",
     "unit": "1 pack",
-    "price": 319,
+    "price": 399,
     "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/files/TOP02258.jpg?v=1754660409",
     "in_stock": true,
-    "synced_at": "2026-11-29T05:53:38.015Z"
+    "synced_at": "2026-12-12T17:57:49.835Z"
   },
   {
     "id": 34519761682592,
@@ -456,8 +456,8 @@
     "unit": "500g",
     "price": 55,
     "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/products/134.jpg?v=1754659453",
-    "in_stock": true,
-    "synced_at": "2026-11-29T05:53:38.015Z"
+    "in_stock": false,
+    "synced_at": "2026-12-12T17:57:49.835Z"
   },
   {
     "id": 34554505592992,
@@ -514,10 +514,10 @@
     "name": "Cucumber - English (appx. 2 pieces) per Kg",
     "cat": "produce",
     "unit": "1kg",
-    "price": 151,
+    "price": 189,
     "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/files/ZucchiniCucumbers.webp?v=1785834995",
     "in_stock": true,
-    "synced_at": "2026-11-29T05:53:38.015Z"
+    "synced_at": "2026-12-12T17:57:49.835Z"
   },
   {
     "id": 34585034850464,
@@ -561,13 +561,13 @@
   },
   {
     "id": 8701962420285,
-    "name": "Mint Leaves per Bunch",
+    "name": "Fresh Mint Leaves per Bunch",
     "cat": "produce",
     "unit": "1 bunch",
     "price": 29,
     "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/products/111.jpg?v=1754663196",
     "in_stock": true,
-    "synced_at": "2026-11-29T05:53:38.015Z"
+    "synced_at": "2026-12-12T17:57:49.835Z"
   },
   {
     "id": 7419232288829,
@@ -631,13 +631,13 @@
   },
   {
     "id": 35886113783968,
-    "name": "Cherry Tomatoes (Packed) - 250g",
+    "name": "Cherry Tomatoes (250g Pack)",
     "cat": "produce",
     "unit": "250g",
-    "price": 99,
+    "price": 129,
     "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/products/133.jpg?v=1754660160",
     "in_stock": true,
-    "synced_at": "2026-11-29T05:53:38.015Z"
+    "synced_at": "2026-12-12T17:57:49.835Z"
   },
   {
     "id": 34584983142560,
@@ -766,8 +766,8 @@
     "unit": "500g",
     "price": 410,
     "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/files/La_Molisana_Penne_Rigate_Bronzo_No._20_500g.webp?v=1792931607",
-    "in_stock": true,
-    "synced_at": "2026-11-29T05:53:38.015Z"
+    "in_stock": false,
+    "synced_at": "2026-12-12T17:57:49.835Z"
   },
   {
     "id": 43623191773344,
@@ -776,8 +776,8 @@
     "unit": "500g",
     "price": 679,
     "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/products/ZUCCHINIWEBIMAGES-2023-03-21T140154.720.jpg?v=1754661091",
-    "in_stock": true,
-    "synced_at": "2026-11-29T05:53:38.015Z"
+    "in_stock": false,
+    "synced_at": "2026-12-12T17:57:49.835Z"
   },
   {
     "id": 43623334019232,
@@ -786,8 +786,8 @@
     "unit": "500g",
     "price": 549,
     "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/products/TOP05293.jpg?v=1754661096",
-    "in_stock": true,
-    "synced_at": "2026-11-29T05:53:38.015Z"
+    "in_stock": false,
+    "synced_at": "2026-12-12T17:57:49.835Z"
   },
   {
     "id": 42389754839200,
@@ -876,8 +876,8 @@
     "unit": "400g",
     "price": 310,
     "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/files/ni-2025-04-07T145815.196.webp?v=1792786998",
-    "in_stock": true,
-    "synced_at": "2026-11-29T05:53:38.015Z"
+    "in_stock": false,
+    "synced_at": "2026-12-12T17:57:49.835Z"
   },
   {
     "id": 30916771479690,
@@ -886,8 +886,8 @@
     "unit": "300g",
     "price": 1215,
     "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/products/ZUCCHINIWEBIMAGES-2023-02-20T141222.849.jpg?v=1754658890",
-    "in_stock": true,
-    "synced_at": "2026-11-29T05:53:38.015Z"
+    "in_stock": false,
+    "synced_at": "2026-12-12T17:57:49.835Z"
   },
   {
     "id": 8882903842877,
@@ -916,8 +916,8 @@
     "unit": "500ml",
     "price": 950,
     "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/files/amnaya-organicapplecidervinegar.jpg?v=1758644689",
-    "in_stock": true,
-    "synced_at": "2026-11-29T05:53:38.015Z"
+    "in_stock": false,
+    "synced_at": "2026-12-12T17:57:49.835Z"
   },
   {
     "id": 67811505897632,
@@ -946,8 +946,8 @@
     "unit": "100g",
     "price": 125,
     "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/products/TOP00641.jpg?v=1754659373",
-    "in_stock": true,
-    "synced_at": "2026-11-29T05:53:38.015Z"
+    "in_stock": false,
+    "synced_at": "2026-12-12T17:57:49.835Z"
   },
   {
     "id": 13193832628285,
@@ -1025,9 +1025,9 @@
     "cat": "bakery",
     "unit": "6Pieces",
     "price": 200,
-    "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/files/burgerbuns.jpg?v=1792133783",
+    "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/files/burgerbuns.jpg?v=1795968559",
     "in_stock": true,
-    "synced_at": "2026-11-29T05:53:38.015Z"
+    "synced_at": "2026-12-12T17:57:49.835Z"
   },
   {
     "id": 43634719719584,
@@ -1056,8 +1056,8 @@
     "unit": "190g",
     "price": 299,
     "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/files/DSC00903.jpg?v=1754658879",
-    "in_stock": true,
-    "synced_at": "2026-11-29T05:53:38.015Z"
+    "in_stock": false,
+    "synced_at": "2026-12-12T17:57:49.835Z"
   },
   {
     "id": 46822869467296,
@@ -1066,8 +1066,8 @@
     "unit": "200ml",
     "price": 505,
     "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/files/TOP05010.jpg?v=1754662237",
-    "in_stock": true,
-    "synced_at": "2026-11-29T05:53:38.015Z"
+    "in_stock": false,
+    "synced_at": "2026-12-12T17:57:49.835Z"
   },
   {
     "id": 47589955666080,
@@ -1076,8 +1076,8 @@
     "unit": "500g",
     "price": 1410,
     "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/files/TOP01541.jpg?v=1754662045",
-    "in_stock": true,
-    "synced_at": "2026-11-29T05:53:38.015Z"
+    "in_stock": false,
+    "synced_at": "2026-12-12T17:57:49.835Z"
   },
   {
     "id": 34915057533088,
@@ -1156,8 +1156,8 @@
     "unit": "370g",
     "price": 435,
     "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/files/TOP02147.jpg?v=1754661978",
-    "in_stock": true,
-    "synced_at": "2026-11-29T05:53:38.015Z"
+    "in_stock": false,
+    "synced_at": "2026-12-12T17:57:49.835Z"
   },
   {
     "id": 30365999988874,
@@ -1176,8 +1176,8 @@
     "unit": "80g",
     "price": 515,
     "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/files/dried-red-chilli-flakes.jpg?v=1754662751",
-    "in_stock": true,
-    "synced_at": "2026-11-29T05:53:38.015Z"
+    "in_stock": false,
+    "synced_at": "2026-12-12T17:57:49.835Z"
   },
   {
     "id": 30365995827338,
@@ -1206,8 +1206,8 @@
     "unit": "106g",
     "price": 625,
     "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/files/TOP06324.jpg?v=1754661862",
-    "in_stock": true,
-    "synced_at": "2026-11-29T05:53:38.015Z"
+    "in_stock": false,
+    "synced_at": "2026-12-12T17:57:49.835Z"
   },
   {
     "id": 58197723807904,
@@ -1236,8 +1236,8 @@
     "unit": "1kg",
     "price": 199,
     "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/files/TOP02082.jpg?v=1754661557",
-    "in_stock": true,
-    "synced_at": "2026-11-29T05:53:38.015Z"
+    "in_stock": false,
+    "synced_at": "2026-12-12T17:57:49.835Z"
   },
   {
     "id": 48764528918688,
@@ -1246,8 +1246,8 @@
     "unit": "400g",
     "price": 299,
     "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/files/WhatsApp_Image_2024-01-31_at_08.15.07-removebg-preview.jpg?v=1754662561",
-    "in_stock": true,
-    "synced_at": "2026-11-29T05:53:38.015Z"
+    "in_stock": false,
+    "synced_at": "2026-12-12T17:57:49.835Z"
   },
   {
     "id": 31198369349770,
@@ -1261,33 +1261,33 @@
   },
   {
     "id": 13896043692093,
-    "name": "Terere (Amaranthus) per Bunch",
+    "name": "Terere (Amaranth) per Bunch",
     "cat": "produce",
     "unit": "1 bunch",
     "price": 39,
     "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/products/ZUCCHINIWEBIMAGES-2023-02-12T114437.153.jpg?v=1754658411",
     "in_stock": true,
-    "synced_at": "2026-11-29T05:53:38.015Z"
+    "synced_at": "2026-12-12T17:57:49.835Z"
   },
   {
     "id": 31018906386570,
-    "name": "Arrowroots/Nduma (appx. 2 pieces) per Kg",
+    "name": "Nduma (Arrowroot) per Kg, approx. 2 pieces",
     "cat": "produce",
     "unit": "1kg",
     "price": 199,
     "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/products/166.jpg?v=1754659510",
     "in_stock": true,
-    "synced_at": "2026-11-29T05:53:38.015Z"
+    "synced_at": "2026-12-12T17:57:49.835Z"
   },
   {
     "id": 9018567360573,
     "name": "Mango - Ngowe (appx. 2 pieces) per Kg",
     "cat": "produce",
     "unit": "1kg",
-    "price": 99,
+    "price": 129,
     "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/products/31.jpg?v=1754658210",
     "in_stock": true,
-    "synced_at": "2026-11-29T05:53:38.015Z"
+    "synced_at": "2026-12-12T17:57:49.835Z"
   },
   {
     "id": 7419229962301,
@@ -1314,10 +1314,10 @@
     "name": "Pineapple - (Appx 1 piece) per Kg - 1kg",
     "cat": "produce",
     "unit": "1kg",
-    "price": 127,
+    "price": 159,
     "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/products/Pineapple22.jpg?v=1754658111",
     "in_stock": true,
-    "synced_at": "2026-11-29T05:53:38.015Z"
+    "synced_at": "2026-12-12T17:57:49.835Z"
   },
   {
     "id": 47710743691424,
@@ -1326,8 +1326,8 @@
     "unit": "500g",
     "price": 200,
     "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/files/yellow_passion-removebg-preview.jpg?v=1754662464",
-    "in_stock": true,
-    "synced_at": "2026-11-29T05:53:38.015Z"
+    "in_stock": false,
+    "synced_at": "2026-12-12T17:57:49.835Z"
   },
   {
     "id": 33954278047882,
@@ -1336,8 +1336,8 @@
     "unit": "500ml",
     "price": 385,
     "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/products/ZUCCHINIWEBIMAGES_15.jpg?v=1754659802",
-    "in_stock": true,
-    "synced_at": "2026-11-29T05:53:38.015Z"
+    "in_stock": false,
+    "synced_at": "2026-12-12T17:57:49.835Z"
   },
   {
     "id": 52644193730720,
