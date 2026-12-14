@@ -14,7 +14,7 @@
   },
   "7419219640381": {
     "catalogId": 7419219640381,
-    "catalogName": "Round Tomatoes - (appx. 6 pieces) per Kg",
+    "catalogName": "Round Tomatoes - (Appx. 6 Pieces) Per Kg",
     "fdcId": 170457,
     "usdaDescription": "Tomatoes, red, ripe, raw, year round average",
     "dataType": "SR Legacy",
@@ -23,11 +23,11 @@
     "fatPer100g": 0.2,
     "carbsPer100g": 3.9,
     "source": "usda_fdc",
-    "syncedAt": "2026-11-29T10:16:28.192Z"
+    "syncedAt": "2026-12-14T18:57:27.142Z"
   },
   "7419222818877": {
     "catalogId": 7419222818877,
-    "catalogName": "Red Onions - (appx. 10 pieces) per Kg",
+    "catalogName": "Red Onions - (Appx. 10 Pieces) Per Kg",
     "fdcId": 790577,
     "usdaDescription": "Onions, red, raw",
     "dataType": "Foundation",
@@ -36,11 +36,11 @@
     "fatPer100g": 0.1,
     "carbsPer100g": 9.9,
     "source": "usda_fdc",
-    "syncedAt": "2026-11-29T10:16:28.192Z"
+    "syncedAt": "2026-12-14T18:57:27.142Z"
   },
   "7419223441469": {
     "catalogId": 7419223441469,
-    "catalogName": "Pineapple - (Appx 1 piece) per Kg - 1kg",
+    "catalogName": "Pineapple - (Appx 1 Piece) Per Kg - 1kg",
     "fdcId": 169124,
     "usdaDescription": "Pineapple, raw, all varieties",
     "dataType": "SR Legacy",
@@ -49,11 +49,11 @@
     "fatPer100g": 0.1,
     "carbsPer100g": 13.1,
     "source": "usda_fdc",
-    "syncedAt": "2026-11-29T10:16:28.192Z"
+    "syncedAt": "2026-12-14T18:57:27.142Z"
   },
   "7419227144253": {
     "catalogId": 7419227144253,
-    "catalogName": "Hass Avocado (per Kg, approx. 2 pieces)",
+    "catalogName": "Hass Avocado (Per Kg, Approx. 2 Pieces)",
     "fdcId": 171705,
     "usdaDescription": "Avocados, raw, all commercial varieties",
     "dataType": "SR Legacy",
@@ -62,7 +62,7 @@
     "fatPer100g": 14.7,
     "carbsPer100g": 8.5,
     "source": "usda_fdc",
-    "syncedAt": "2026-12-12T17:57:49.890Z"
+    "syncedAt": "2026-12-14T18:57:27.142Z"
   },
   "7419227209789": {
     "catalogId": 7419227209789,
@@ -92,7 +92,7 @@
   },
   "7419230879805": {
     "catalogId": 7419230879805,
-    "catalogName": "White Cabbage - (appx. 1.5 head) per Kg - 1kg",
+    "catalogName": "White Cabbage - (Appx. 1.5 Head) Per Kg - 1kg",
     "fdcId": 2346407,
     "usdaDescription": "Cabbage, green, raw",
     "dataType": "Foundation",
@@ -101,11 +101,11 @@
     "fatPer100g": 0.2,
     "carbsPer100g": 6.4,
     "source": "usda_fdc",
-    "syncedAt": "2026-11-29T10:16:28.192Z"
+    "syncedAt": "2026-12-14T18:57:27.142Z"
   },
   "7419230945341": {
     "catalogId": 7419230945341,
-    "catalogName": "Sukuma Wiki (Collard Greens) per Bunch",
+    "catalogName": "Sukuma Wiki (Collard Greens) Per Bunch",
     "fdcId": 2685574,
     "usdaDescription": "Collards, raw",
     "dataType": "Foundation",
@@ -114,7 +114,7 @@
     "fatPer100g": 0.8,
     "carbsPer100g": 7,
     "source": "usda_fdc",
-    "syncedAt": "2026-11-29T10:16:28.192Z"
+    "syncedAt": "2026-12-14T18:57:27.142Z"
   },
   "7419231797309": {
     "catalogId": 7419231797309,
@@ -131,7 +131,7 @@
   },
   "7419231830077": {
     "catalogId": 7419231830077,
-    "catalogName": "Parsley per Bunch",
+    "catalogName": "Parsley Per Bunch",
     "fdcId": 170416,
     "usdaDescription": "Parsley, fresh",
     "dataType": "SR Legacy",
@@ -140,11 +140,11 @@
     "fatPer100g": 0.8,
     "carbsPer100g": 6.3,
     "source": "usda_fdc",
-    "syncedAt": "2026-11-29T10:16:28.192Z"
+    "syncedAt": "2026-12-14T18:57:27.142Z"
   },
   "7419232288829": {
     "catalogId": 7419232288829,
-    "catalogName": "Dill per Bunch",
+    "catalogName": "Dill Per Bunch",
     "fdcId": 172233,
     "usdaDescription": "Dill weed, fresh",
     "dataType": "SR Legacy",
@@ -153,11 +153,11 @@
     "fatPer100g": 1.1,
     "carbsPer100g": 7,
     "source": "usda_fdc",
-    "syncedAt": "2026-11-29T10:16:28.192Z"
+    "syncedAt": "2026-12-14T18:57:27.142Z"
   },
   "8701962420285": {
     "catalogId": 8701962420285,
-    "catalogName": "Fresh Mint Leaves per Bunch",
+    "catalogName": "Fresh Mint Leaves Per Bunch",
     "fdcId": 173474,
     "usdaDescription": "Peppermint, fresh",
     "dataType": "SR Legacy",
@@ -166,11 +166,11 @@
     "fatPer100g": 0.9,
     "carbsPer100g": 14.9,
     "source": "usda_fdc",
-    "syncedAt": "2026-12-12T17:57:49.890Z"
+    "syncedAt": "2026-12-14T18:57:27.142Z"
   },
   "8723260244029": {
     "catalogId": 8723260244029,
-    "catalogName": "Sweet Potato - Local (appx. 2 pieces) per Kg - 1kg",
+    "catalogName": "Sweet Potato - Local (Appx. 2 Pieces) Per Kg - 1kg",
     "fdcId": 168482,
     "usdaDescription": "Sweet potato, raw, unprepared (Includes foods for USDA's Food Distribution Program)",
     "dataType": "SR Legacy",
@@ -179,7 +179,7 @@
     "fatPer100g": 0.1,
     "carbsPer100g": 20.1,
     "source": "usda_fdc",
-    "syncedAt": "2026-11-29T10:16:28.192Z"
+    "syncedAt": "2026-12-14T18:57:27.142Z"
   },
   "8842431103037": {
     "catalogId": 8842431103037,
@@ -222,7 +222,7 @@
   },
   "9018567360573": {
     "catalogId": 9018567360573,
-    "catalogName": "Mango - Ngowe (appx. 2 pieces) per Kg",
+    "catalogName": "Mango - Ngowe (Appx. 2 Pieces) Per Kg",
     "fdcId": 169910,
     "usdaDescription": "Mangos, raw",
     "dataType": "SR Legacy",
@@ -231,7 +231,7 @@
     "fatPer100g": 0.4,
     "carbsPer100g": 15,
     "source": "usda_fdc",
-    "syncedAt": "2026-11-29T10:16:28.192Z"
+    "syncedAt": "2026-12-14T18:57:27.142Z"
   },
   "13193832628285": {
     "catalogId": 13193832628285,
@@ -261,7 +261,7 @@
   },
   "13896043692093": {
     "catalogId": 13896043692093,
-    "catalogName": "Terere (Amaranth) per Bunch",
+    "catalogName": "Terere (Amaranth) Per Bunch",
     "fdcId": 168385,
     "usdaDescription": "Amaranth leaves, raw",
     "dataType": "SR Legacy",
@@ -270,7 +270,7 @@
     "fatPer100g": 0.3,
     "carbsPer100g": 4,
     "source": "usda_fdc",
-    "syncedAt": "2026-12-12T17:57:49.890Z"
+    "syncedAt": "2026-12-14T18:57:27.142Z"
   },
   "13930210099261": {
     "catalogId": 13930210099261,
@@ -365,7 +365,7 @@
   },
   "31018896687242": {
     "catalogId": 31018896687242,
-    "catalogName": "Bananas - Matoke (appx. 6 pieces) per Kg",
+    "catalogName": "Bananas - Matoke (Appx. 6 Pieces) Per Kg",
     "fdcId": 168215,
     "usdaDescription": "Plantains, green, raw",
     "dataType": "SR Legacy",
@@ -374,11 +374,11 @@
     "fatPer100g": 0.1,
     "carbsPer100g": 36.7,
     "source": "usda_fdc",
-    "syncedAt": "2026-11-29T10:16:28.192Z"
+    "syncedAt": "2026-12-14T18:57:27.142Z"
   },
   "31018906386570": {
     "catalogId": 31018906386570,
-    "catalogName": "Nduma (Arrowroot) per Kg, approx. 2 pieces",
+    "catalogName": "Nduma (Arrowroot) Per Kg, Approx. 2 Pieces",
     "fdcId": 169308,
     "usdaDescription": "Taro, raw",
     "dataType": "SR Legacy",
@@ -387,7 +387,7 @@
     "fatPer100g": 0.2,
     "carbsPer100g": 26.5,
     "source": "usda_fdc",
-    "syncedAt": "2026-12-12T17:57:49.890Z"
+    "syncedAt": "2026-12-14T18:57:27.142Z"
   },
   "31185969315978": {
     "catalogId": 31185969315978,
@@ -521,7 +521,7 @@
   },
   "34519761682592": {
     "catalogId": 34519761682592,
-    "catalogName": "BabyMarrow/ Courgettes/ Zucchini (appx. 6 pieces) per Kg - 500g",
+    "catalogName": "BabyMarrow/ Courgettes/ Zucchini (Appx. 6 Pieces) Per Kg - 500g",
     "fdcId": 2685568,
     "usdaDescription": "Squash, summer, green, zucchini, includes skin, raw",
     "dataType": "Foundation",
@@ -530,7 +530,7 @@
     "fatPer100g": 0.2,
     "carbsPer100g": 3.3,
     "source": "usda_fdc",
-    "syncedAt": "2026-11-29T10:16:28.192Z"
+    "syncedAt": "2026-12-14T18:57:27.142Z"
   },
   "34545437606048": {
     "catalogId": 34545437606048,
@@ -547,7 +547,7 @@
   },
   "34554452476064": {
     "catalogId": 34554452476064,
-    "catalogName": "Beetroot (appx. 5 pieces) per Kg - 500g",
+    "catalogName": "Beetroot (Appx. 5 Pieces) Per Kg - 500g",
     "fdcId": 2685576,
     "usdaDescription": "Beets, raw",
     "dataType": "Foundation",
@@ -556,11 +556,11 @@
     "fatPer100g": 0.3,
     "carbsPer100g": 8.8,
     "source": "usda_fdc",
-    "syncedAt": "2026-11-29T10:16:28.192Z"
+    "syncedAt": "2026-12-14T18:57:27.142Z"
   },
   "34554505592992": {
     "catalogId": 34554505592992,
-    "catalogName": "Broccoli (appx. 3 heads) per Kg - 500g",
+    "catalogName": "Broccoli (Appx. 3 Heads) Per Kg - 500g",
     "fdcId": 747447,
     "usdaDescription": "Broccoli, raw",
     "dataType": "Foundation",
@@ -569,11 +569,11 @@
     "fatPer100g": 0.3,
     "carbsPer100g": 6.3,
     "source": "usda_fdc",
-    "syncedAt": "2026-11-29T10:16:28.192Z"
+    "syncedAt": "2026-12-14T18:57:27.142Z"
   },
   "34554511818912": {
     "catalogId": 34554511818912,
-    "catalogName": "Butternut Squash (appx. 1 piece) per Kg - 1kg",
+    "catalogName": "Butternut Squash (Appx. 1 Piece) Per Kg - 1kg",
     "fdcId": 2685570,
     "usdaDescription": "Squash, winter, butternut, raw",
     "dataType": "Foundation",
@@ -582,7 +582,7 @@
     "fatPer100g": 0.2,
     "carbsPer100g": 10.5,
     "source": "usda_fdc",
-    "syncedAt": "2026-11-29T10:16:28.192Z"
+    "syncedAt": "2026-12-14T18:57:27.142Z"
   },
   "34584837619872": {
     "catalogId": 34584837619872,
@@ -599,7 +599,7 @@
   },
   "34584849973408": {
     "catalogId": 34584849973408,
-    "catalogName": "Cauliflower (appx. 1 piece) per Kg - 500g",
+    "catalogName": "Cauliflower (Appx. 1 Piece) Per Kg - 500g",
     "fdcId": 2685573,
     "usdaDescription": "Cauliflower, raw",
     "dataType": "Foundation",
@@ -608,11 +608,11 @@
     "fatPer100g": 0.2,
     "carbsPer100g": 4.7,
     "source": "usda_fdc",
-    "syncedAt": "2026-11-29T10:16:28.192Z"
+    "syncedAt": "2026-12-14T18:57:27.142Z"
   },
   "34584885100704": {
     "catalogId": 34584885100704,
-    "catalogName": "Red Bell Peppers (appx. 6 pieces) per Kg - 500g",
+    "catalogName": "Red Bell Peppers (Appx. 6 Pieces) Per Kg - 500g",
     "fdcId": 170108,
     "usdaDescription": "Peppers, sweet, red, raw",
     "dataType": "SR Legacy",
@@ -621,11 +621,11 @@
     "fatPer100g": 0.3,
     "carbsPer100g": 6,
     "source": "usda_fdc",
-    "syncedAt": "2026-11-29T10:16:28.192Z"
+    "syncedAt": "2026-12-14T18:57:27.142Z"
   },
   "34584944410784": {
     "catalogId": 34584944410784,
-    "catalogName": "Eggplant (appx. 2 pieces) per Kg - 500g",
+    "catalogName": "Eggplant (Appx. 2 Pieces) Per Kg - 500g",
     "fdcId": 2685577,
     "usdaDescription": "Eggplant, raw",
     "dataType": "Foundation",
@@ -634,11 +634,11 @@
     "fatPer100g": 0.1,
     "carbsPer100g": 5.4,
     "source": "usda_fdc",
-    "syncedAt": "2026-11-29T10:16:28.192Z"
+    "syncedAt": "2026-12-14T18:57:27.142Z"
   },
   "34584972755104": {
     "catalogId": 34584972755104,
-    "catalogName": "Ginger - Local (appx. 12 pieces) per Kg - 200g",
+    "catalogName": "Ginger - Local (Appx. 12 Pieces) Per Kg - 200g",
     "fdcId": 169231,
     "usdaDescription": "Ginger root, raw",
     "dataType": "SR Legacy",
@@ -647,7 +647,7 @@
     "fatPer100g": 0.8,
     "carbsPer100g": 17.8,
     "source": "usda_fdc",
-    "syncedAt": "2026-11-29T10:16:28.192Z"
+    "syncedAt": "2026-12-14T18:57:27.142Z"
   },
   "34584983142560": {
     "catalogId": 34584983142560,
@@ -755,7 +755,7 @@
   },
   "35245324861600": {
     "catalogId": 35245324861600,
-    "catalogName": "White Potatoes - (appx. 5 pieces) per Kg",
+    "catalogName": "White Potatoes - (Appx. 5 Pieces) Per Kg",
     "fdcId": 170028,
     "usdaDescription": "Potatoes, white, flesh and skin, raw",
     "dataType": "SR Legacy",
@@ -764,7 +764,7 @@
     "fatPer100g": 0.1,
     "carbsPer100g": 15.7,
     "source": "usda_fdc",
-    "syncedAt": "2026-11-29T10:16:28.192Z"
+    "syncedAt": "2026-12-14T18:57:27.142Z"
   },
   "35554517254304": {
     "catalogId": 35554517254304,
@@ -911,7 +911,7 @@
   },
   "41378197209248": {
     "catalogId": 41378197209248,
-    "catalogName": "Okra (appx. 40 pieces) per Kg - 500g",
+    "catalogName": "Okra (Appx. 40 Pieces) Per Kg - 500g",
     "fdcId": 169260,
     "usdaDescription": "Okra, raw",
     "dataType": "SR Legacy",
@@ -920,11 +920,11 @@
     "fatPer100g": 0.2,
     "carbsPer100g": 7.5,
     "source": "usda_fdc",
-    "syncedAt": "2026-11-29T10:16:28.192Z"
+    "syncedAt": "2026-12-14T18:57:27.142Z"
   },
   "41433457459360": {
     "catalogId": 41433457459360,
-    "catalogName": "Garlic - Local (appx. 15 pieces) per Kg - 500g",
+    "catalogName": "Garlic - Local (Appx. 15 Pieces) Per Kg - 500g",
     "fdcId": 1104647,
     "usdaDescription": "Garlic, raw",
     "dataType": "Foundation",
@@ -933,11 +933,11 @@
     "fatPer100g": 0.4,
     "carbsPer100g": 28.2,
     "source": "usda_fdc",
-    "syncedAt": "2026-11-29T10:16:28.192Z"
+    "syncedAt": "2026-12-14T18:57:27.142Z"
   },
   "41436307292320": {
     "catalogId": 41436307292320,
-    "catalogName": "Pumpkin per Kg",
+    "catalogName": "Pumpkin Per Kg",
     "fdcId": 168448,
     "usdaDescription": "Pumpkin, raw",
     "dataType": "SR Legacy",
@@ -946,7 +946,7 @@
     "fatPer100g": 0.1,
     "carbsPer100g": 6.5,
     "source": "usda_fdc",
-    "syncedAt": "2026-11-29T10:16:28.192Z"
+    "syncedAt": "2026-12-14T18:57:27.142Z"
   },
   "41957164941472": {
     "catalogId": 41957164941472,
@@ -1093,7 +1093,7 @@
   },
   "43111787266208": {
     "catalogId": 43111787266208,
-    "catalogName": "Knorrox Chicken Flavor stock cubes",
+    "catalogName": "Knorrox Chicken Flavor Stock Cubes",
     "fdcId": 171613,
     "usdaDescription": "Soup, bouillon cubes and granules, low sodium, dry",
     "dataType": "SR Legacy",
@@ -1102,7 +1102,7 @@
     "fatPer100g": 13.9,
     "carbsPer100g": 64.9,
     "source": "usda_fdc",
-    "syncedAt": "2026-11-29T10:16:28.192Z"
+    "syncedAt": "2026-12-14T18:57:27.142Z"
   },
   "43451059110048": {
     "catalogId": 43451059110048,
@@ -1561,7 +1561,7 @@
   },
   "58197723807904": {
     "catalogId": 58197723807904,
-    "catalogName": "The food fairy Bang-In Mexican Beef Chili 400g",
+    "catalogName": "The Food Fairy Bang-in Mexican Beef Chili 400g",
     "fdcId": 172097,
     "usdaDescription": "Chili con carne with beans, canned entree",
     "dataType": "SR Legacy",
@@ -1570,11 +1570,11 @@
     "fatPer100g": 3.5,
     "carbsPer100g": 13.1,
     "source": "usda_fdc",
-    "syncedAt": "2026-11-29T10:16:28.192Z"
+    "syncedAt": "2026-12-14T18:57:27.142Z"
   },
   "58575660613792": {
     "catalogId": 58575660613792,
-    "catalogName": "Cucumber - English (appx. 2 pieces) per Kg",
+    "catalogName": "Cucumber - English (Appx. 2 Pieces) Per Kg",
     "fdcId": 2346406,
     "usdaDescription": "Cucumber, with peel, raw",
     "dataType": "Foundation",
@@ -1583,7 +1583,7 @@
     "fatPer100g": 0.2,
     "carbsPer100g": 3,
     "source": "usda_fdc",
-    "syncedAt": "2026-11-29T10:16:28.192Z"
+    "syncedAt": "2026-12-14T18:57:27.142Z"
   },
   "58732248957088": {
     "catalogId": 58732248957088,
@@ -1704,7 +1704,7 @@
   },
   "67811505897632": {
     "catalogId": 67811505897632,
-    "catalogName": "Home Chef Gluten Free All Purpose Flour 500g",
+    "catalogName": "HOME CHEF Gluten FREE ALL Purpose Flour 500g",
     "fdcId": 168894,
     "usdaDescription": "Wheat flour, white, all-purpose, enriched, bleached",
     "dataType": "SR Legacy",
@@ -1713,11 +1713,11 @@
     "fatPer100g": 1,
     "carbsPer100g": 76.3,
     "source": "usda_fdc",
-    "syncedAt": "2026-11-29T10:16:28.192Z"
+    "syncedAt": "2026-12-14T18:57:27.142Z"
   },
   "67812091166880": {
     "catalogId": 67812091166880,
-    "catalogName": "La Molisana Lasagne Semola No. 219 500g",
+    "catalogName": "LA Molisana Lasagne Semola No. 219 500g",
     "fdcId": 2758998,
     "usdaDescription": "Pasta, dry, enriched, spaghetti",
     "dataType": "Foundation",
@@ -1726,7 +1726,7 @@
     "fatPer100g": 1.9,
     "carbsPer100g": 73.5,
     "source": "usda_fdc",
-    "syncedAt": "2026-11-29T10:16:28.192Z"
+    "syncedAt": "2026-12-14T18:57:27.142Z"
   },
   "67812094345376": {
     "catalogId": 67812094345376,
