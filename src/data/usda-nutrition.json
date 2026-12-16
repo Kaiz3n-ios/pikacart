@@ -586,7 +586,7 @@
   },
   "34584837619872": {
     "catalogId": 34584837619872,
-    "catalogName": "Carrots (appx. 10 pieces) per Kg - 500g",
+    "catalogName": "Carrots (Appx. 10 Pieces) Per Kg - 500g",
     "fdcId": 2258586,
     "usdaDescription": "Carrots, mature, raw",
     "dataType": "Foundation",
@@ -595,7 +595,7 @@
     "fatPer100g": 0.4,
     "carbsPer100g": 10.3,
     "source": "usda_fdc",
-    "syncedAt": "2026-11-29T10:16:28.192Z"
+    "syncedAt": "2026-12-16T14:10:09.284Z"
   },
   "34584849973408": {
     "catalogId": 34584849973408,

@@ -354,10 +354,10 @@
     "name": "Hass Avocado (Per Kg, Approx. 2 Pieces)",
     "cat": "produce",
     "unit": "1kg",
-    "price": 219,
+    "price": 299,
     "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/products/21.jpg?v=1754659403",
     "in_stock": true,
-    "synced_at": "2026-12-14T18:57:27.084Z"
+    "synced_at": "2026-12-16T14:10:09.239Z"
   },
   {
     "id": 7419230879805,
@@ -451,13 +451,13 @@
   },
   {
     "id": 34584837619872,
-    "name": "Carrots (appx. 10 pieces) per Kg - 500g",
+    "name": "Carrots (Appx. 10 Pieces) Per Kg - 500g",
     "cat": "produce",
     "unit": "500g",
     "price": 55,
     "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/products/134.jpg?v=1754659453",
-    "in_stock": false,
-    "synced_at": "2026-12-12T17:57:49.835Z"
+    "in_stock": true,
+    "synced_at": "2026-12-16T14:10:09.239Z"
   },
   {
     "id": 34554505592992,
