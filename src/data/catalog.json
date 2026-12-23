@@ -194,10 +194,10 @@
     "name": "Vegany Tofu - Plain Tofu - 500g",
     "cat": "protein",
     "unit": "500g",
-    "price": 199,
+    "price": 435,
     "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/files/Vegany_Tofu_-_Plain_Tofu.jpg?v=1754660479",
-    "in_stock": false,
-    "synced_at": "2026-12-12T17:57:49.835Z"
+    "in_stock": true,
+    "synced_at": "2026-12-23T09:47:00.505Z"
   },
   {
     "id": 68185201049760,
@@ -446,8 +446,8 @@
     "unit": "500g",
     "price": 180,
     "img": "https://cdn.shopify.com/s/files/1/0018/8327/5325/products/87.jpg?v=1754658113",
-    "in_stock": true,
-    "synced_at": "2026-12-14T18:57:27.084Z"
+    "in_stock": false,
+    "synced_at": "2026-12-23T09:47:00.505Z"
   },
   {
     "id": 34584837619872,
